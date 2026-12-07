@@ -1214,6 +1214,11 @@ async function salvarMeuNome(){
 }
 
 renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
+  if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+                      }
 </script>
 </body>
 </html>
