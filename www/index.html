@@ -128,40 +128,47 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 #dlg-msg{margin:0 0 14px;white-space:pre-line;line-height:1.45;font-size:.95rem}#dlg-in{margin-bottom:14px}.dlg-acts{display:flex;gap:8px}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
 
-/* Tema escuro: aplicado quando data-theme="dark", ou automaticamente em data-theme="auto" quando o sistema está escuro */
-html[data-theme="dark"],
-html[data-theme="auto"] @media(prefers-color-scheme:dark){
-:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac}
-.card,.evo-controls,.pdf-bar{border-color:#334155}h2{border-bottom-color:#334155}
-input,select,textarea{background:#0f172a;color:var(--text)}
-.sec{background:#334155;color:var(--text)}.sec:hover{background:#475569}.badx{color:#fca5a5}
-.plantao-bar,.plantao-bar.off,details.kit,.ins-chip,.rec,.carimbo-card,.vl-sel,.vl-ind{background:#16213a;border-color:#334155}
-.plantao-bar.off{background:#2a2110}details.kit>summary{background:#10303a}
-.it{border-bottom-color:#334155}.rec p,.rec div{border-color:#334155}
-#h-rem .rec > div[style*="background:#fff"]{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
-.brand svg{background:#fff;border-radius:10px;padding:4px}
-.sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
-.it input.low{background:#450a0a}
+html[data-theme="dark"]{
+--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac
 }
+html[data-theme="dark"] .card,html[data-theme="dark"] .evo-controls,html[data-theme="dark"] .pdf-bar{border-color:#334155}
+html[data-theme="dark"] h2{border-bottom-color:#334155}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a;color:var(--text)}
+html[data-theme="dark"] .sec{background:#334155;color:var(--text)}
+html[data-theme="dark"] .sec:hover{background:#475569}
+html[data-theme="dark"] .badx{color:#fca5a5}
+html[data-theme="dark"] .plantao-bar,html[data-theme="dark"] .plantao-bar.off,html[data-theme="dark"] details.kit,html[data-theme="dark"] .ins-chip,html[data-theme="dark"] .rec,html[data-theme="dark"] .carimbo-card,html[data-theme="dark"] .vl-sel,html[data-theme="dark"] .vl-ind{background:#16213a;border-color:#334155}
+html[data-theme="dark"] .plantao-bar.off{background:#2a2110}
+html[data-theme="dark"] details.kit>summary{background:#10303a}
+html[data-theme="dark"] .it{border-bottom-color:#334155}
+html[data-theme="dark"] .rec p,html[data-theme="dark"] .rec div{border-color:#334155}
+html[data-theme="dark"] #h-rem .rec > div[style*="background:#fff"]{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
+html[data-theme="dark"] .brand svg{background:#fff;border-radius:10px;padding:4px}
+html[data-theme="dark"] .sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
+html[data-theme="dark"] .it input.low{background:#450a0a}
+
 @media(prefers-color-scheme:dark){
-html:not([data-theme]){
---bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac;
+html[data-theme="auto"],html:not([data-theme]){
+--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac
 }
+html[data-theme="auto"] .card,html[data-theme="auto"] .evo-controls,html[data-theme="auto"] .pdf-bar,
 html:not([data-theme]) .card,html:not([data-theme]) .evo-controls,html:not([data-theme]) .pdf-bar{border-color:#334155}
-html:not([data-theme]) h2{border-bottom-color:#334155}
+html[data-theme="auto"] h2,html:not([data-theme]) h2{border-bottom-color:#334155}
+html[data-theme="auto"] input,html[data-theme="auto"] select,html[data-theme="auto"] textarea,
 html:not([data-theme]) input,html:not([data-theme]) select,html:not([data-theme]) textarea{background:#0f172a;color:var(--text)}
-html:not([data-theme]) .sec{background:#334155;color:var(--text)}
-html:not([data-theme]) .sec:hover{background:#475569}
-html:not([data-theme]) .badx{color:#fca5a5}
+html[data-theme="auto"] .sec,html:not([data-theme]) .sec{background:#334155;color:var(--text)}
+html[data-theme="auto"] .sec:hover,html:not([data-theme]) .sec:hover{background:#475569}
+html[data-theme="auto"] .badx,html:not([data-theme]) .badx{color:#fca5a5}
+html[data-theme="auto"] .plantao-bar,html[data-theme="auto"] .plantao-bar.off,html[data-theme="auto"] details.kit,html[data-theme="auto"] .ins-chip,html[data-theme="auto"] .rec,html[data-theme="auto"] .carimbo-card,html[data-theme="auto"] .vl-sel,html[data-theme="auto"] .vl-ind,
 html:not([data-theme]) .plantao-bar,html:not([data-theme]) .plantao-bar.off,html:not([data-theme]) details.kit,html:not([data-theme]) .ins-chip,html:not([data-theme]) .rec,html:not([data-theme]) .carimbo-card,html:not([data-theme]) .vl-sel,html:not([data-theme]) .vl-ind{background:#16213a;border-color:#334155}
-html:not([data-theme]) .plantao-bar.off{background:#2a2110}
-html:not([data-theme]) details.kit>summary{background:#10303a}
-html:not([data-theme]) .it{border-bottom-color:#334155}
-html:not([data-theme]) .rec p,html:not([data-theme]) .rec div{border-color:#334155}
-html:not([data-theme]) #h-rem .rec > div[style*="background:#fff"]{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
-html:not([data-theme]) .brand svg{background:#fff;border-radius:10px;padding:4px}
-html:not([data-theme]) .sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
-html:not([data-theme]) .it input.low{background:#450a0a}
+html[data-theme="auto"] .plantao-bar.off,html:not([data-theme]) .plantao-bar.off{background:#2a2110}
+html[data-theme="auto"] details.kit>summary,html:not([data-theme]) details.kit>summary{background:#10303a}
+html[data-theme="auto"] .it,html:not([data-theme]) .it{border-bottom-color:#334155}
+html[data-theme="auto"] .rec p,html[data-theme="auto"] .rec div,html:not([data-theme]) .rec p,html:not([data-theme]) .rec div{border-color:#334155}
+html[data-theme="auto"] #h-rem .rec > div[style*="background:#fff"],html:not([data-theme]) #h-rem .rec > div[style*="background:#fff"]{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
+html[data-theme="auto"] .brand svg,html:not([data-theme]) .brand svg{background:#fff;border-radius:10px;padding:4px}
+html[data-theme="auto"] .sk,html:not([data-theme]) .sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
+html[data-theme="auto"] .it input.low,html:not([data-theme]) .it input.low{background:#450a0a}
 }
 </style>
 </head>
@@ -284,7 +291,7 @@ html:not([data-theme]) .it input.low{background:#450a0a}
 <div class="card hidden" id="cfg-viat-sup"><h2 id="cfg-vs-titulo">Viaturas da empresa (Supervisão)</h2><p class="muted">Apenas a supervisão pode cadastrar, renomear ou remover viaturas. A equipe seleciona a viatura do plantão.</p><div id="aj-viat"></div><button class="sm teal" id="add-viat">+ Viatura</button></div>
 <div id="cfg-op"><div class="card"><h2 id="cfg-vo-titulo">Viaturas disponíveis</h2><p class="muted" id="viat-readonly-list"></p><button class="sm sec" type="button" id="btn-sync-viat" onclick="sincronizarViaturasAgora()" style="margin-top:6px">Sincronizar viaturas da empresa</button></div>
 <div class="card"><h2 id="cfg-ko-titulo">Kits, itens e cotas</h2><div id="aj-kits"></div><div class="acts"><button class="sm teal" id="add-kit">+ Kit</button><button class="sm sec" id="reset-cfg">Restaurar padrão</button></div></div></div>
-<footer style="text-align:center;margin-top:14px;padding-bottom:8px;font-size:.75rem;color:var(--muted)">v.1.3.1</footer>
+<footer style="text-align:center;margin-top:14px;padding-bottom:8px;font-size:.75rem;color:var(--muted)">v.1.3.2</footer>
 </section>
 </div>
 
@@ -304,7 +311,7 @@ html:not([data-theme]) .it input.low{background:#450a0a}
 <div id="toast" role="status"></div>
 
 <script>
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.3.2';
 const KITS0=[
   ["Parte Externa do Armário",[["Álcool 70% 500 - 1000 ml (Borrifador)",1],["Álcool Gel",1],["Ambú Adulto com Máscara e Reservatório",2],["Ambú Pediátrico com Máscara e Reservatório",1],["Aparadeira",1],["Bombona com Germe Rio",1],["Caixa de Pérfuro Cortante",1],["Cateter Tipo Óculos - Neo",1],["Cateter Tipo Óculos Longo - Adulto",2],["Circuito de Respirador",2],["Colar Cervical G",1],["Colar Cervical M",1],["Colar Cervical P",1],["Colar Cervical PP",1],["Copo Aspirador",2],["Eletrodos",5],["Equipo Parenteral BIC Fotossensível",1],["Equipo Parenteral Cristal BIC",1],["Espaço Morto",1],["Fita Tubular",1],["Frasco Umidificador",3],["Gel para ECG 100g",1],["Guarda-Chuva",1],["Kit de Drenagem Torácica Nº 28 - Pediátrico",1],["Kit de Drenagem Torácica Nº 34 - Adulto",1],["Kit de Lençol de Tecido",3],["Kit Venturi",2],["Lençol de Papel (Rolo)",1],["Luva de Procedimento - Caixa 50 Unid",1],["Manta Térmica",1],["Máscara de Micronebulização - Adulto",2],["Máscara de Micronebulização - Pediátrico",2],["Máscara de Venturi para TQT - Adulto",1],["Máscara de Venturi para TQT - Pediátrico",1],["Máscara Descartável - Caixa 50 Unid",1],["Máscara Não Reinalante - Adulto",1],["Máscara Não Reinalante - Pediátrico",1],["Pano Multiuso Perfex Descartável - Rolo",1],["Papagaio",1],["Saco de Lixo Branco (Pacote)",1],["Saco de Lixo Preto (Pacote)",1],["Sonda de Aspiração Nº 12",2],["Touca Descartável - Pacote com 100 Unid",1],["Tubo Extensor Estéril 2m para Aspiração",2]]],
   ["Kit de Intubação",[["Avental Descartável",2],["Cabo Laringo Adulto - com Pilhas",1],["Cabo Laringo Infantil - com Pilhas",1],["Cadarço",2],["Cânula de Guedel Nº 0",1],["Cânula de Guedel Nº 1,0",1],["Cânula de Guedel Nº 2,0",1],["Cânula de Guedel Nº 3,0",1],["Cânula de Guedel Nº 4,0",1],["Cânula de Guedel Nº 5,0",1],["Fio Guia - Adulto",1],["Fio Guia - Infantil",1],["Gaze Estéril",5],["Lâmina Laringo Curva Nº 1",1],["Lâmina Laringo Curva Nº 2",1],["Lâmina Laringo Curva Nº 3",1],["Lâmina Laringo Curva Nº 4",1],["Lâmina Laringo Reta Nº 1",1],["Lâmina Laringo Reta Nº 2",1],["Lâmina Laringo Reta Nº 3",1],["Lâmina Laringo Reta Nº 4",1],["Lidocaína Gel",1],["Luva Estéril",3],["Óculos de Proteção",1],["Pilha Reserva C",2],["Pilha Reserva Média AA",2],["Pinça Magyl",1],["Seringa de 10 ml",1],["Seringa de 20 ml",1],["Sonda de Aspiração Nº 06",3],["Sonda de Aspiração Nº 08",3],["Sonda de Aspiração Nº 10",3],["Sonda de Aspiração Nº 12",3],["Tubo Endotraqueal Nº 2,0",1],["Tubo Endotraqueal Nº 2,5",1],["Tubo Endotraqueal Nº 3,0",1],["Tubo Endotraqueal Nº 3,5",1],["Tubo Endotraqueal Nº 4,0",1],["Tubo Endotraqueal Nº 4,5",1],["Tubo Endotraqueal Nº 5,0",1],["Tubo Endotraqueal Nº 5,5",1],["Tubo Endotraqueal Nº 6,0",1],["Tubo Endotraqueal Nº 6,5",1],["Tubo Endotraqueal Nº 7,0",2],["Tubo Endotraqueal Nº 7,5",2],["Tubo Endotraqueal Nº 8,0",2],["Tubo Endotraqueal Nº 8,5",2],["Tubo Endotraqueal Nº 9,0",1],["Tubo Endotraqueal Nº 9,5",1]]],
@@ -386,8 +393,16 @@ function renderBrandHeaders(){document.querySelectorAll('.js-brand-header').forE
 function diasAte(dIso){if(!dIso)return null;const h=new Date();h.setHours(0,0,0,0);const d=Math.round((new Date(dIso+'T00:00:00')-h)/864e5);return Number.isFinite(d)?d:null}
 
 let cfg=ld('fs_cfg',null);
-if(!cfg||!Array.isArray(cfg.kits)||!cfg.kits.length||!Array.isArray(cfg.viaturas)||!cfg.viaturas.length)cfg=defCfg();
-if(!cfg.carimbos||!Array.isArray(cfg.carimbos.lista))cfg.carimbos=defCarimbosCfg();
+function garantirCfgValida(){
+  const padrao=defCfg();
+  if(!cfg||typeof cfg!=='object')cfg=padrao;
+  if(!Array.isArray(cfg.viaturas)||!cfg.viaturas.length)cfg.viaturas=padrao.viaturas;
+  if(!Array.isArray(cfg.kits)||!cfg.kits.length)cfg.kits=padrao.kits;
+  cfg.kits=cfg.kits.filter(k=>k&&typeof k==='object').map(k=>({nome:String(k.nome||'Kit'),itens:Array.isArray(k.itens)?k.itens.filter(it=>it&&it.nome):[]}));
+  if(!cfg.kits.length)cfg.kits=padrao.kits;
+  if(!cfg.carimbos||!Array.isArray(cfg.carimbos.lista))cfg.carimbos=defCarimbosCfg();
+}
+garantirCfgValida();
 
 const K_CHK='checklists_fluxsaude',K_REM='missoes_fluxsaude',K_SOL='solicitacoes_fluxsaude',K_CHK_DRAFTS='fs_chk_drafts_by_viat',K_PLANTAO='fs_plantao_ativo',K_VIAT_PADRAO='fs_viatura_padrao_perfil',K_CONSUMO_VIAT='fs_consumo_viat',K_SOL_ENVIADAS='fs_sol_enviadas_viat';
 const K_LIMPAR=['fs_out','fs_bf',K_CHK_DRAFTS,K_CHK,K_REM,K_SOL,K_CONSUMO_VIAT,K_SOL_ENVIADAS,K_PLANTAO];
@@ -525,6 +540,7 @@ async function ativarNotifCelular(testar=false){
 
 function getViaturaPadraoEfetiva(){const p=String(perfil?.viatura_padrao||viaturaPadraoPerfil||'').trim();return cfg.viaturas.includes(p)?p:''}
 function getViaturaAtual(){
+  garantirCfgValida();
   if(plantaoAtivo&&plantaoAtivo.viatura&&cfg.viaturas.includes(plantaoAtivo.viatura)){viatAtiva=plantaoAtivo.viatura;return viatAtiva}
   const padrao=getViaturaPadraoEfetiva();if(padrao&&!cfg.viaturas.includes(viatAtiva))viatAtiva=padrao;
   if(!cfg.viaturas.includes(viatAtiva))viatAtiva=cfg.viaturas[0]||'UTI-15';return viatAtiva;
@@ -585,6 +601,7 @@ async function atualizarTudoFuncionario(){
 
 function renderPlantaoBar(){
   const box=$('plantao-box');if(!box)return;
+  garantirCfgValida();
   if(perfil&&sup()){box.classList.add('hidden');return}
   box.classList.remove('hidden');
   const pend=ld('fs_out',[]).length;
@@ -754,7 +771,7 @@ function switchTab(t){
 }
 
 function fillViaturas(){
-  if(!Array.isArray(cfg.viaturas)||!cfg.viaturas.length)cfg.viaturas=['UTI-15','UTI-16','UTI-17'];
+  garantirCfgValida();
   const vSel=getViaturaAtual(),o=cfg.viaturas.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
   ['chk-viatura','r-viatura'].forEach(id=>{const s=$(id);if(s){s.innerHTML=o;s.value=vSel}});
   const agV=$('ag-viat');if(agV){const curAg=agV.value;agV.innerHTML=`<option value="">Qualquer viatura</option>`+o;if(curAg&&cfg.viaturas.includes(curAg))agV.value=curAg}
@@ -779,7 +796,7 @@ function getBaseChecklistViatura(viatura){
 }
 
 function renderChecklist(){
-  if(!Array.isArray(cfg.kits)||!cfg.kits.length)cfg=defCfg();
+  garantirCfgValida();
   fillViaturas();
   atualizarSugestoesInsumos();
   const selV=$('chk-viatura');
@@ -975,7 +992,7 @@ async function exportar(){
 }
 function importar(f){
   if(!f)return;if(cloudOn&&perfil&&!sup()){toast('Importação restrita à supervisão (LGPD).','warn');$('b-file').value='';return}
-  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!await dlgC('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);renderHistorico();atualizarDot();toast('Backup importado.','ok')}catch(e){toast('Arquivo de backup inválido.','err')}};r.readAsText(f);$('b-file').value='';
+  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!await dlgC('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}garantirCfgValida();sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);renderHistorico();atualizarDot();toast('Backup importado.','ok')}catch(e){toast('Arquivo de backup inválido.','err')}};r.readAsText(f);$('b-file').value='';
 }
 
 function qtdSol(i){
@@ -1190,6 +1207,7 @@ async function carregarConfigEmpresaNuvem(forcar=false){
       }
     }
     if(mudou||forcar){
+      garantirCfgValida();
       sv('fs_cfg',cfg);
       fillViaturas();
       renderPlantaoBar();
@@ -1353,6 +1371,7 @@ function aplicarIconesFixosUI(){
 }
 
 async function iniciar(){
+  garantirCfgValida();
   $('login').classList.add('hidden');if(sess)await carregarConfigEmpresaNuvem(true);const s=sup();
   if(s){
     limparResiduosLocalSupervisor();
@@ -1469,7 +1488,7 @@ function cancelarEdicao(){editId=null;$('btn-rem').textContent='Finalizar remoç
 function agEditar(id){const a=agData.find(x=>x.id===id);if(!a)return;const d=a.dados;agEd=id;fillViaturas();$('ag-nome').value=d.nome;$('ag-orig').value=d.origem;$('ag-dest').value=d.destino;$('ag-viat').value=d.viatura||'';$('ag-obs').value=d.obs||'';const t=new Date(a.quando);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('ag-quando').value=t.toISOString().slice(0,16);$('ag-btn').textContent='Salvar alterações';$('ag-ced').classList.remove('hidden');window.scrollTo(0,0)}
 function agCancelarEd(){agEd=null;['ag-nome','ag-orig','ag-dest','ag-obs','ag-quando'].forEach(i=>$(i).value='');if($('ag-viat'))$('ag-viat').value='';$('ag-btn').textContent='Agendar';$('ag-ced').classList.add('hidden')}
 
-function persist(syncViat=false,syncCarimbo=false){sv('fs_cfg',cfg);fillViaturas();renderPlantaoBar();atualizarSugestoesInsumos();if(syncViat&&sup())salvarViaturasNuvem();if(syncCarimbo&&sup())salvarCarimbosNuvem()}
+function persist(syncViat=false,syncCarimbo=false){garantirCfgValida();sv('fs_cfg',cfg);fillViaturas();renderPlantaoBar();atualizarSugestoesInsumos();if(syncViat&&sup())salvarViaturasNuvem();if(syncCarimbo&&sup())salvarCarimbosNuvem()}
 function renderCarimbosAjustes(){
   if(!sup())return;if($('cb-estilo'))$('cb-estilo').value=cfg.carimbos.estilo||'simples';if($('cb-alinhamento'))$('cb-alinhamento').value=cfg.carimbos.alinhamento||'centro';
   const lista=cfg.carimbos.lista||[],box=$('cb-lista');if(!box)return;
@@ -1478,6 +1497,7 @@ function renderCarimbosAjustes(){
 async function delCarimbo(i){if(!sup()){toast('Apenas a supervisão pode remover carimbos.','warn');return}if(await dlgC('Remover este carimbo cadastrado?')){cfg.carimbos.lista.splice(i,1);persist(false,true);renderCarimbosAjustes()}}
 
 function renderAjustes(open){
+  garantirCfgValida();
   aplicarTema(getTemaSalvo());
   atualizarStatusNotifUI();
   if($('meu-nome')&&perfil)$('meu-nome').value=perfil.nome||'';
