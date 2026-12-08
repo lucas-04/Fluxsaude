@@ -304,7 +304,7 @@ html[data-theme="auto"] .it input.low,html:not([data-theme]) .it input.low{backg
 <div class="card" id="login-card"><h2>Entrar</h2><div class="fg"><label for="lg-email">E-mail</label><input id="lg-email" type="email" autocomplete="username"></div><div class="fg"><label for="lg-pw">Senha</label><input id="lg-pw" type="password" autocomplete="current-password"></div>
 <p id="lg-msg" class="muted" role="alert"></p><button class="teal" id="lg-btn">Entrar</button><button class="sm sec" type="button" id="lg-forgot" style="margin-top:10px;width:100%">Esqueci minha senha</button>
 <p class="muted" style="margin-bottom:0">Sua sessão será mantida neste aparelho. Em dispositivos compartilhados, saia da conta ao terminar.</p></div>
-<div class="card hidden" id="recover-card"><h2>Recuperar senha</h2><p class="muted">Informe o e-mail cadastrado. Enviaremos um link para criar uma nova senha.</p><div class="fg"><label for="rc-email">E-mail</label><input id="rc-email" type="email" autocomplete="email"></div><p id="rc-msg" class="muted" role="alert"></p><button class="teal" id="rc-send">Enviar link</button><button class="sm sec" id="rc-back" style="margin-top:8px;width:100%">Voltar ao login</button></div>
+<div class="card hidden" id="recover-card"><h2>Recuperar senha</h2><p class="muted">Informe o e-mail cadastrado. Enviaremos um link para criar uma nova senha.</p><div class="fg"><label for="rc-email">E-mail</label><input id="rc-email" type="email" autocomplete="email"></div><p id="rc-msg" class="muted" role="alert"></p><button class="teal" id="rc-send">Enviar link</button><button class="sm sec" type="button" id="rc-back" style="margin-top:8px;width:100%">Voltar ao login</button></div>
 <div class="card hidden" id="newpass-card"><h2>Criar nova senha</h2><div class="fg"><label for="np-pw">Nova senha</label><input id="np-pw" type="password" autocomplete="new-password" minlength="6"></div><div class="fg"><label for="np-pw2">Confirmar nova senha</label><input id="np-pw2" type="password" autocomplete="new-password" minlength="6"></div><p id="np-msg" class="muted" role="alert"></p><button class="teal" id="np-save">Salvar nova senha</button></div>
 </div></div>
 <div id="dlg" class="hidden" role="dialog" aria-modal="true"><div class="dlg-box"><p id="dlg-msg"></p><input id="dlg-in" class="hidden" autocomplete="off"><div class="dlg-acts"><button class="sec" type="button" id="dlg-no">Cancelar</button><button class="teal" type="button" id="dlg-ok">OK</button></div></div></div>
@@ -933,10 +933,43 @@ async function notificarConclusaoRemocao(rec){
   toast(msg,'ok');await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()),title:'Remoção concluída — FluxSaúde',body:msg,schedule:{at:new Date(Date.now()+500)}}],true);
 }
 function limparCamposRemocao(){['r-nome','r-conv','r-guia','r-orig','r-dest','r-h-saida','r-h-chegada','r-h-retorno','r-ini','r-fim','r-relato','r-ins-nome'].forEach(id=>{if($(id))$(id).value=''});if($('r-ins-qtd'))$('r-ins-qtd').value='1';insumosRemocao=[];renderInsumosRemocao();calcKm();atualizarAlertaViaturaRemocao()}
+
+function normalizarCarimboObjeto(raw,fallbackNome='',fallbackCat='',fallbackReg=''){
+  const nome=String(raw?.nome??fallbackNome??'').trim();
+  const categoria=String(raw?.categoria??raw?.cargo??fallbackCat??(sup()?'Supervisão':'Enfermagem')).trim();
+  const registro=String(raw?.registro??raw?.coren??fallbackReg??'').trim();
+  return{
+    id:raw?.id||'carimbo_resol',
+    nome,
+    categoria,
+    registro
+  };
+}
+
 function obterCarimboProfissionalAtual(){
-  const nomeProf=String(perfil?.nome||'').trim(),corenProf=String(perfil?.coren||'').trim(),catProf=String(perfil?.categoria||perfil?.cargo||'').trim(),lista=cfg.carimbos?.lista||[];
-  const achado=lista.find(c=>(corenProf&&String(c.registro||'').toLowerCase()===corenProf.toLowerCase())||(nomeProf&&String(c.nome||'').toLowerCase()===nomeProf.toLowerCase()));
-  if(achado)return{...achado};if(nomeProf||corenProf||catProf)return{id:'perfil_atual',nome:nomeProf,categoria:catProf||(sup()?'Supervisão':'Enfermagem'),registro:corenProf};return lista[0]?{...lista[0]}:null;
+  const nomeProf=String(perfil?.nome||'').trim();
+  const corenProf=String(perfil?.coren||'').trim();
+  const catProf=String(perfil?.categoria||perfil?.cargo||'').trim();
+  const lista=Array.isArray(cfg.carimbos?.lista)?cfg.carimbos.lista:[];
+
+  const achado=lista.find(c=>
+    (corenProf&&String(c.registro||'').trim().toLowerCase()===corenProf.toLowerCase())||
+    (nomeProf&&String(c.nome||'').trim().toLowerCase()===nomeProf.toLowerCase())
+  );
+
+  if(achado){
+    return normalizarCarimboObjeto(achado,nomeProf,catProf,corenProf);
+  }
+
+  if(nomeProf||corenProf||catProf){
+    return normalizarCarimboObjeto({id:'perfil_atual',nome:nomeProf,categoria:catProf,registro:corenProf},nomeProf,catProf,corenProf);
+  }
+
+  if(lista[0]){
+    return normalizarCarimboObjeto(lista[0],'','Enfermagem','');
+  }
+
+  return{id:'sem_carimbo',nome:'',categoria:'Enfermagem',registro:''};
 }
 
 function salvarRemocao(){
@@ -944,18 +977,55 @@ function salvarRemocao(){
   if(!g('r-nome')||!g('r-orig')||!g('r-dest')){toast('Preencha paciente, origem e destino.','warn');return}
   if(!relato||relato.length<5){toast('Preencha o relato clínico / evolução de enfermagem para evitar glosa.','warn');$('r-relato').focus();return}
   if(isNaN(ini)||isNaN(fim)){toast('Informe o hodômetro inicial e final.','warn');return}if(fim<ini){toast('O hodômetro final não pode ser menor que o inicial.','warn');return}
-  const carimboAtual=obterCarimboProfissionalAtual(),M=ld(K_REM,[]);
-  const rec={viatura:$('r-viatura').value,nome:g('r-nome'),convenio:g('r-conv'),guia:g('r-guia'),trajeto:$('r-trajeto').value,origem:g('r-orig'),destino:g('r-dest'),horaSaida:g('r-h-saida'),horaChegada:g('r-h-chegada'),horaRetorno:g('r-h-retorno'),totalKm:fim-ini,kmIni:ini,kmFim:fim,insumos:insumosRemocao.map(x=>({...x})),relato,profissionalNome:carimboAtual?.nome||perfil?.nome||'',profissionalCategoria:carimboAtual?.categoria||perfil?.categoria||'',profissionalCoren:carimboAtual?.registro||perfil?.coren||'',profissionalPapel:perfil?.papel||'',carimbo:carimboAtual};
+
+  const carimboBase=obterCarimboProfissionalAtual();
+  const carimboNormalizado=normalizarCarimboObjeto(
+    carimboBase,
+    perfil?.nome||'',
+    perfil?.categoria||perfil?.cargo||'Enfermagem',
+    perfil?.coren||carimboBase?.registro||''
+  );
+  const registroFinal=carimboNormalizado.registro;
+
+  const M=ld(K_REM,[]);
+  const rec={
+    viatura:$('r-viatura').value,
+    nome:g('r-nome'),
+    convenio:g('r-conv'),
+    guia:g('r-guia'),
+    trajeto:$('r-trajeto').value,
+    origem:g('r-orig'),
+    destino:g('r-dest'),
+    horaSaida:g('r-h-saida'),
+    horaChegada:g('r-h-chegada'),
+    horaRetorno:g('r-h-retorno'),
+    totalKm:fim-ini,
+    kmIni:ini,
+    kmFim:fim,
+    insumos:insumosRemocao.map(x=>({...x})),
+    relato,
+    profissionalNome:carimboNormalizado.nome,
+    profissionalCategoria:carimboNormalizado.categoria,
+    profissionalCoren:registroFinal,
+    profissionalPapel:perfil?.papel||'',
+    carimbo:carimboNormalizado
+  };
+
   if(editId){
     const ix=M.findIndex(x=>x.id===editId);if(ix<0){toast('Registro não encontrado.','err');return}const antigo=M[ix];
     if(Array.isArray(antigo.insumos)&&antigo.insumos.length)aplicarMovimentoInsumosMaleta(antigo.viatura,antigo.insumos,+1);
     if(rec.insumos.length)aplicarMovimentoInsumosMaleta(rec.viatura,rec.insumos,-1);
-    M[ix]={...antigo,...rec,editadoEm:agora(),retificado:true};if(!sv(K_REM,M))return;enviarEdicao('remocao',M[ix]);cancelarEdicao(false);toast('Remoção atualizada e maleta ajustada.','ok');switchTab('history');return;
+    M[ix]={...antigo,...rec,editadoEm:agora(),retificado:true};if(!sv(K_REM,M))return;enviarEdicao('remocao',M[ix]);cancelarEdicao(false);
+    if(!registroFinal)toast('Remoção atualizada sem registro profissional (COREN) no carimbo.','warn');
+    else toast('Remoção atualizada e maleta ajustada.','ok');
+    switchTab('history');return;
   }
+
   const salvo={id:Date.now(),data:agora(),...rec};M.unshift(salvo);if(!sv(K_REM,M))return;
   const qtdDesc=rec.insumos.length?aplicarMovimentoInsumosMaleta(rec.viatura,rec.insumos,-1):0;enviar('remocao',salvo);
   if(agId){api('/rest/v1/agenda?id=eq.'+agId,{method:'PATCH',body:{status:'concluida'}}).catch(()=>{});agId=null}
   limparCamposRemocao();notificarConclusaoRemocao(salvo);
+  if(!registroFinal)toast('Atenção: remoção salva sem COREN no carimbo — ajuste na evolução ou nos carimbos.','warn');
   if(qtdDesc>0)switchTab('avisos');
   else switchTab('history');
 }
@@ -1109,20 +1179,69 @@ const detectarModeloPorConvenio=c=>{const s=String(c||'').trim().toLowerCase();r
 function obterBolinhaConvenio(convenio){const norm=String(convenio||'').trim().toLowerCase();if(!norm||norm==='sem convênio'||norm==='sem convenio'||norm==='—'||norm==='-')return null;const temIrh=/\birh\b/i.test(norm),temIassepe=/\biassepe\b/i.test(norm);return(!temIrh&&!temIassepe)?null:{topo:temIrh?'IRH':'',base:temIassepe?'IASSEPE':''}}
 function renderBolinhaConvenioHtml(convenio){const b=obterBolinhaConvenio(convenio);return b?`<div id="evo-bolinha" class="evo-stamp"><span>${esc(b.topo)}</span><span>${esc(b.base)}</span></div>`:`<div id="evo-bolinha" class="evo-stamp hidden" aria-hidden="true"></div>`}
 function atualizarBolinhaConvenioNaTela(valorConv){const el=$('evo-bolinha');if(!el)return;const b=obterBolinhaConvenio(valorConv);if(!b){el.classList.add('hidden');el.innerHTML='';return}el.classList.remove('hidden');el.innerHTML=`<span>${esc(b.topo)}</span><span>${esc(b.base)}</span>`}
+
 function renderCarimboRetangularHtml(carimboData){
   const estilo=cfg.carimbos?.estilo||'simples',alinhamento=cfg.carimbos?.alinhamento||'centro',clsEstilo=estilo==='dupla'?'st-dupla':(estilo==='compacto'?'st-compacto':'st-simples'),clsAl=alinhamento==='esquerda'?'al-esquerda':'al-centro';
-  const nome=String(carimboData?.nome||'').trim(),cat=String(carimboData?.categoria||'').trim(),reg=String(carimboData?.registro||'').trim();
+  const norm=normalizarCarimboObjeto(carimboData);
+  const nome=norm.nome,cat=norm.categoria,reg=norm.registro;
   if(!nome&&!cat&&!reg)return`<div class="carimbo-box ${clsEstilo} ${clsAl}" style="border-style:dashed;color:#64748b;font-size:10px">Carimbo não cadastrado</div>`;
-  return`<div class="carimbo-box ${clsEstilo} ${clsAl}">${nome?`<div class="carimbo-nome">${esc(nome)}</div>`:''}${cat?`<div class="carimbo-cat">${esc(cat)}</div>`:''}${reg?`<div class="carimbo-reg">${esc(reg)}</div>`:''}</div>`;
+  return`<div class="carimbo-box ${clsEstilo} ${clsAl}">${nome?`<div class="carimbo-nome">${esc(nome)}</div>`:''}${cat?`<div class="carimbo-cat">${esc(cat)}</div>`:''}${reg?`<div class="carimbo-reg">${esc(reg)}</div>`:`<div class="carimbo-cat" style="color:#b45309">Sem COREN / Registro</div>`}</div>`;
 }
+
 function resolverCarimboParaRemocao(m){
-  if(m?.carimbo&&(m.carimbo.nome||m.carimbo.registro))return{...m.carimbo};
-  const lista=cfg.carimbos?.lista||[],mCoren=String(m?.profissionalCoren||'').trim().toLowerCase(),mNome=String(m?.profissionalNome||'').trim().toLowerCase();
-  const achado=lista.find(c=>(mCoren&&String(c.registro||'').toLowerCase()===mCoren)||(mNome&&String(c.nome||'').toLowerCase()===mNome));
-  if(achado)return{...achado};if(m?.profissionalNome||m?.profissionalCoren||m?.profissionalCategoria)return{nome:m.profissionalNome||'',categoria:m.profissionalCategoria||'Enfermagem',registro:m.profissionalCoren||''};
-  return obterCarimboProfissionalAtual()||{nome:'',categoria:'',registro:''};
+  const lista=Array.isArray(cfg.carimbos?.lista)?cfg.carimbos.lista:[];
+  const mCoren=String(m?.profissionalCoren||m?.carimbo?.registro||'').trim().toLowerCase();
+  const mNome=String(m?.profissionalNome||m?.carimbo?.nome||'').trim().toLowerCase();
+  const mCat=String(m?.profissionalCategoria||m?.carimbo?.categoria||'').trim();
+
+  const achadoLista=lista.find(c=>
+    (mCoren&&String(c.registro||'').trim().toLowerCase()===mCoren)||
+    (mNome&&String(c.nome||'').trim().toLowerCase()===mNome)
+  );
+
+  if(m?.carimbo&&(m.carimbo.nome||m.carimbo.registro)){
+    return normalizarCarimboObjeto(
+      m.carimbo,
+      m.carimbo.nome||m.profissionalNome||achadoLista?.nome||'',
+      m.carimbo.categoria||m.profissionalCategoria||achadoLista?.categoria||'Enfermagem',
+      m.carimbo.registro||m.profissionalCoren||achadoLista?.registro||''
+    );
+  }
+
+  if(achadoLista){
+    return normalizarCarimboObjeto(achadoLista,mNome||achadoLista.nome,mCat||achadoLista.categoria,mCoren||achadoLista.registro);
+  }
+
+  if(m?.profissionalNome||m?.profissionalCoren||m?.profissionalCategoria){
+    return normalizarCarimboObjeto({nome:m.profissionalNome||'',categoria:mCat||'Enfermagem',registro:m.profissionalCoren||''});
+  }
+
+  return obterCarimboProfissionalAtual();
 }
-function selecionarCarimboEvo(idxStr){const c=(cfg.carimbos?.lista||[])[parseInt(idxStr,10)];if(c)carimboEvoSelecionado={...c};const slot=$('evo-carimbo-slot');if(slot)slot.innerHTML=renderCarimboRetangularHtml(carimboEvoSelecionado)}
+
+function selecionarCarimboEvo(idxStr){
+  if(idxStr===''||idxStr==null)return;
+  const c=(cfg.carimbos?.lista||[])[parseInt(idxStr,10)];
+  if(c){
+    carimboEvoSelecionado=normalizarCarimboObjeto(c);
+    if($('evo-cb-nome'))$('evo-cb-nome').value=carimboEvoSelecionado.nome;
+    if($('evo-cb-cat'))$('evo-cb-cat').value=carimboEvoSelecionado.categoria;
+    if($('evo-cb-reg'))$('evo-cb-reg').value=carimboEvoSelecionado.registro;
+    atualizarPreviewCarimboEvo();
+  }
+}
+
+function atualizarPreviewCarimboEvo(){
+  carimboEvoSelecionado=normalizarCarimboObjeto({
+    id:carimboEvoSelecionado?.id||'evo_custom',
+    nome:$('evo-cb-nome')?$('evo-cb-nome').value:carimboEvoSelecionado?.nome,
+    categoria:$('evo-cb-cat')?$('evo-cb-cat').value:carimboEvoSelecionado?.categoria,
+    registro:$('evo-cb-reg')?$('evo-cb-reg').value:carimboEvoSelecionado?.registro
+  });
+  const slot=$('evo-carimbo-slot');
+  if(slot)slot.innerHTML=renderCarimboRetangularHtml(carimboEvoSelecionado);
+}
+
 const renderLinhasEvolucaoHtml=(n=22)=>Array.from({length:n},()=>'<div class="evo-line-row"></div>').join('');
 
 function abrirEvolucaoModelo(remId,modeloForcado){
@@ -1131,8 +1250,10 @@ function abrirEvolucaoModelo(remId,modeloForcado){
   const dataCurta=(m.data||agora()).split(',')[0].trim(),convAtual=$('evo-conv-inp')?$('evo-conv-inp').value:(m.convenio||''),prontAtual=$('evo-pront-inp')?$('evo-pront-inp').value:(m.prontuario||'');
   const guiaAtual=m.guia||'',hrs=formatarHorariosRemocao(m);
   if(!modeloForcado||!carimboEvoSelecionado)carimboEvoSelecionado=resolverCarimboParaRemocao(m);
-  const listaCarimbos=cfg.carimbos?.lista||[],seletorCarimboSup=sup()&&listaCarimbos.length?`<label>Carimbo<select id="evo-carimbo-sel" onchange="selecionarCarimboEvo(this.value)"><option value="">Padrão do registro</option>${listaCarimbos.map((c,idx)=>`<option value="${idx}"${c.nome===carimboEvoSelecionado?.nome&&c.registro===carimboEvoSelecionado?.registro?' selected':''}>${esc(c.nome)} (${esc(c.registro||c.categoria||'Carimbo')})</option>`).join('')}</select></label>`:'';
-  $('pdf-content').innerHTML=`<div class="evo-controls no-print"><label>Modelo<select id="evo-tipo-sel" onchange="abrirEvolucaoModelo('${esc(remId)}', this.value)"><option value="clinica"${modelo==='clinica'?' selected':''}>Evolução Clínica</option><option value="enfermagem"${modelo==='enfermagem'?' selected':''}>Registro de Enfermagem</option></select></label><label>Prontuário<input type="text" id="evo-pront-inp" value="${esc(prontAtual)}" placeholder="Em branco" oninput="$('evo-pront-val').textContent=this.value"></label><label>Convênio<input type="text" id="evo-conv-inp" value="${esc(convAtual)}" placeholder="Ex.: IRH, IASSEPE ou em branco" oninput="atualizarBolinhaConvenioNaTela(this.value)"></label><label>Data<input type="text" id="evo-data-inp" value="${esc(dataCurta)}" oninput="$('evo-data-val').textContent=this.value"></label>${seletorCarimboSup}</div><div id="pdf-printable-area" class="evo-sheet"><div class="evo-page">${logoFluxSaudeSvg('evo-watermark',220,190)}<div class="evo-inner"><div class="evo-top"><div class="evo-brand-box"><div class="evo-brand-row">${logoFluxSaudeSvg('',34,30)}<span class="evo-brand-name"><span class="fl">Flux</span><span class="sa">Saúde</span></span></div><div class="evo-logo-sub">Assistência e Remoção</div></div><div><div class="evo-title">${esc(titulo)}</div><div class="evo-date-line">Data: <span id="evo-data-val">${esc(dataCurta)}</span>${hrs?' • '+esc(hrs):''}</div></div>${renderBolinhaConvenioHtml(convAtual)}</div><div class="evo-grid-hdr"><div class="evo-cell-hdr"><b>Paciente</b>${esc(m.nome||'')}</div><div class="evo-cell-hdr"><b>Prontuário${guiaAtual?' / Guia: '+esc(guiaAtual):''}</b><span id="evo-pront-val">${esc(prontAtual)}</span></div></div><div class="evo-lined"><div class="evo-lines-layer" aria-hidden="true">${renderLinhasEvolucaoHtml(22)}</div><div class="evo-text">${esc(m.relato||'')}</div></div><div class="evo-footer"><div><div><b>Viatura:</b> ${esc(m.viatura||'—')} • <b>Distância:</b> ${esc(m.totalKm??0)} km</div><div><b>Trajeto:</b> ${esc(m.origem||'')} ➔ ${esc(m.destino||'')}</div>${guiaAtual?`<div><b>Guia / Autorização:</b> ${esc(guiaAtual)}</div>`:''}</div><div class="evo-sign-area"><div id="evo-carimbo-slot" style="width:100%;display:flex;justify-content:flex-end">${renderCarimboRetangularHtml(carimboEvoSelecionado)}</div></div></div></div></div></div>`;
+  const listaCarimbos=cfg.carimbos?.lista||[];
+  const seletorCarimboSup=sup()&&listaCarimbos.length?`<label>Carimbo cadastrado<select id="evo-carimbo-sel" onchange="selecionarCarimboEvo(this.value)"><option value="">Selecionar carimbo...</option>${listaCarimbos.map((c,idx)=>`<option value="${idx}"${c.nome===carimboEvoSelecionado?.nome&&c.registro===carimboEvoSelecionado?.registro?' selected':''}>${esc(c.nome)} (${esc(c.registro||c.categoria||'Carimbo')})</option>`).join('')}</select></label>`:'';
+  const ajusteAvulsoCarimbo=sup()?`<label>Nome no carimbo<input type="text" id="evo-cb-nome" value="${esc(carimboEvoSelecionado?.nome||'')}" placeholder="Nome completo" oninput="atualizarPreviewCarimboEvo()"></label><label>Categoria<input type="text" id="evo-cb-cat" value="${esc(carimboEvoSelecionado?.categoria||'Enfermagem')}" placeholder="Ex.: Enfermeiro" oninput="atualizarPreviewCarimboEvo()"></label><label>Registro / COREN<input type="text" id="evo-cb-reg" value="${esc(carimboEvoSelecionado?.registro||'')}" placeholder="Ex.: COREN-PE 000000" oninput="atualizarPreviewCarimboEvo()"></label>`:'';
+  $('pdf-content').innerHTML=`<div class="evo-controls no-print"><label>Modelo<select id="evo-tipo-sel" onchange="abrirEvolucaoModelo('${esc(remId)}', this.value)"><option value="clinica"${modelo==='clinica'?' selected':''}>Evolução Clínica</option><option value="enfermagem"${modelo==='enfermagem'?' selected':''}>Registro de Enfermagem</option></select></label><label>Prontuário<input type="text" id="evo-pront-inp" value="${esc(prontAtual)}" placeholder="Em branco" oninput="$('evo-pront-val').textContent=this.value"></label><label>Convênio<input type="text" id="evo-conv-inp" value="${esc(convAtual)}" placeholder="Ex.: IRH, IASSEPE ou em branco" oninput="atualizarBolinhaConvenioNaTela(this.value)"></label><label>Data<input type="text" id="evo-data-inp" value="${esc(dataCurta)}" oninput="$('evo-data-val').textContent=this.value"></label>${seletorCarimboSup}${ajusteAvulsoCarimbo}</div><div id="pdf-printable-area" class="evo-sheet"><div class="evo-page">${logoFluxSaudeSvg('evo-watermark',220,190)}<div class="evo-inner"><div class="evo-top"><div class="evo-brand-box"><div class="evo-brand-row">${logoFluxSaudeSvg('',34,30)}<span class="evo-brand-name"><span class="fl">Flux</span><span class="sa">Saúde</span></span></div><div class="evo-logo-sub">Assistência e Remoção</div></div><div><div class="evo-title">${esc(titulo)}</div><div class="evo-date-line">Data: <span id="evo-data-val">${esc(dataCurta)}</span>${hrs?' • '+esc(hrs):''}</div></div>${renderBolinhaConvenioHtml(convAtual)}</div><div class="evo-grid-hdr"><div class="evo-cell-hdr"><b>Paciente</b>${esc(m.nome||'')}</div><div class="evo-cell-hdr"><b>Prontuário${guiaAtual?' / Guia: '+esc(guiaAtual):''}</b><span id="evo-pront-val">${esc(prontAtual)}</span></div></div><div class="evo-lined"><div class="evo-lines-layer" aria-hidden="true">${renderLinhasEvolucaoHtml(22)}</div><div class="evo-text">${esc(m.relato||'')}</div></div><div class="evo-footer"><div><div><b>Viatura:</b> ${esc(m.viatura||'—')} • <b>Distância:</b> ${esc(m.totalKm??0)} km</div><div><b>Trajeto:</b> ${esc(m.origem||'')} ➔ ${esc(m.destino||'')}</div>${guiaAtual?`<div><b>Guia / Autorização:</b> ${esc(guiaAtual)}</div>`:''}</div><div class="evo-sign-area"><div id="evo-carimbo-slot" style="width:100%;display:flex;justify-content:flex-end">${renderCarimboRetangularHtml(carimboEvoSelecionado)}</div></div></div></div></div></div>`;
   currentPdfDoc={prefix:'evolucao-fluxsaude-',id:m.id||Date.now()};
   abrirPdf();
 }
