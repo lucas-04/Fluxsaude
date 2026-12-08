@@ -1,37 +1,34 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#003366">
+<meta name="color-scheme" content="light dark">
 <title>FluxSaúde</title>
 <style>
-:root{--navy:#003366;--navy-d:#002244;--teal:#00a896;--teal-d:#008778;--bg:#f4f7fa;--card:#fff;--text:#1e293b;--bd:#cbd5e1;--bad:#dc2626;--bad-bg:#fee2e2;--warn:#d97706;--warn-bg:#fef3c7;--ok:#16a34a;--ok-bg:#dcfce7;--muted:#64748b}
+:root{--navy:#003366;--navy-d:#002244;--teal:#00a896;--teal-d:#008778;--bg:#f4f7fa;--card:#fff;--text:#1e293b;--bd:#cbd5e1;--bad:#dc2626;--bad-bg:#fee2e2;--warn:#d97706;--warn-bg:#fef3c7;--ok:#16a34a;--ok-bg:#dcfce7;--muted:#64748b;--ink:#003366}
 *{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .container{max-width:600px;margin:0 auto}
 header{display:flex;justify-content:center;margin-bottom:16px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand h1{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1}
-.fl{color:var(--navy)}.sa{color:var(--teal)}
-.tabs{display:flex;background:#e2e8f0;border-radius:10px;padding:4px;margin-bottom:16px;gap:2px}
-.tab{flex:1;position:relative;background:none;color:#475569;border:0;padding:9px 2px;font-size:.7rem;font-weight:600;border-radius:7px;width:auto;white-space:nowrap}
-.tab:hover{background:none}
-.tab.on{background:var(--card);color:var(--navy);box-shadow:0 2px 4px rgba(0,51,102,.12)}
+.fl{color:var(--ink)}.sa{color:var(--teal)}
 .dot{position:absolute;top:3px;right:5px;width:8px;height:8px;background:var(--bad);border-radius:50%;display:none}
-.card,.evo-controls,.pdf-bar{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 4px 6px -1px rgba(0,51,102,.05);margin-bottom:14px;border-top:3px solid var(--navy)}
+.card,.evo-controls,.pdf-bar{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 4px 6px -1px rgba(0,51,102,.05);margin-bottom:14px;border:1px solid #e2e8f0}
 .evo-controls,.pdf-bar{border-top:0;border:1px solid var(--bd);padding:10px;max-width:740px;margin:0 auto 12px}
-h2{font-size:1.05rem;margin:0 0 12px;color:var(--navy);border-bottom:2px solid #f1f5f9;padding-bottom:8px}
-label{display:block;font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:4px}
+h2{font-size:1.05rem;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px;border-bottom:1px solid #eef2f6;padding-bottom:10px}h2::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:var(--teal)}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:4px}
 .fg{margin-bottom:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:6px;font-size:.95rem;background:#fff;color:var(--text);font-family:inherit}
 input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 button{background:var(--navy);color:#fff;border:0;padding:13px 18px;font-size:.95rem;font-weight:600;border-radius:8px;cursor:pointer;width:100%}
 button:hover{background:var(--navy-d)}button:disabled{opacity:.6;cursor:not-allowed}
 .teal{background:var(--teal)}.teal:hover{background:var(--teal-d)}
-.sec{background:#e2e8f0;color:var(--navy)}.sec:hover{background:#cbd5e1}
+.sec{background:#e2e8f0;color:var(--ink)}.sec:hover{background:#cbd5e1}
 .sm{padding:6px 10px;font-size:.75rem;width:auto}
 .badx{background:var(--bad-bg);color:var(--bad)}.badx:hover{background:#fecaca}
 .hidden{display:none!important}
@@ -44,9 +41,9 @@ button:hover{background:var(--navy-d)}button:disabled{opacity:.6;cursor:not-allo
 details.kit{border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;background:#fff}
 details.kit>summary{cursor:pointer;padding:11px 12px;font-weight:700;font-size:.88rem;color:var(--teal-d);background:#f0fdfa;border-radius:8px;border-left:3px solid var(--teal)}
 details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding:6px 8px 10px}
-.it{display:grid;grid-template-columns:1fr 44px 54px 122px;gap:4px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:.8rem}
-.it.h{font-weight:700;color:var(--navy);font-size:.72rem}.it input{padding:6px;font-size:.82rem;text-align:center}.it input[type=date]{font-size:.72rem;padding:5px 3px}.it .c{text-align:center;color:var(--muted)}
-.vl-box{display:flex;flex-direction:column;gap:3px}.vl-sel{font-size:.7rem;padding:3px 4px;border-radius:5px;border:1px solid var(--bd);background:#f8fafc;color:var(--navy);font-weight:600}
+.it{display:grid;grid-template-columns:1fr 44px 54px 122px;gap:4px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.88rem}
+.it.h{font-weight:700;color:var(--ink);font-size:.76rem}.it input{padding:8px 4px;font-size:.95rem;text-align:center}.it input[type=date]{font-size:.76rem;padding:6px 3px}.it .c{text-align:center;color:var(--muted)}
+.vl-box{display:flex;flex-direction:column;gap:3px}.vl-sel{font-size:.7rem;padding:3px 4px;border-radius:5px;border:1px solid var(--bd);background:#f8fafc;color:var(--ink);font-weight:600}
 .vl-ind{font-size:.7rem;color:var(--muted);font-weight:600;text-align:center;padding:4px 2px;background:#f1f5f9;border-radius:5px}
 .row{display:flex;gap:6px;margin-bottom:6px;align-items:center}.row .q{width:64px;flex:none}
 .ins-add{display:grid;grid-template-columns:1fr 74px auto;gap:6px;align-items:center;margin-bottom:8px}
@@ -56,7 +53,7 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 .b-bad{background:var(--bad-bg);color:var(--bad)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-ok{background:var(--ok-bg);color:var(--ok)}
 .rec{background:#f8fafc;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid #e2e8f0;border-left:4px solid var(--navy)}.rec.bad{border-left-color:var(--bad)}.rec.ok{border-left-color:var(--ok)}
 .muted{color:var(--muted);font-size:.85rem}.metric{font-size:1.15rem;font-weight:700;color:var(--teal-d)}.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy-d);color:#fff;padding:11px 18px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:30}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy-d);color:#fff;padding:11px 18px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:30}
 #toast.show{opacity:1}
 #pdf-modal{position:fixed;inset:0;background:#e2e8f0;z-index:25;overflow:auto;padding:12px}.pdf-bar{display:flex;gap:8px;justify-content:space-between;align-items:center;max-width:740px}
 .pdf-sheet{max-width:720px;margin:0 auto;color:#1e293b;font-size:13px;background:transparent}
@@ -91,26 +88,47 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 .carimbo-cat{font-size:10px;font-weight:600;color:#334155;margin-top:1px}.carimbo-reg{font-size:10.5px;font-weight:700;color:#0f172a;margin-top:2px;white-space:nowrap}.carimbo-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px}
 @media print{body>*:not(#pdf-modal){display:none!important}#pdf-modal{position:static!important;padding:0!important;overflow:visible!important;background:#fff!important}.evo-sheet{box-shadow:none!important;padding:0!important}.no-print{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,51,102,.08)}
+.tab{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:var(--muted);border:0;padding:6px 2px;font-size:.68rem;font-weight:600;border-radius:8px;width:auto}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{background:none}.tab.on{color:var(--teal-d)}.tab.on svg{stroke-width:2.4}
+.dot{top:4px;right:calc(50% - 18px)}
+.resumo{display:flex;gap:8px;margin-bottom:12px}.resumo div{flex:1;text-align:center;padding:8px 4px;border-radius:8px;font-size:.7rem;font-weight:600;line-height:1.2}.resumo b{display:block;font-size:1.3rem}
+.r-bad{background:var(--bad-bg);color:var(--bad)}.r-warn{background:var(--warn-bg);color:var(--warn)}.r-ok{background:var(--ok-bg);color:var(--ok)}
+.it input.low{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:700}
+.vazio{text-align:center;color:var(--muted);font-size:.85rem;margin:6px 0;padding:34px 0 8px;position:relative}
+.vazio::before{content:"";position:absolute;top:2px;left:50%;width:26px;height:26px;margin-left:-13px;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sk{height:14px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,#e2e8f0,#f1f5f9,#e2e8f0);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+#dlg{position:fixed;inset:0;z-index:40;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg-box{background:var(--card);color:var(--text);border-radius:14px;padding:20px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#dlg-msg{margin:0 0 14px;white-space:pre-line;line-height:1.45;font-size:.95rem}#dlg-in{margin-bottom:14px}.dlg-acts{display:flex;gap:8px}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+@media(prefers-color-scheme:dark){
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac}
+.card,.evo-controls,.pdf-bar{border-color:#334155}h2{border-bottom-color:#334155}
+input,select,textarea{background:#0f172a;color:var(--text)}
+.sec{background:#334155;color:var(--text)}.sec:hover{background:#475569}.badx{color:#fca5a5}
+.plantao-bar,.plantao-bar.off,details.kit,.ins-chip,.rec,.carimbo-card,.vl-sel,.vl-ind{background:#16213a;border-color:#334155}
+.plantao-bar.off{background:#2a2110}details.kit>summary{background:#10303a}
+.it{border-bottom-color:#334155}.rec p,.rec div{border-color:#334155}
+.brand svg{background:#fff;border-radius:10px;padding:4px}
+.sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
+.it input.low{background:#450a0a}
+}
 </style>
 </head>
 <body>
 <div class="container">
 <header class="js-brand-header"></header>
 <div id="plantao-box" class="plantao-bar hidden"></div>
-<nav class="tabs">
-<button class="tab on" data-t="checklist">📋 Checklist</button>
-<button class="tab" data-t="avisos">🔔 Avisos<span id="dot" class="dot"></span></button>
-<button class="tab" data-t="field">🚑 Remoção</button>
-<button class="tab" data-t="history">📁 Histórico</button>
-<button class="tab hidden" data-t="painel">📊 Painel</button>
-<button class="tab hidden" data-t="agenda">📅 Agenda</button>
-<button class="tab" data-t="config">⚙️ Ajustes</button>
-</nav>
+<nav class="tabs" role="tablist"><button class="tab on" data-t="checklist" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Checklist</span></button><button class="tab" data-t="avisos" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Avisos</span><span id="dot" class="dot"></span></button><button class="tab" data-t="field" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Remoção</span></button><button class="tab" data-t="history" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Histórico</span></button><button class="tab hidden" data-t="painel" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Painel</span></button><button class="tab hidden" data-t="agenda" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Agenda</span></button><button class="tab" data-t="config" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Ajustes</span></button></nav>
 
 <section id="v-checklist" class="view">
 <div class="card"><h2>Checklist de maletas e viatura</h2>
 <p class="chk-tip"><b>Validade:</b> se houver mais de uma unidade, informe sempre a data mais próxima de vencer.</p>
 <div class="fg"><label for="chk-viatura">Viatura em operação</label><select id="chk-viatura"></select></div>
+<div id="chk-resumo" class="resumo"></div>
 <div class="fg"><input type="search" id="busca" placeholder="🔍 Buscar item ou medicamento" aria-label="Buscar item"></div>
 <div id="kits"></div>
 <div class="fg"><label for="chk-obs">Observações (<span id="chk-obs-v"></span>)</label><textarea id="chk-obs" rows="2"></textarea></div>
@@ -129,7 +147,8 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 <section id="v-field" class="view hidden">
 <div class="card hidden" id="ag-f"><h2>📅 Remoções agendadas</h2><div id="ag-lista-f"></div></div>
 <div class="card"><h2>1. Dados da remoção e autorização</h2>
-<div class="fg"><label for="r-viatura">Viatura</label><select id="r-viatura"></select></div>
+<div class="fg"><label for="r-viatura">Viatura</label><select id="r-viatura"></select>
+<p id="r-viat-alerta" class="muted hidden" style="margin:6px 0 0;color:var(--warn);font-size:.78rem"></p></div>
 <div class="fg"><label for="r-nome">Paciente</label><input id="r-nome" autocomplete="off"></div>
 <div class="g2">
   <div class="fg"><label for="r-conv">Convênio / tomador (opcional)</label><input id="r-conv" placeholder="Ex.: IRH, IASSEPE, Unimed"></div>
@@ -164,7 +183,7 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 <div class="card"><h2>4. Evolução clínica / registro de enfermagem</h2>
 <div class="fg"><label for="r-relato">Relato / intercorrências (obrigatório para evitar glosa)</label><textarea id="r-relato" rows="3" placeholder="Descreva estado do paciente, monitorização, condutas e intercorrências..."></textarea></div>
 <button id="btn-rem">Finalizar remoção</button>
-<button class="sec hidden" id="btn-ced" style="margin-top:8px" onclick="cancelarEdicao(true)">Cancelar edição</button></div>
+<button class="sec hidden" id="btn-ced" style="margin-top:8px" onclick="cancelarEdicao()">Cancelar edição</button></div>
 </section>
 
 <section id="v-history" class="view hidden">
@@ -193,6 +212,10 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 </section>
 
 <section id="v-config" class="view hidden">
+<div class="card"><h2>🔔 Alertas e notificações no celular</h2>
+<p id="notif-status-txt" class="muted" style="margin-top:0">Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.</p>
+<button class="sm teal" type="button" id="btn-ativar-notif" onclick="ativarNotifCelular(true)">🔔 Ativar notificações no celular</button>
+</div>
 <div class="card hidden" id="conta"><h2>👤 Conta e sigilo (LGPD)</h2><p id="conta-info" class="muted"></p><div id="conta-carimbo-preview" style="margin-bottom:10px"></div><p class="muted" style="font-size:.78rem">Dados sensíveis de saúde ficam protegidos por sigilo profissional e são removidos deste aparelho ao sair.</p><div class="fg"><label for="meu-nome">Meu nome (aparece nos plantões e no carimbo)</label><input id="meu-nome" autocomplete="name"></div><button class="sm teal" type="button" onclick="salvarMeuNome()" style="margin-bottom:10px">Salvar nome</button><button class="sm sec" onclick="sair()">Sair e verificar pendências</button></div>
 <div class="card hidden" id="cfg-viat-padrao"><h2>🚑 Viatura padrão do meu perfil</h2><p class="muted" style="margin-top:0">Defina se você trabalha fixo em uma viatura (ex.: UTI-15) ou em rodízio entre as viaturas da base.</p><div class="fg" style="margin-bottom:0"><select id="sel-viat-padrao"></select></div></div>
 <div class="card hidden" id="cfg-carimbos-sup"><h2>🪪 Carimbos Profissionais (Supervisão)</h2>
@@ -210,7 +233,7 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 <div class="card hidden" id="cfg-viat-sup"><h2>🚐 Viaturas da empresa (Supervisão)</h2><p class="muted">Apenas a supervisão pode cadastrar, renomear ou remover viaturas. A equipe seleciona a viatura do plantão.</p><div id="aj-viat"></div><button class="sm teal" id="add-viat">+ Viatura</button></div>
 <div id="cfg-op"><div class="card"><h2>🚐 Viaturas disponíveis</h2><p class="muted" id="viat-readonly-list"></p><button class="sm sec" type="button" onclick="sincronizarViaturasAgora()" style="margin-top:6px">🔄 Sincronizar viaturas da empresa</button></div>
 <div class="card"><h2>🎒 Kits, itens e cotas</h2><div id="aj-kits"></div><div class="acts"><button class="sm teal" id="add-kit">+ Kit</button><button class="sm sec" id="reset-cfg">Restaurar padrão</button></div></div></div>
-<footer style="text-align:center;margin-top:14px;padding-bottom:8px;font-size:.75rem;color:var(--muted)">v.1.2.7</footer>
+<footer style="text-align:center;margin-top:14px;padding-bottom:8px;font-size:.75rem;color:var(--muted)">v.1.3.0</footer>
 </section>
 </div>
 
@@ -226,9 +249,11 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 <div class="card hidden" id="recover-card"><h2>Recuperar senha</h2><p class="muted">Informe o e-mail cadastrado. Enviaremos um link para criar uma nova senha.</p><div class="fg"><label for="rc-email">E-mail</label><input id="rc-email" type="email" autocomplete="email"></div><p id="rc-msg" class="muted" role="alert"></p><button class="teal" id="rc-send">Enviar link</button><button class="sm sec" id="rc-back" style="margin-top:8px;width:100%">Voltar ao login</button></div>
 <div class="card hidden" id="newpass-card"><h2>Criar nova senha</h2><div class="fg"><label for="np-pw">Nova senha</label><input id="np-pw" type="password" autocomplete="new-password" minlength="6"></div><div class="fg"><label for="np-pw2">Confirmar nova senha</label><input id="np-pw2" type="password" autocomplete="new-password" minlength="6"></div><p id="np-msg" class="muted" role="alert"></p><button class="teal" id="np-save">Salvar nova senha</button></div>
 </div></div>
+<div id="dlg" class="hidden" role="dialog" aria-modal="true"><div class="dlg-box"><p id="dlg-msg"></p><input id="dlg-in" class="hidden" autocomplete="off"><div class="dlg-acts"><button class="sec" type="button" id="dlg-no">Cancelar</button><button class="teal" type="button" id="dlg-ok">OK</button></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
+const APP_VERSION='1.3.0';
 const KITS0=[
   ["🗄️ Parte Externa do Armário",[["Álcool 70% 500 - 1000 ml (Borrifador)",1],["Álcool Gel",1],["Ambú Adulto com Máscara e Reservatório",2],["Ambú Pediátrico com Máscara e Reservatório",1],["Aparadeira",1],["Bombona com Germe Rio",1],["Caixa de Pérfuro Cortante",1],["Cateter Tipo Óculos - Neo",1],["Cateter Tipo Óculos Longo - Adulto",2],["Circuito de Respirador",2],["Colar Cervical G",1],["Colar Cervical M",1],["Colar Cervical P",1],["Colar Cervical PP",1],["Copo Aspirador",2],["Eletrodos",5],["Equipo Parenteral BIC Fotossensível",1],["Equipo Parenteral Cristal BIC",1],["Espaço Morto",1],["Fita Tubular",1],["Frasco Umidificador",3],["Gel para ECG 100g",1],["Guarda-Chuva",1],["Kit de Drenagem Torácica Nº 28 - Pediátrico",1],["Kit de Drenagem Torácica Nº 34 - Adulto",1],["Kit de Lençol de Tecido",3],["Kit Venturi",2],["Lençol de Papel (Rolo)",1],["Luva de Procedimento - Caixa 50 Unid",1],["Manta Térmica",1],["Máscara de Micronebulização - Adulto",2],["Máscara de Micronebulização - Pediátrico",2],["Máscara de Venturi para TQT - Adulto",1],["Máscara de Venturi para TQT - Pediátrico",1],["Máscara Descartável - Caixa 50 Unid",1],["Máscara Não Reinalante - Adulto",1],["Máscara Não Reinalante - Pediátrico",1],["Pano Multiuso Perfex Descartável - Rolo",1],["Papagaio",1],["Saco de Lixo Branco (Pacote)",1],["Saco de Lixo Preto (Pacote)",1],["Sonda de Aspiração Nº 12",2],["Touca Descartável - Pacote com 100 Unid",1],["Tubo Extensor Estéril 2m para Aspiração",2]]],
   ["🫁 Kit de Intubação",[["Avental Descartável",2],["Cabo Laringo Adulto - com Pilhas",1],["Cabo Laringo Infantil - com Pilhas",1],["Cadarço",2],["Cânula de Guedel Nº 0",1],["Cânula de Guedel Nº 1,0",1],["Cânula de Guedel Nº 2,0",1],["Cânula de Guedel Nº 3,0",1],["Cânula de Guedel Nº 4,0",1],["Cânula de Guedel Nº 5,0",1],["Fio Guia - Adulto",1],["Fio Guia - Infantil",1],["Gaze Estéril",5],["Lâmina Laringo Curva Nº 1",1],["Lâmina Laringo Curva Nº 2",1],["Lâmina Laringo Curva Nº 3",1],["Lâmina Laringo Curva Nº 4",1],["Lâmina Laringo Reta Nº 1",1],["Lâmina Laringo Reta Nº 2",1],["Lâmina Laringo Reta Nº 3",1],["Lâmina Laringo Reta Nº 4",1],["Lidocaína Gel",1],["Luva Estéril",3],["Óculos de Proteção",1],["Pilha Reserva C",2],["Pilha Reserva Média AA",2],["Pinça Magyl",1],["Seringa de 10 ml",1],["Seringa de 20 ml",1],["Sonda de Aspiração Nº 06",3],["Sonda de Aspiração Nº 08",3],["Sonda de Aspiração Nº 10",3],["Sonda de Aspiração Nº 12",3],["Tubo Endotraqueal Nº 2,0",1],["Tubo Endotraqueal Nº 2,5",1],["Tubo Endotraqueal Nº 3,0",1],["Tubo Endotraqueal Nº 3,5",1],["Tubo Endotraqueal Nº 4,0",1],["Tubo Endotraqueal Nº 4,5",1],["Tubo Endotraqueal Nº 5,0",1],["Tubo Endotraqueal Nº 5,5",1],["Tubo Endotraqueal Nº 6,0",1],["Tubo Endotraqueal Nº 6,5",1],["Tubo Endotraqueal Nº 7,0",2],["Tubo Endotraqueal Nº 7,5",2],["Tubo Endotraqueal Nº 8,0",2],["Tubo Endotraqueal Nº 8,5",2],["Tubo Endotraqueal Nº 9,0",1],["Tubo Endotraqueal Nº 9,5",1]]],
@@ -249,7 +274,7 @@ const KITS0=[
   ["🔒 Bolsa de Ampolagem - Controlados",[["Amplictil (Cloridrato de Clorpromazina) 5mg/ml",2],["Diazepam 10 mg/2ml.",3],["Dormonid 5mg/ml - 10ml",2],["Dormonid 5mg/ml - 3ml",2],["Etomidato 2mg/ml",1],["Fenobarbital 200mg/ml (Gardenal)",2],["Fentanil 50mcg/ml - 10ml",2],["Flumazenil 0,5mg/5ml",2],["Haloperidol 5mg/ml - 1ml",1],["Hidantal (Fenitoína) 100 mg",5],["Morfina (Dimorf) 10mg/1ml",2],["Naloxone (Narcan) 0,4mg/ml",2],["Nubain 10mg/ml",1],["Succinin (Cloreto Suxametônio) 100mg",1],["Tramal 100 mg/2ml",2],["Tramal 50 mg/1ml",2]]]
 ];
 
-const ANTECEDENCIA_INICIO_MIN = 10; // Libera o botão "Iniciar remoção" 10 minutos antes do horário agendado
+const ANTECEDENCIA_INICIO_MIN = 10;
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -267,9 +292,70 @@ if(!cfg||!Array.isArray(cfg.kits)||!cfg.kits.length||!Array.isArray(cfg.viaturas
 if(!cfg.carimbos||!Array.isArray(cfg.carimbos.lista))cfg.carimbos=defCarimbosCfg();
 
 const K_CHK='checklists_fluxsaude',K_REM='missoes_fluxsaude',K_SOL='solicitacoes_fluxsaude',K_CHK_DRAFTS='fs_chk_drafts_by_viat',K_PLANTAO='fs_plantao_ativo',K_VIAT_PADRAO='fs_viatura_padrao_perfil',K_CONSUMO_VIAT='fs_consumo_viat',K_SOL_ENVIADAS='fs_sol_enviadas_viat';
+const K_LIMPAR=['fs_out','fs_bf',K_CHK_DRAFTS,K_CHK,K_REM,K_SOL,K_CONSUMO_VIAT,K_SOL_ENVIADAS,K_PLANTAO];
 let plantaoAtivo=ld(K_PLANTAO,null),viaturaPadraoPerfil=ld(K_VIAT_PADRAO,''),viatAtiva=(plantaoAtivo&&plantaoAtivo.viatura)||viaturaPadraoPerfil||ld('fs_viat_ativa',cfg.viaturas[0]||'UTI-15');
-let dirty=true,insumosRemocao=[],plantaoBusy=false;
+let insumosRemocao=[],plantaoBusy=false;
 const br=d=>d.split('-').reverse().join('/'),agora=()=>new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+function atualizarAlertaViaturaRemocao(){
+  const el=$('r-viat-alerta'),sel=$('r-viatura');
+  if(!el||!sel)return;
+  if(plantaoAtivo&&plantaoAtivo.viatura&&sel.value&&sel.value!==plantaoAtivo.viatura){
+    el.textContent=`⚠️ Atenção: seu plantão ativo está na ${plantaoAtivo.viatura}, mas você selecionou ${sel.value}.`;
+    el.classList.remove('hidden');
+  }else{
+    el.textContent='';
+    el.classList.add('hidden');
+  }
+}
+
+function atualizarStatusNotifUI(){
+  const txt=$('notif-status-txt'),btn=$('btn-ativar-notif');
+  if(!txt||!btn)return;
+  if(!('Notification' in window)){
+    txt.textContent='Este navegador não suporta notificações na barra do sistema.';
+    btn.disabled=true;return;
+  }
+  if(Notification.permission==='granted'){
+    txt.textContent='✅ Notificações ativadas neste celular. Os alertas aparecerão na barra superior.';
+    btn.textContent='🔔 Testar notificação no celular';
+  }else if(Notification.permission==='denied'){
+    txt.textContent='⚠️ Notificações bloqueadas no navegador. Toque no cadeado/configurações do site no Chrome e permita notificações.';
+    btn.textContent='🔔 Tentar ativar novamente';
+  }else{
+    txt.textContent='Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.';
+    btn.textContent='🔔 Ativar notificações no celular';
+  }
+}
+
+async function ativarNotifCelular(testar=false){
+  if(!('Notification' in window)){toast('Este navegador não suporta notificações.');return false}
+  if(Notification.permission==='denied'){
+    atualizarStatusNotifUI();
+    toast('Notificações bloqueadas nas configurações do site no Chrome.');
+    return false;
+  }
+  let perm=Notification.permission;
+  if(perm!=='granted')perm=await Notification.requestPermission();
+  atualizarStatusNotifUI();
+  if(perm==='granted'){
+    if(testar)await dispararNotifSistema('🔔 FluxSaúde','Notificações ativadas neste celular com sucesso!','teste_notif');
+    return true;
+  }
+  return false;
+}
+
+async function dispararNotifSistema(titulo,corpo,tag='fluxsaude'){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    const reg=await navigator.serviceWorker?.getRegistration();
+    if(reg&&reg.showNotification){
+      await reg.showNotification(titulo,{body:corpo,tag,renotify:true});
+      return;
+    }
+    new Notification(titulo,{body:corpo,tag});
+  }catch(_){}
+}
 
 function getViaturaPadraoEfetiva(){const p=String(perfil?.viatura_padrao||viaturaPadraoPerfil||'').trim();return cfg.viaturas.includes(p)?p:''}
 function getViaturaAtual(){
@@ -277,7 +363,11 @@ function getViaturaAtual(){
   const padrao=getViaturaPadraoEfetiva();if(padrao&&!cfg.viaturas.includes(viatAtiva))viatAtiva=padrao;
   if(!cfg.viaturas.includes(viatAtiva))viatAtiva=cfg.viaturas[0]||'UTI-15';return viatAtiva;
 }
-function setViaturaAtual(v){if(!v)return;viatAtiva=v;sv('fs_viat_ativa',v);['chk-viatura','r-viatura','hist-viatura'].forEach(id=>{const el=$(id);if(el&&[...el.options].some(o=>o.value===v))el.value=v})}
+function setViaturaAtual(v){
+  if(!v)return;viatAtiva=v;sv('fs_viat_ativa',v);
+  ['chk-viatura','r-viatura','hist-viatura'].forEach(id=>{const el=$(id);if(el&&[...el.options].some(o=>o.value===v))el.value=v});
+  atualizarAlertaViaturaRemocao();
+}
 
 async function registrarEventoPlantaoNuvem(acao,viatura,inicioFmt='',aguardarSync=false){
   if(!cloudOn||!sess||!perfil||sup())return;
@@ -293,10 +383,10 @@ async function registrarEventoPlantaoNuvem(acao,viatura,inicioFmt='',aguardarSyn
   }
 }
 
-function limparFilaPresa(){
+async function limparFilaPresa(){
   const q=ld('fs_out',[]);
   if(!q.length){toast('A fila de envio já está vazia.');return}
-  if(!confirm(`Remover ${q.length} item(ns) travado(s) da fila de sincronização deste aparelho?`))return;
+  if(!await dlgC(`Remover ${q.length} item(ns) travado(s) da fila de sincronização deste aparelho?`))return;
   localStorage.removeItem('fs_out');
   renderPlantaoBar();
   toast('Fila de envio limpa.');
@@ -341,6 +431,7 @@ function renderPlantaoBar(){
     box.classList.add('off');const padrao=getViaturaPadraoEfetiva()||getViaturaAtual();
     box.innerHTML=`<div class="plantao-top"><div class="plantao-info">🟡 <b>Nenhum plantão iniciado</b>${getViaturaPadraoEfetiva()?` • Padrão: <b>${esc(getViaturaPadraoEfetiva())}</b>`:' • Selecione a viatura do turno'}</div><div class="plantao-acts">${btnSync}${btnLimparFila}</div></div><div class="plantao-start-row"><select id="sel-inicio-plantao" aria-label="Viatura para iniciar plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padrao?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="iniciarPlantao()"${plantaoBusy?' disabled':''}>Iniciar plantão</button></div>`;
   }
+  atualizarAlertaViaturaRemocao();
 }
 
 async function iniciarPlantao(){
@@ -362,7 +453,7 @@ async function confirmarTrocaViaturaPlantao(){
   plantaoBusy=true;renderPlantaoBar();
   try{
     const drafts=ld(K_CHK_DRAFTS,{});
-    if(drafts[antigaViat]&&confirm(`Há um rascunho de checklist em aberto na ${antigaViat}. Deseja transferir esse preenchimento para a ${novaViat}?`)){drafts[novaViat]=drafts[antigaViat];delete drafts[antigaViat];sv(K_CHK_DRAFTS,drafts)}
+    if(drafts[antigaViat]&&await dlgC(`Há um rascunho de checklist em aberto na ${antigaViat}. Deseja transferir esse preenchimento para a ${novaViat}?`)){drafts[novaViat]=drafts[antigaViat];delete drafts[antigaViat];sv(K_CHK_DRAFTS,drafts)}
     const inicioAnterior=plantaoAtivo.inicio||'',novoInicio=agora();
     plantaoAtivo.viatura=novaViat;plantaoAtivo.inicio=novoInicio;plantaoAtivo.trocadoDe=antigaViat;plantaoAtivo.trocadoEm=novoInicio;
     sv(K_PLANTAO,plantaoAtivo);setViaturaAtual(novaViat);renderChecklist();
@@ -377,7 +468,7 @@ async function finalizarPlantao(){
   if(ld('fs_out',[]).length&&navigator.onLine&&sess&&perfil){try{await sync(false)}catch(_){}}
   const filaRest=ld('fs_out',[]),temDraft=!!ld(K_CHK_DRAFTS,{})[v];
   const msg=(filaRest.length||temDraft)?`Atenção: há ${filaRest.length} envio(s) pendente(s)${temDraft?' e rascunho de checklist em aberto':''}. Encerrar o plantão da ${v} mesmo assim?`:`Encerrar o plantão na viatura ${v}?`;
-  if(!confirm(msg))return;
+  if(!await dlgC(msg))return;
   plantaoBusy=true;
   try{
     plantaoAtivo=null;localStorage.removeItem(K_PLANTAO);
@@ -478,7 +569,7 @@ function status(i){
 function switchTab(t){
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!=='v-'+t));
-  if(t==='checklist')renderChecklist();if(t==='avisos')renderAvisos();if(t==='field'){fillViaturas();atualizarSugestoesInsumos();renderInsumosRemocao();if(cloudOn&&!sup())renderAgenda()}
+  if(t==='checklist')renderChecklist();if(t==='avisos')renderAvisos();if(t==='field'){fillViaturas();atualizarSugestoesInsumos();renderInsumosRemocao();atualizarAlertaViaturaRemocao();if(cloudOn&&!sup())renderAgenda()}
   if(t==='history')renderHistorico();if(t==='config')renderAjustes();if(t==='painel')renderPainel();if(t==='agenda')renderAgenda();
   if(cloudOn&&sess&&navigator.onLine&&['checklist','avisos','field','config'].includes(t)){
     carregarConfigEmpresaNuvem(false).then(mudou=>{
@@ -498,6 +589,7 @@ function fillViaturas(){
   const todas=viaturasConhecidas(ld(K_CHK,[]),ld(K_REM,[]),ld(K_SOL,[])),oAll=`<option value="__ALL__">Todas as viaturas</option>`+todas.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
   ['av-viatura','hist-viatura'].forEach(id=>{const s=$(id);if(s){const prev=s.value;s.innerHTML=oAll;if(prev&&[...s.options].some(op=>op.value===prev))s.value=prev;else if(!s.dataset.userPicked)s.value=vSel;else s.value='__ALL__'}});
   if($('viat-readonly-list'))$('viat-readonly-list').textContent='Viaturas cadastradas pela supervisão: '+cfg.viaturas.join(', ');
+  atualizarAlertaViaturaRemocao();
 }
 
 const chaveItemChk=(kitNome,itemNome)=>`${kitNome}||${itemNome}`;
@@ -505,7 +597,7 @@ function aplicarModoValidadeLinha(r){const sel=r.querySelector('.vl-sel'),inp=r.
 function salvarRascunhoChk(){
   const v=$('chk-viatura')?.value||getViaturaAtual(),allDrafts=ld(K_CHK_DRAFTS,{}),itensMap={};
   document.querySelectorAll('#kits .it[data-k]').forEach(r=>{const k=cfg.kits[r.dataset.k],it=k&&k.itens[r.dataset.i];if(!k||!it)return;const atRaw=r.querySelector('.at')?.value??'',vlRaw=r.querySelector('.vl')?.value??'',ind=r.querySelector('.vl-sel')?.value==='indeterminada';itensMap[chaveItemChk(k.nome,it.nome)]={atual:atRaw===''?it.cota:Math.max(0,parseInt(atRaw,10)||0),validade:ind?'':vlRaw,indeterminada:ind}});
-  allDrafts[v]={itens:itensMap,obs:$('chk-obs')?.value||''};sv(K_CHK_DRAFTS,allDrafts);
+  allDrafts[v]={itens:itensMap,obs:$('chk-obs')?.value||''};sv(K_CHK_DRAFTS,allDrafts);resumoChk();
 }
 function limparRascunhoChk(viatura){const allDrafts=ld(K_CHK_DRAFTS,{});delete allDrafts[viatura];sv(K_CHK_DRAFTS,allDrafts)}
 function getBaseChecklistViatura(viatura){
@@ -529,7 +621,7 @@ function renderChecklist(){
     r.querySelector('.vl')?.addEventListener('input',salvarRascunhoChk);r.querySelector('.vl')?.addEventListener('change',salvarRascunhoChk);
     r.querySelector('.vl-sel')?.addEventListener('change',()=>{aplicarModoValidadeLinha(r);salvarRascunhoChk()});
   });
-  dirty=false;if($('busca')&&$('busca').value.trim())filtrar();
+  resumoChk();if($('busca')&&$('busca').value.trim())filtrar();
 }
 
 function filtrar(){
@@ -542,7 +634,7 @@ function salvarChecklist(){
   const itens=[];document.querySelectorAll('#kits .it[data-k]').forEach(r=>{const k=cfg.kits[r.dataset.k],it=k.itens[r.dataset.i],ind=r.querySelector('.vl-sel')?.value==='indeterminada';itens.push({kit:k.nome,nome:it.nome,cota:it.cota,atual:Math.max(0,parseInt(r.querySelector('.at').value)||0),validade:ind?'':r.querySelector('.vl').value,indeterminada:ind})});
   const L=ld(K_CHK,[]),novoId=Date.now();
   L.unshift({id:novoId,data:agora(),viatura,itens,obs:$('chk-obs').value.trim(),responsavel:perfil?.nome||'',coren:perfil?.coren||''});
-  if(!sv(K_CHK,L))return;enviar('checklist',L[0]);limparRascunhoChk(viatura);$('chk-obs').value='';dirty=true;sincronizarNotificacoesValidade();toast('Checklist de '+viatura+' salvo.');switchTab('avisos');
+  if(!sv(K_CHK,L))return;enviar('checklist',L[0]);limparRascunhoChk(viatura);$('chk-obs').value='';sincronizarNotificacoesValidade();toast('Checklist de '+viatura+' salvo.');switchTab('avisos');
 }
 
 const viaturasConhecidas=(L=[],M=[],S=[])=>[...new Set([...cfg.viaturas,...L.map(c=>c.viatura),...M.map(m=>m.viatura),...S.map(s=>s.viatura),...Object.keys(ld(K_CONSUMO_VIAT,{}))].filter(Boolean))];
@@ -575,16 +667,27 @@ function pendenciasViatura(viatura,c){
   return lista;
 }
 
-const pendencias=c=>pendenciasViatura(c?.viatura||'',c);
 function atualizarDot(){const L=ld(K_CHK,[]);$('dot').style.display=viaturasConhecidas(L,ld(K_REM,[]),ld(K_SOL,[])).some(v=>{const c=L.find(x=>x.viatura===v);return pendenciasViatura(v,c).length>0})?'block':'none'}
 const notifIdFromUUID=id=>{const nums=String(id??'').replace(/\D/g,'').slice(-8),n=parseInt(nums,10);return Number.isFinite(n)&&n>0?n:Math.abs(String(id).split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0))%2147483647||1};
 const getLocalNotifPlugin=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications?Capacitor.Plugins.LocalNotifications:null;
 
 async function agendarNotificacoesLocais(listaNotif,pedirPermissao=false){
-  const ln=getLocalNotifPlugin();if(!ln||!Array.isArray(listaNotif)||!listaNotif.length)return;
+  if(!Array.isArray(listaNotif)||!listaNotif.length)return;
+  const agoraMs=Date.now();
+  for(const n of listaNotif){
+    const atMs=n?.schedule?.at?new Date(n.schedule.at).getTime():agoraMs;
+    if(atMs<=agoraMs+2500){
+      await dispararNotifSistema(n.title,n.body,'fs_'+n.id);
+    }
+  }
+  const ln=getLocalNotifPlugin();if(!ln)return;
   try{let perm=await ln.checkPermissions();if(perm.display!=='granted'&&pedirPermissao){await ln.requestPermissions();perm=await ln.checkPermissions()}if(perm.display==='granted')await ln.schedule({notifications:listaNotif})}catch(_){}
 }
-async function prepararNotificacoesLocais(){const ln=getLocalNotifPlugin();if(!ln)return;try{const perm=await ln.checkPermissions();if(perm.display!=='granted')await ln.requestPermissions();sincronizarNotificacoesValidade()}catch(_){}}
+async function prepararNotificacoesLocais(){
+  sincronizarNotificacoesValidade();
+  const ln=getLocalNotifPlugin();if(!ln)return;
+  try{const perm=await ln.checkPermissions();if(perm.display!=='granted')await ln.requestPermissions()}catch(_){}
+}
 
 async function sincronizarNotificacoesValidade(){
   const L=ld(K_CHK,[]),notificacoes=[];let seq=70000;
@@ -593,7 +696,7 @@ async function sincronizarNotificacoesValidade(){
     for(const it of c.itens){
       if(it.indeterminada||!it.validade)continue;const d=diasAte(it.validade);if(d===null)continue;seq++;
       if(d<=0){const chave=`val_${v}_${it.nome}_${it.validade}_${d<0?'vencido':'hoje'}`;if(!notifDisparadas.has(chave)){notifDisparadas.add(chave);notificacoes.push({id:seq,title:d<0?`⚠️ Item vencido (${v})`:`⚠️ Item vence hoje (${v})`,body:`${it.nome} — ${d<0?'vencido em '+br(it.validade):'validade vence hoje ('+br(it.validade)+')'}.`,schedule:{at:new Date(Date.now()+1500)}})}}
-      else if(d<=60){notificacoes.push({id:seq,title:`⚠️ Validade vence hoje (${v})`,body:`${it.nome} vence hoje (${br(it.validade)}).`,schedule:{at:new Date(it.validade+'T08:00:00')}})}
+      else if(d<=60){notificacoes.push({id:seq,title:`⚠️ Validade próxima (${v})`,body:`${it.nome} vence em ${d} d (${br(it.validade)}).`,schedule:{at:new Date(it.validade+'T08:00:00')}})}
     }
   }
   if(notificacoes.length)await agendarNotificacoesLocais(notificacoes.slice(0,25),false);
@@ -610,7 +713,7 @@ async function renderAvisos(){
   const selEl=$('av-viatura'),filtro=selEl?.value||getViaturaAtual();
   const pintar=listaChecklists=>{
     const todasV=viaturasConhecidas(listaChecklists,ld(K_REM,[]),ld(K_SOL,[])),alvos=filtro==='__ALL__'?todasV:todasV.filter(v=>v===filtro);
-    if(!alvos.length){$('avisos').innerHTML='<p class="muted">Nenhuma viatura encontrada para este filtro.</p>';return}
+    if(!alvos.length){$('avisos').innerHTML='<p class="vazio">Nenhuma viatura encontrada para este filtro.</p>';return}
     $('avisos').innerHTML=alvos.map(v=>{
       const c=listaChecklists.find(x=>x.viatura===v),p=pendenciasViatura(v,c);
       if(!c&&!p.length)return`<div class="rec"><strong>${esc(v)}</strong><p class="muted" style="margin:4px 0 0">Sem checklist registrado para esta viatura.</p></div>`;
@@ -631,7 +734,7 @@ async function notificarConclusaoRemocao(rec){
   const msg=`Remoção concluída — ${rec.nome} (${rec.viatura||'—'}) • ${rec.totalKm} km${resumoIns}.`;
   toast('✅ '+msg);await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()),title:'✅ Remoção concluída — FluxSaúde',body:msg,schedule:{at:new Date(Date.now()+500)}}],true);
 }
-function limparCamposRemocao(){['r-nome','r-conv','r-guia','r-orig','r-dest','r-h-saida','r-h-chegada','r-h-retorno','r-ini','r-fim','r-relato','r-ins-nome'].forEach(id=>{if($(id))$(id).value=''});if($('r-ins-qtd'))$('r-ins-qtd').value='1';insumosRemocao=[];renderInsumosRemocao();calcKm()}
+function limparCamposRemocao(){['r-nome','r-conv','r-guia','r-orig','r-dest','r-h-saida','r-h-chegada','r-h-retorno','r-ini','r-fim','r-relato','r-ins-nome'].forEach(id=>{if($(id))$(id).value=''});if($('r-ins-qtd'))$('r-ins-qtd').value='1';insumosRemocao=[];renderInsumosRemocao();calcKm();atualizarAlertaViaturaRemocao()}
 function obterCarimboProfissionalAtual(){
   const nomeProf=String(perfil?.nome||'').trim(),corenProf=String(perfil?.coren||'').trim(),catProf=String(perfil?.categoria||perfil?.cargo||'').trim(),lista=cfg.carimbos?.lista||[];
   const achado=lista.find(c=>(corenProf&&String(c.registro||'').toLowerCase()===corenProf.toLowerCase())||(nomeProf&&String(c.nome||'').toLowerCase()===nomeProf.toLowerCase()));
@@ -665,19 +768,19 @@ function renderHistorico(evitarLoopNuvem=false){
   fillViaturas();const filtro=$('hist-viatura')?.value||getViaturaAtual(),byV=arr=>filtro==='__ALL__'?arr:arr.filter(x=>x.viatura===filtro),podeExportar=!cloudOn||!perfil||sup();
   if($('sec-backup')){$('b-exp').classList.toggle('hidden',!podeExportar);$('b-imp').classList.toggle('hidden',!podeExportar);$('backup-nota').textContent=podeExportar?'Exporte ou restaure uma cópia de segurança dos dados deste aparelho.':'Por segurança (LGPD), a exportação de backup completo fica restrita à supervisão.'}
   renderSolHist(filtro);const L=byV(ld(K_CHK,[])),M=byV(ld(K_REM,[]));
-  $('h-chk').innerHTML=L.length?L.map(c=>{const p=pendencias(c);return`<div class="rec ${p.length?'bad':'ok'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(c.viatura)}</strong><span class="badge ${p.length?'b-bad':'b-ok'}">${p.length?'⚠️ '+p.length+' pendência(s)':'✅ 100% OK'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(c.data)}${c.obs?' • '+esc(c.obs):''}</p>${p.map(x=>`<div style="font-size:.75rem;color:var(--bad)">• <b>${esc(x.i.nome)}:</b> ${esc(x.s.a.join(' | '))}</div>`).join('')}<div class="acts"><button class="sm sec" onclick="corrigirViaturaChecklist(${c.id})">🔄 Corrigir viatura</button><button class="sm badx" onclick="apagar('${K_CHK}',${c.id})">Excluir</button></div></div>`}).join(''):'<p class="muted">Nenhum checklist registrado para esta seleção.</p>';
-  $('h-rem').innerHTML=M.length?M.map(m=>{const hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>🧪 Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'',guiaTxt=m.guia?` • Guia: ${esc(m.guia)}`:'';return`<div class="rec"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(m.nome)}</strong><div><span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span></div></div><p class="muted" style="margin:6px 0">📍 ${esc(m.origem)} ➔ ${esc(m.destino)}<br>🚑 ${esc(m.viatura||'—')} • 🚗 ${m.totalKm} km (${esc(m.trajeto)})${guiaTxt}${hrs?'<br>⏱️ '+esc(hrs):''}${insTxt}<br>🕒 ${esc(m.data)}</p><div style="background:#fff;padding:8px;border-radius:4px;border:1px solid #e2e8f0;font-size:.82rem">💬 <i>${esc(m.relato||'Sem relato.')}</i></div><div class="acts"><button class="sm teal" onclick="editarRemocao(${m.id})">✏️ Editar</button><button class="sm sec" onclick="compartilhar(${m.id})">Compartilhar resumo</button><button class="sm badx" onclick="apagar('${K_REM}',${m.id})">Excluir</button></div></div>`}).join(''):'<p class="muted">Nenhuma remoção registrada para esta seleção.</p>';
+  $('h-chk').innerHTML=L.length?L.map(c=>{const p=pendenciasViatura(c?.viatura||'',c);return`<div class="rec ${p.length?'bad':'ok'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(c.viatura)}</strong><span class="badge ${p.length?'b-bad':'b-ok'}">${p.length?'⚠️ '+p.length+' pendência(s)':'✅ 100% OK'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(c.data)}${c.obs?' • '+esc(c.obs):''}</p>${p.map(x=>`<div style="font-size:.75rem;color:var(--bad)">• <b>${esc(x.i.nome)}:</b> ${esc(x.s.a.join(' | '))}</div>`).join('')}<div class="acts"><button class="sm sec" onclick="corrigirViaturaChecklist(${c.id})">🔄 Corrigir viatura</button><button class="sm badx" onclick="apagar('${K_CHK}',${c.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhum checklist registrado para esta seleção.</p>';
+  $('h-rem').innerHTML=M.length?M.map(m=>{const hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>🧪 Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'',guiaTxt=m.guia?` • Guia: ${esc(m.guia)}`:'';return`<div class="rec"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(m.nome)}</strong><div><span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span></div></div><p class="muted" style="margin:6px 0">📍 ${esc(m.origem)} ➔ ${esc(m.destino)}<br>🚑 ${esc(m.viatura||'—')} • 🚗 ${m.totalKm} km (${esc(m.trajeto)})${guiaTxt}${hrs?'<br>⏱️ '+esc(hrs):''}${insTxt}<br>🕒 ${esc(m.data)}</p><div style="background:#fff;padding:8px;border-radius:4px;border:1px solid #e2e8f0;font-size:.82rem">💬 <i>${esc(m.relato||'Sem relato.')}</i></div><div class="acts"><button class="sm teal" onclick="editarRemocao(${m.id})">✏️ Editar</button><button class="sm sec" onclick="compartilhar(${m.id})">Compartilhar resumo</button><button class="sm badx" onclick="apagar('${K_REM}',${m.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhuma remoção registrada para esta seleção.</p>';
   if(!evitarLoopNuvem&&cloudOn&&sess&&!sup()&&navigator.onLine)sincronizarLeituraFuncionarioNuvem(false).then(atualizou=>{if(atualizou)renderHistorico(true)});
 }
 
-function corrigirViaturaChecklist(id){
+async function corrigirViaturaChecklist(id){
   const L=ld(K_CHK,[]),ix=L.findIndex(x=>x.id===id);if(ix<0)return;
-  const atual=L[ix].viatura||'',opcoes=cfg.viaturas.join(', '),nova=prompt(`Viatura atual: ${atual}\nDigite a viatura correta (${opcoes}):`,atual);
+  const atual=L[ix].viatura||'',opcoes=cfg.viaturas.join(', '),nova=await dlgP(`Viatura atual: ${atual}\nDigite a viatura correta (${opcoes}):`,atual);
   if(!nova||!nova.trim())return;const limpa=nova.trim();if(!cfg.viaturas.includes(limpa)){toast('Viatura inválida. Escolha entre: '+opcoes);return}if(limpa===atual)return;
   L[ix].viatura=limpa;L[ix].editadoEm=agora();if(!sv(K_CHK,L))return;enviarEdicao('checklist',L[ix]);renderHistorico();atualizarDot();toast('Viatura do checklist corrigida para '+limpa+'.');
 }
 function enfileirarExclusaoNuvem(tipo,id){if(!cloudOn||!sess||sup())return;const lid=String(id),q=ld('fs_out',[]).filter(x=>!(x.tipo===tipo&&String(x.local_id)===lid));q.push({op:'del',tipo,local_id:lid});sv('fs_out',q);renderPlantaoBar();sync(false)}
-function apagar(k,id){if(!confirm('Excluir este registro? Isso não pode ser desfeito.'))return;sv(k,ld(k,[]).filter(x=>String(x.id)!==String(id)));if(k===K_SOL)enfileirarExclusaoNuvem('solicitacao',id);else if(k===K_CHK)enfileirarExclusaoNuvem('checklist',id);else if(k===K_REM)enfileirarExclusaoNuvem('remocao',id);renderHistorico();atualizarDot();toast('Registro excluído.')}
+async function apagar(k,id){if(!await dlgC('Excluir este registro? Isso não pode ser desfeito.'))return;sv(k,ld(k,[]).filter(x=>String(x.id)!==String(id)));if(k===K_SOL)enfileirarExclusaoNuvem('solicitacao',id);else if(k===K_CHK)enfileirarExclusaoNuvem('checklist',id);else if(k===K_REM)enfileirarExclusaoNuvem('remocao',id);renderHistorico();atualizarDot();toast('Registro excluído.')}
 
 const nat=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
 async function compartilharTexto(t){try{if(nat())await Capacitor.Plugins.Share.share({text:t});else if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Resumo copiado.')}}catch(e){}}
@@ -685,13 +788,13 @@ async function compartilhar(id){const m=ld(K_REM,[]).find(x=>x.id===id);if(!m)re
 
 async function exportar(){
   if(cloudOn&&perfil&&!sup()){toast('Exportação restrita à supervisão (LGPD).');return}
-  const d={versao:'1.2.7',cfg,checklists:ld(K_CHK,[]),remocoes:ld(K_REM,[]),solicitacoes:ld(K_SOL,[])},nome='fluxsaude-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  const d={versao:APP_VERSION,cfg,checklists:ld(K_CHK,[]),remocoes:ld(K_REM,[]),solicitacoes:ld(K_SOL,[])},nome='fluxsaude-backup-'+new Date().toISOString().slice(0,10)+'.json';
   if(nat()){try{const r=await Capacitor.Plugins.Filesystem.writeFile({path:nome,data:JSON.stringify(d),directory:'CACHE',encoding:'utf8'});await Capacitor.Plugins.Share.share({title:'Backup FluxSaúde',url:r.uri})}catch(e){toast('Não foi possível exportar o backup.')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();toast('Backup gerado.');
 }
 function importar(f){
   if(!f)return;if(cloudOn&&perfil&&!sup()){toast('Importação restrita à supervisão (LGPD).');$('b-file').value='';return}
-  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!confirm('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);dirty=true;renderHistorico();atualizarDot();toast('Backup importado.')}catch(e){toast('Arquivo de backup inválido.')}};r.readAsText(f);$('b-file').value='';
+  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!await dlgC('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);renderHistorico();atualizarDot();toast('Backup importado.')}catch(e){toast('Arquivo de backup inválido.')}};r.readAsText(f);$('b-file').value='';
 }
 
 function qtdSol(i){
@@ -742,7 +845,7 @@ async function solEnviar(copiar){
 }
 function renderSolHist(filtro='__ALL__'){
   const allS=ld(K_SOL,[]),S=filtro==='__ALL__'?allS:allS.filter(x=>x.viatura===filtro);
-  $('h-sol').innerHTML=S.length?S.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'✅ Recebida':'⏳ Pendente'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}${s.obs?`<p class="muted" style="margin:4px 0;font-size:.78rem">📝 ${esc(s.obs)}</p>`:''}<div class="acts"><button class="sm sec" onclick="solPdf(${s.id})">📄 PDF / Imprimir</button><button class="sm teal" onclick="solStatus(${s.id})">${ok?'Reabrir':'Marcar recebida'}</button><button class="sm badx" onclick="apagar('${K_SOL}',${s.id})">Excluir</button></div></div>`}).join(''):'<p class="muted">Nenhuma solicitação para esta seleção.</p>';
+  $('h-sol').innerHTML=S.length?S.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'✅ Recebida':'⏳ Pendente'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}${s.obs?`<p class="muted" style="margin:4px 0;font-size:.78rem">📝 ${esc(s.obs)}</p>`:''}<div class="acts"><button class="sm sec" onclick="solPdf(${s.id})">📄 PDF / Imprimir</button><button class="sm teal" onclick="solStatus(${s.id})">${ok?'Reabrir':'Marcar recebida'}</button><button class="sm badx" onclick="apagar('${K_SOL}',${s.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhuma solicitação para esta seleção.</p>';
 }
 
 function initSignatureCanvas(canvasId,imgId,solId,fieldKey){
@@ -756,8 +859,7 @@ function initSignatureCanvas(canvasId,imgId,solId,fieldKey){
   resize();
   const cur=ld(K_SOL,[]).find(x=>x.id===solId);
   if(cur&&cur[fieldKey]){const saved=new Image();saved.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(saved,0,0,canvas.width,canvas.height);canvas.dataset.signed='1';img.src=cur[fieldKey];img.classList.remove('hidden')};saved.src=cur[fieldKey]}
-  if(window.PointerEvent){canvas.addEventListener('pointerdown',start,{passive:false});canvas.addEventListener('pointermove',move,{passive:false});canvas.addEventListener('pointerup',end,{passive:false});canvas.addEventListener('pointercancel',end,{passive:false})}
-  else{canvas.addEventListener('touchstart',start,{passive:false});canvas.addEventListener('touchmove',move,{passive:false});canvas.addEventListener('touchend',end,{passive:false});canvas.addEventListener('mousedown',start);window.addEventListener('mousemove',move);window.addEventListener('mouseup',end)}
+  canvas.addEventListener('pointerdown',start,{passive:false});canvas.addEventListener('pointermove',move,{passive:false});canvas.addEventListener('pointerup',end,{passive:false});canvas.addEventListener('pointercancel',end,{passive:false});
   canvas._clearSig=()=>{resize();ctx.clearRect(0,0,canvas.width,canvas.height);canvas.dataset.signed='0';persistSig()};
 }
 function limparAssinatura(canvasId){const c=$(canvasId);if(c&&typeof c._clearSig==='function')c._clearSig()}
@@ -770,8 +872,9 @@ function solPdf(id){
   const rows=s.itens.map((i,idx)=>`<tr><td style="text-align:center">${idx+1}</td><td>${formatarItemPdf(i.nome)}</td><td>${esc(i.motivo||'Reposição')}</td><td style="text-align:center"><b>${i.qtd}</b></td><td style="text-align:center">${boxCheck}</td></tr>`).join('');
   $('pdf-content').innerHTML=`<div class="pdf-sign-editor no-print"><div class="sig-tools" style="margin-top:0;margin-bottom:8px"><span class="sig-hint">✍️ Assinatura do Solicitante (desenhe abaixo)</span><button class="sm sec" type="button" onclick="limparAssinatura('sig-sol-canvas')">Limpar</button></div><canvas id="sig-sol-canvas" class="sig-canvas" aria-label="Assinar como solicitante"></canvas></div><div id="pdf-printable-area" style="background:#fff;padding:8px"><div class="pdf-top"><div class="pdf-brand">Flux<span>Saúde</span></div><div style="text-align:right"><strong>REQUISIÇÃO DE MATERIAL / FARMÁCIA</strong><br><span style="color:#64748b;font-size:11px">Protocolo #${s.id}</span></div></div><div class="pdf-meta"><div><b>Viatura:</b> ${esc(s.viatura)}</div><div><b>Data/Hora:</b> ${esc(s.data)}</div><div><b>Status:</b> ${s.status==='recebida'?'Recebida':'Pendente'}</div><div><b>Total de itens:</b> ${s.itens.length}</div></div><table><colgroup><col style="width:36px"><col style="width:43%"><col style="width:24%"><col style="width:54px"><col style="width:76px"></colgroup><thead><tr><th style="text-align:center">#</th><th>Material / Medicamento</th><th>Motivo</th><th style="text-align:center;white-space:nowrap">Qtd.</th><th style="text-align:center;white-space:nowrap">Conferido</th></tr></thead><tbody>${rows}</tbody></table><div class="pdf-obs"><b>Observações:</b> ${esc(s.obs||'Nenhuma.')}</div><div class="pdf-signs"><div class="pdf-sign-box"><div class="sig-slot"><img id="sig-sol-img" class="sig-img hidden" alt="Assinatura do solicitante"></div><div class="pdf-sign">Solicitante (Enfermagem / Operação)</div></div><div class="pdf-sign-box"><div class="sig-slot"></div><div class="pdf-sign">Dispensação (Farmácia / Almoxarifado)</div></div></div></div>`;
   initSignatureCanvas('sig-sol-canvas','sig-sol-img',s.id,'assinaturaSolicitante');
-  $('pdf-share-btn').onclick=()=>gerarECompartilharPdf(true);$('pdf-print-btn').onclick=()=>gerarECompartilharPdf(false);$('pdf-modal').classList.remove('hidden');$('pdf-modal').scrollTop=0;
+  abrirPdf();
 }
+function abrirPdf(){$('pdf-share-btn').onclick=()=>gerarECompartilharPdf(true);$('pdf-print-btn').onclick=()=>gerarECompartilharPdf(false);$('pdf-modal').classList.remove('hidden');$('pdf-modal').scrollTop=0;}
 function fecharPdf(){$('pdf-modal').classList.add('hidden')}
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onloadend=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})}
 
@@ -833,12 +936,13 @@ function abrirEvolucaoModelo(remId,modeloForcado){
   const listaCarimbos=cfg.carimbos?.lista||[],seletorCarimboSup=sup()&&listaCarimbos.length?`<label>Carimbo<select id="evo-carimbo-sel" onchange="selecionarCarimboEvo(this.value)"><option value="">Padrão do registro</option>${listaCarimbos.map((c,idx)=>`<option value="${idx}"${c.nome===carimboEvoSelecionado?.nome&&c.registro===carimboEvoSelecionado?.registro?' selected':''}>${esc(c.nome)} (${esc(c.registro||c.categoria||'Carimbo')})</option>`).join('')}</select></label>`:'';
   $('pdf-content').innerHTML=`<div class="evo-controls no-print"><label>Modelo<select id="evo-tipo-sel" onchange="abrirEvolucaoModelo('${esc(remId)}', this.value)"><option value="clinica"${modelo==='clinica'?' selected':''}>Evolução Clínica</option><option value="enfermagem"${modelo==='enfermagem'?' selected':''}>Registro de Enfermagem</option></select></label><label>Prontuário<input type="text" id="evo-pront-inp" value="${esc(prontAtual)}" placeholder="Em branco" oninput="$('evo-pront-val').textContent=this.value"></label><label>Convênio<input type="text" id="evo-conv-inp" value="${esc(convAtual)}" placeholder="Ex.: IRH, IASSEPE ou em branco" oninput="atualizarBolinhaConvenioNaTela(this.value)"></label><label>Data<input type="text" id="evo-data-inp" value="${esc(dataCurta)}" oninput="$('evo-data-val').textContent=this.value"></label>${seletorCarimboSup}</div><div id="pdf-printable-area" class="evo-sheet"><div class="evo-page">${logoFluxSaudeSvg('evo-watermark',220,190)}<div class="evo-inner"><div class="evo-top"><div class="evo-brand-box"><div class="evo-brand-row">${logoFluxSaudeSvg('',34,30)}<span class="evo-brand-name"><span class="fl">Flux</span><span class="sa">Saúde</span></span></div><div class="evo-logo-sub">Assistência e Remoção</div></div><div><div class="evo-title">${esc(titulo)}</div><div class="evo-date-line">Data: <span id="evo-data-val">${esc(dataCurta)}</span>${hrs?' • '+esc(hrs):''}</div></div>${renderBolinhaConvenioHtml(convAtual)}</div><div class="evo-grid-hdr"><div class="evo-cell-hdr"><b>Paciente</b>${esc(m.nome||'')}</div><div class="evo-cell-hdr"><b>Prontuário${guiaAtual?' / Guia: '+esc(guiaAtual):''}</b><span id="evo-pront-val">${esc(prontAtual)}</span></div></div><div class="evo-lined"><div class="evo-lines-layer" aria-hidden="true">${renderLinhasEvolucaoHtml(22)}</div><div class="evo-text">${esc(m.relato||'')}</div></div><div class="evo-footer"><div><div><b>Viatura:</b> ${esc(m.viatura||'—')} • <b>Distância:</b> ${esc(m.totalKm??0)} km</div><div><b>Trajeto:</b> ${esc(m.origem||'')} ➔ ${esc(m.destino||'')}</div>${guiaAtual?`<div><b>Guia / Autorização:</b> ${esc(guiaAtual)}</div>`:''}</div><div class="evo-sign-area"><div id="evo-carimbo-slot" style="width:100%;display:flex;justify-content:flex-end">${renderCarimboRetangularHtml(carimboEvoSelecionado)}</div></div></div></div></div></div>`;
   currentPdfDoc={prefix:'evolucao-fluxsaude-',id:m.id||Date.now()};
-  $('pdf-share-btn').onclick=()=>gerarECompartilharPdf(true);$('pdf-print-btn').onclick=()=>gerarECompartilharPdf(false);$('pdf-modal').classList.remove('hidden');$('pdf-modal').scrollTop=0;
+  abrirPdf();
 }
 
 const SB_URL="https://esoujnlijfmqjxdziesa.supabase.co",SB_KEY="sb_publishable_Si90uy9oqXOQU-B5AZHBNQ_I6tn_T23";
 const sb=(window.supabase&&/^https:\/\//.test(SB_URL))?window.supabase.createClient(SB_URL,SB_KEY):null,cloudOn=!!sb;
 let sess=ld('fs_sess',null),perfil=ld('fs_perfil',null),agId=null,agData=[],editId=null,agEd=null;
+const limparSessao=()=>{sess=null;perfil=null;['fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k))};
 const notifDisparadas=new Set(),sup=()=>!!perfil&&String(perfil.papel||'').trim().toLowerCase()==='supervisor';
 
 let syncingRead=false;
@@ -940,13 +1044,34 @@ function infoJanelaAgendamento(quandoIso){
 }
 
 async function sincronizarNotificacoesAgenda(lista){
-  const ln=getLocalNotifPlugin();if(!ln||!Array.isArray(lista))return;
+  if(!Array.isArray(lista))return;
+  const agoraMs=Date.now(),agendamentos=[];
+  for(const a of lista){
+    const d=a.dados||{},alvoMs=new Date(a.quando).getTime();if(!Number.isFinite(alvoMs))continue;
+    const idNum=notifIdFromUUID(a.id),horaFmt=new Date(a.quando).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const diffMin=Math.ceil((alvoMs-agoraMs)/60000);
+    if(alvoMs<=agoraMs){
+      const chaveAtraso=`atraso_${a.id}`;
+      if(!notifDisparadas.has(chaveAtraso)){
+        notifDisparadas.add(chaveAtraso);
+        agendamentos.push({id:idNum,title:'⚠️ Remoção fora do prazo — '+(d.nome||'Paciente'),body:`${formatarAtraso(a.quando)||'Remoção atrasada'} (previsto ${horaFmt}) • ${d.origem||''} ➔ ${d.destino||''}`,schedule:{at:new Date(Date.now()+500)}});
+      }
+    }else if(diffMin<=ANTECEDENCIA_INICIO_MIN){
+      const chaveJanela=`janela_${a.id}`;
+      if(!notifDisparadas.has(chaveJanela)){
+        notifDisparadas.add(chaveJanela);
+        agendamentos.push({id:idNum,title:'🚑 Remoção liberada para iniciar — '+(d.nome||'Paciente'),body:`Prevista às ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(Date.now()+500)}});
+      }
+    }else{
+      agendamentos.push({id:idNum,title:'🚑 Remoção agendada — '+(d.nome||'Paciente'),body:`Horário: ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(alvoMs)}});
+    }
+  }
+  if(agendamentos.length)await agendarNotificacoesLocais(agendamentos,false);
+  const ln=getLocalNotifPlugin();if(!ln)return;
   try{
-    const perm=await ln.checkPermissions();if(perm.display!=='granted')return;const pendentes=await ln.getPending();
+    const perm=await ln.checkPermissions();if(perm.display!=='granted')return;
+    const pendentes=await ln.getPending();
     if(pendentes?.notifications?.length){const idsAgenda=pendentes.notifications.filter(x=>x.id<70000).map(x=>({id:x.id}));if(idsAgenda.length)await ln.cancel({notifications:idsAgenda})}
-    const agoraMs=Date.now(),agendamentos=[];
-    for(const a of lista){const d=a.dados||{},alvoMs=new Date(a.quando).getTime();if(!Number.isFinite(alvoMs))continue;const idNum=notifIdFromUUID(a.id),horaFmt=new Date(a.quando).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});if(alvoMs<=agoraMs){const chaveAtraso=`atraso_${a.id}`;if(!notifDisparadas.has(chaveAtraso)){notifDisparadas.add(chaveAtraso);agendamentos.push({id:idNum,title:'⚠️ Remoção fora do prazo — '+(d.nome||'Paciente'),body:`${formatarAtraso(a.quando)||'Remoção atrasada'} (previsto ${horaFmt}) • ${d.origem||''} ➔ ${d.destino||''}`,schedule:{at:new Date(Date.now()+1000)}})}}else{agendamentos.push({id:idNum,title:'🚑 Remoção agendada — '+(d.nome||'Paciente'),body:`Horário: ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(alvoMs)}})}}
-    if(agendamentos.length)await agendarNotificacoesLocais(agendamentos,false);
   }catch(_){}
 }
 
@@ -978,12 +1103,12 @@ async function entrar(){
   const email=$('lg-email').value.trim(),password=$('lg-pw').value,m=$('lg-msg');if(!email||!password){m.textContent='Informe e-mail e senha.';return}if(!cloudOn){m.textContent='Nuvem não configurada.';return}
   m.textContent='Entrando...';$('lg-btn').disabled=true;
   try{const{data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;if(!data?.session)throw new Error('O Supabase não retornou uma sessão.');setSessFromAuth(data.session);await carregarPerfil(data.user);$('lg-pw').value='';m.textContent='';await iniciar()}
-  catch(e){m.textContent=(e.message&&/Invalid login credentials/i.test(e.message))?'E-mail ou senha incorretos.':(e.message||'Não foi possível entrar. Confira o e-mail, a senha e a conexão.');sess=null;perfil=null;localStorage.removeItem('fs_sess');localStorage.removeItem('fs_perfil');try{await sb.auth.signOut()}catch(_){}}
+  catch(e){m.textContent=(e.message&&/Invalid login credentials/i.test(e.message))?'E-mail ou senha incorretos.':(e.message||'Não foi possível entrar. Confira o e-mail, a senha e a conexão.');limparSessao();try{await sb.auth.signOut()}catch(_){}}
   finally{$('lg-btn').disabled=false}
 }
 const mostrarRecuperacao=tela=>['login-card','recover-card','newpass-card'].forEach(id=>$(id).classList.toggle('hidden',id!==tela));
 async function recuperarSenha(){const email=$('rc-email').value.trim(),m=$('rc-msg');if(!email){m.textContent='Informe seu e-mail.';return}m.textContent='Enviando...';$('rc-send').disabled=true;try{const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error)throw error;m.textContent='Se o endereço estiver cadastrado, você receberá um e-mail com o link para redefinir a senha.'}catch(e){m.textContent='Não foi possível enviar o link: '+(e.message||'verifique a configuração de e-mail.')}finally{$('rc-send').disabled=false}}
-async function salvarNovaSenha(){const a=$('np-pw').value,b=$('np-pw2').value,m=$('np-msg');if(a.length<6){m.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(a!==b){m.textContent='As senhas não coincidem.';return}m.textContent='Salvando...';try{const{error}=await sb.auth.updateUser({password:a});if(error)throw error;m.textContent='Senha atualizada. Entre novamente com a nova senha.';await sb.auth.signOut();sess=null;perfil=null;['fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k));mostrarRecuperacao('login-card');$('lg-msg').textContent='Senha alterada com sucesso. Faça login.';history.replaceState(null,'',window.location.pathname+window.location.search)}catch(e){m.textContent='Não foi possível atualizar a senha: '+(e.message||'tente novamente.')}}
+async function salvarNovaSenha(){const a=$('np-pw').value,b=$('np-pw2').value,m=$('np-msg');if(a.length<6){m.textContent='A senha precisa ter pelo menos 6 caracteres.';return}if(a!==b){m.textContent='As senhas não coincidem.';return}m.textContent='Salvando...';try{const{error}=await sb.auth.updateUser({password:a});if(error)throw error;m.textContent='Senha atualizada. Entre novamente com a nova senha.';await sb.auth.signOut();limparSessao();mostrarRecuperacao('login-card');$('lg-msg').textContent='Senha alterada com sucesso. Faça login.';history.replaceState(null,'',window.location.pathname+window.location.search)}catch(e){m.textContent='Não foi possível atualizar a senha: '+(e.message||'tente novamente.')}}
 async function restaurarSessao(){
   if(!cloudOn){await iniciar();return}
   try{
@@ -992,12 +1117,12 @@ async function restaurarSessao(){
     if(data&&data.session&&data.session.user&&data.session.user.id){
       setSessFromAuth(data.session);await carregarPerfil(data.session.user);await iniciar();
     }else{
-      sess=null;perfil=null;['fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k));
+      limparSessao();
       $('login').classList.remove('hidden');if($('lg-msg'))$('lg-msg').textContent='';
       if(location.hash.includes('type=recovery'))mostrarRecuperacao('newpass-card');
     }
   }catch(e){
-    sess=null;perfil=null;['fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k));
+    limparSessao();
     $('login').classList.remove('hidden');if($('lg-msg'))$('lg-msg').textContent=(e&&e.message)||'Faça login para continuar.';
   }
 }
@@ -1009,18 +1134,19 @@ async function sair(){
   if(filaRestante.length&&temRascunho)msgConf=`Atenção: há ${filaRestante.length} registro(s) pendente(s) de envio e rascunho de checklist em aberto. Deseja sair mesmo assim?`;
   else if(filaRestante.length)msgConf=`Atenção: ainda há ${filaRestante.length} registro(s) aguardando sincronização na fila. Deseja sair mesmo assim?`;
   else if(temRascunho)msgConf='Atenção: há rascunho de checklist não salvo em aberto. Deseja sair mesmo assim?';
-  if(!confirm(msgConf))return;
+  if(!await dlgC(msgConf))return;
   if(plantaoAtivo&&perfil&&!sup()){
     await registrarEventoPlantaoNuvem('encerrado',plantaoAtivo.viatura,plantaoAtivo.inicio||'',true);
   }
   const filaFinal=ld('fs_out',[]);
   const avisoSaida=filaFinal.length?`Saída concluída com ${filaFinal.length} item(ns) pendente(s) na fila.`:'Verificação concluída: tudo ok e dados sensíveis limpos deste aparelho.';
-  try{if(sb)await sb.auth.signOut()}catch(e){}[K_REM,K_CHK,K_SOL,K_CHK_DRAFTS,K_CONSUMO_VIAT,K_SOL_ENVIADAS,K_PLANTAO,'fs_out','fs_bf','fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k));
+  try{if(sb)await sb.auth.signOut()}catch(e){}[...K_LIMPAR,'fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k));
   toast('✅ '+avisoSaida);setTimeout(()=>location.reload(),700);
 }
 
 function limparResiduosLocalSupervisor(){
-  ['fs_out','fs_bf',K_CHK_DRAFTS,K_CHK,K_REM,K_SOL,K_CONSUMO_VIAT,K_SOL_ENVIADAS,K_PLANTAO].forEach(k=>localStorage.removeItem(k));
+  if(ld('fs_out',[]).length)return;
+  K_LIMPAR.forEach(k=>localStorage.removeItem(k));
   plantaoAtivo=null;
 }
 
@@ -1035,7 +1161,7 @@ async function iniciar(){
   if(perfil){$('conta-info').textContent=[perfil.nome,perfil.coren,s?'Supervisor':'Funcionário'].filter(Boolean).join(' • ');const cbAtual=!(cfg.carimbos?.lista||[]).length?obterCarimboProfissionalAtual():null;if($('conta-carimbo-preview'))$('conta-carimbo-preview').innerHTML=cbAtual?renderCarimboRetangularHtml(cbAtual):''}
   fillViaturas();renderPlantaoBar();switchTab(s?'painel':'checklist');
   if(!s&&sess){backfill();await sync(false);await sincronizarLeituraFuncionarioNuvem(true);if(document.querySelector('.tab.on')?.dataset.t==='checklist')renderChecklist();atualizarDot();renderPlantaoBar()}
-  prepararNotificacoesLocais();if(sess)renderAgenda();
+  prepararNotificacoesLocais();atualizarStatusNotifUI();if(sess)renderAgenda();
 }
 
 function enviar(tipo,o){if(!cloudOn||!sess||sup())return;const q=ld('fs_out',[]);q.push({tipo,local_id:String(o.id),dados:o});sv('fs_out',q);renderPlantaoBar();sync(false)}
@@ -1076,10 +1202,10 @@ async function sync(mostrarErro=false){
 
 window.addEventListener('online',async()=>{await sync(false);if(sess){await carregarConfigEmpresaNuvem(true);if(!sup())await sincronizarLeituraFuncionarioNuvem(true)}});
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&sess&&navigator.onLine){const mudou=await carregarConfigEmpresaNuvem(false);if(mudou&&document.querySelector('.tab.on')?.dataset.t==='checklist')renderChecklist();if(document.querySelector('.tab.on')?.dataset.t==='field'||sup())renderAgenda()}});
-setInterval(()=>{sync(false);if(sess&&!sup()&&document.querySelector('.tab.on')?.dataset.t==='field'&&agData.length)pintarListaAgenda(agData)},60000);
+setInterval(()=>{sync(false);if(sess&&agData.length){sincronizarNotificacoesAgenda(agData);if(!sup()&&document.querySelector('.tab.on')?.dataset.t==='field')pintarListaAgenda(agData)}},60000);
 
 async function renderPainel(){
-  $('pn').innerHTML='<div class="card"><p class="muted">Carregando...</p></div>';
+  $('pn').innerHTML='<div class="card"><div class="sk" style="width:55%"></div><div class="sk"></div><div class="sk" style="width:80%"></div></div>';
   try{
     const R=await api('/rest/v1/registros?select=local_id,tipo,dados,editado_em,historico&order=criado_em.desc&limit=180');
     const por=t=>R.filter(r=>r.tipo===t).map(r=>r.dados),ck=por('checklist'),rm=R.filter(r=>r.tipo==='remocao').slice(0,25),so=por('solicitacao').slice(0,15),evPlantao=por('plantao_evento').slice(0,15);
@@ -1090,14 +1216,14 @@ async function renderPainel(){
     for(const s of so){if(s?.status==='recebida')await notificarSolucaoDemandaSupervisao(`Solicitação recebida (${s.viatura})`,`Pedido #${s.id} solucionado${s.solucionadaEm?' em '+s.solucionadaEm:''}.`,`sol_painel_${s.id}_${s.solucionadaEm||s.status}`)}
     const vs=[...new Set([...cfg.viaturas,...ck.map(c=>c.viatura)].filter(Boolean))];
     const viaturasJaMostradasAbertas=new Set();
-    $('pn').innerHTML=`<div class="card"><h2>🔔 Situação das viaturas</h2>${vs.length?vs.map(v=>{const c=ck.find(x=>x.viatura===v);if(!c)return`<div class="rec"><strong>${esc(v)}</strong><p class="muted" style="margin:4px 0 0">Sem checklist enviado ainda.</p></div>`;const p=pendenciasViatura(v,c);return`<div class="rec ${p.length?'bad':'ok'}"><strong>${esc(v)}</strong> <span class="muted">${esc(c.data)}</span><div style="margin-top:6px">${p.length?p.map(x=>`<div style="font-size:.8rem">• <b>${esc(x.i.nome)}</b> — ${esc(x.s.a.join(' | '))}</div>`).join(''):'<span class="badge b-ok">✅ Tudo em ordem</span>'}</div></div>`}).join(''):'<p class="muted">Nenhuma viatura cadastrada.</p>'}</div><div class="card"><h2>🟢 Movimentação de plantões</h2>${plantoesAtivos.length?plantoesAtivos.map((ev,i)=>`<div class="rec ok"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura)}</strong><span class="badge b-ok">🟢 Em plantão agora</span></div><p class="muted" style="margin:4px 0">👤 ${esc(ev.profissional||'Profissional')} • desde ${esc(ev.data||'')}</p><div class="acts"><button class="sm badx" type="button" onclick="encerrarPlantaoSupervisor(${i})">Encerrar plantão</button></div></div>`).join(''):'<p class="muted">Nenhuma viatura em plantão agora.</p>'}${evPlantao.length?`<div style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><p class="muted" style="font-size:.78rem;margin:0 0 8px"><b>Histórico recente de aberturas e encerramentos:</b></p>${evPlantao.map(ev=>{const isIni=ev.acao==='iniciado';const aindaAberto=isIni&&viaturasEmPlantao.has(ev.viatura)&&!viaturasJaMostradasAbertas.has(ev.viatura);if(aindaAberto)viaturasJaMostradasAbertas.add(ev.viatura);const badgeTxt=aindaAberto?'🟢 Em andamento':(isIni?'⚪ Abertura (já encerrada)':'🔴 Plantão encerrado');const badgeCls=aindaAberto?'b-ok':(isIni?'':'b-warn');const badgeStyle=(isIni&&!aindaAberto)?' style="background:#f1f5f9;color:#475569"':'';return`<div class="rec ${aindaAberto?'ok':(isIni?'':'bad')}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura||'—')}</strong><span class="badge ${badgeCls}"${badgeStyle}>${badgeTxt}</span></div><p class="muted" style="margin:4px 0 0">👤 ${esc(ev.profissional||'Profissional')}${ev.coren?' ('+esc(ev.coren)+')':''} • 🕒 ${esc(ev.data||'')}${!isIni&&ev.inicio?' • Início: '+esc(ev.inicio):''}</p></div>`}).join('')}</div>`:'<p class="muted">Nenhuma abertura ou encerramento de plantão registrado.</p>'}</div><div class="card"><h2>🚑 Remoções recentes</h2>${rm.length?rm.map(r=>{const m=r.dados,recKey=r.local_id||(m&&m.id)||'',hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>🧪 Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'';return`<div class="rec"><strong>${esc(m.nome)}</strong> <span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span>${m.guia?`<span class="badge" style="background:#f1f5f9;color:#334155">Guia ${esc(m.guia)}</span>`:''}<p class="muted" style="margin:6px 0 0">📍 ${esc(m.origem)} ➔ ${esc(m.destino)}<br>🚑 ${esc(m.viatura||'—')} • 🚗 ${esc(m.totalKm)} km • 🕒 ${esc(m.data)}${hrs?' • '+esc(hrs):''}${insTxt}<br>💬 ${esc(m.relato||'Sem relato.')}</p><div class="acts"><button class="sm teal" type="button" onclick="abrirEvolucaoModelo('${esc(recKey)}')">🖨️ Imprimir evolução</button></div>${ed(r)}</div>`}).join(''):'<p class="muted">Nenhuma remoção.</p>'}</div><div class="card"><h2>📦 Solicitações à farmácia</h2>${so.length?so.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'✅ Solucionada / Recebida':'⏳ Pendente'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}</div>`}).join(''):'<p class="muted">Nenhuma solicitação.</p>'}</div>`;
+    $('pn').innerHTML=`<div class="card"><h2>🔔 Situação das viaturas</h2>${vs.length?vs.map(v=>{const c=ck.find(x=>x.viatura===v);if(!c)return`<div class="rec"><strong>${esc(v)}</strong><p class="muted" style="margin:4px 0 0">Sem checklist enviado ainda.</p></div>`;const p=pendenciasViatura(v,c);return`<div class="rec ${p.length?'bad':'ok'}"><strong>${esc(v)}</strong> <span class="muted">${esc(c.data)}</span><div style="margin-top:6px">${p.length?p.map(x=>`<div style="font-size:.8rem">• <b>${esc(x.i.nome)}</b> — ${esc(x.s.a.join(' | '))}</div>`).join(''):'<span class="badge b-ok">✅ Tudo em ordem</span>'}</div></div>`}).join(''):'<p class="vazio">Nenhuma viatura cadastrada.</p>'}</div><div class="card"><h2>🟢 Movimentação de plantões</h2>${plantoesAtivos.length?plantoesAtivos.map((ev,i)=>`<div class="rec ok"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura)}</strong><span class="badge b-ok">🟢 Em plantão agora</span></div><p class="muted" style="margin:4px 0">👤 ${esc(ev.profissional||'Profissional')} • desde ${esc(ev.data||'')}</p><div class="acts"><button class="sm badx" type="button" onclick="encerrarPlantaoSupervisor(${i})">Encerrar plantão</button></div></div>`).join(''):'<p class="vazio">Nenhuma viatura em plantão agora.</p>'}${evPlantao.length?`<div style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><p class="muted" style="font-size:.78rem;margin:0 0 8px"><b>Histórico recente de aberturas e encerramentos:</b></p>${evPlantao.map(ev=>{const isIni=ev.acao==='iniciado';const aindaAberto=isIni&&viaturasEmPlantao.has(ev.viatura)&&!viaturasJaMostradasAbertas.has(ev.viatura);if(aindaAberto)viaturasJaMostradasAbertas.add(ev.viatura);const badgeTxt=aindaAberto?'🟢 Em andamento':(isIni?'⚪ Abertura (já encerrada)':'🔴 Plantão encerrado');const badgeCls=aindaAberto?'b-ok':(isIni?'':'b-warn');const badgeStyle=(isIni&&!aindaAberto)?' style="background:#f1f5f9;color:#475569"':'';return`<div class="rec ${aindaAberto?'ok':(isIni?'':'bad')}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura||'—')}</strong><span class="badge ${badgeCls}"${badgeStyle}>${badgeTxt}</span></div><p class="muted" style="margin:4px 0 0">👤 ${esc(ev.profissional||'Profissional')}${ev.coren?' ('+esc(ev.coren)+')':''} • 🕒 ${esc(ev.data||'')}${!isIni&&ev.inicio?' • Início: '+esc(ev.inicio):''}</p></div>`}).join('')}</div>`:'<p class="vazio">Nenhuma abertura ou encerramento de plantão registrado.</p>'}</div><div class="card"><h2>🚑 Remoções recentes</h2>${rm.length?rm.map(r=>{const m=r.dados,recKey=r.local_id||(m&&m.id)||'',hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>🧪 Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'';return`<div class="rec"><strong>${esc(m.nome)}</strong> <span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span>${m.guia?`<span class="badge" style="background:#f1f5f9;color:#334155">Guia ${esc(m.guia)}</span>`:''}<p class="muted" style="margin:6px 0 0">📍 ${esc(m.origem)} ➔ ${esc(m.destino)}<br>🚑 ${esc(m.viatura||'—')} • 🚗 ${esc(m.totalKm)} km • 🕒 ${esc(m.data)}${hrs?' • '+esc(hrs):''}${insTxt}<br>💬 ${esc(m.relato||'Sem relato.')}</p><div class="acts"><button class="sm teal" type="button" onclick="abrirEvolucaoModelo('${esc(recKey)}')">🖨️ Imprimir evolução</button></div>${ed(r)}</div>`}).join(''):'<p class="vazio">Nenhuma remoção.</p>'}</div><div class="card"><h2>📦 Solicitações à farmácia</h2>${so.length?so.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'✅ Solucionada / Recebida':'⏳ Pendente'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}</div>`}).join(''):'<p class="vazio">Nenhuma solicitação.</p>'}</div>`;
   }catch(e){$('pn').innerHTML='<div class="card"><p class="muted">Não foi possível carregar. Verifique a internet.</p></div>'}
 }
 
 function pintarListaAgenda(lista){
   const box=sup()?$('ag-lista'):$('ag-lista-f');
   if(!box)return;
-  if(!lista.length){box.innerHTML='<p class="muted">Nenhuma remoção agendada.</p>';return}
+  if(!lista.length){box.innerHTML='<p class="vazio">Nenhuma remoção agendada.</p>';return}
   const ordenadas=[...lista].sort((a,b)=>{const atA=new Date(a.quando).getTime()<Date.now()?0:1,atB=new Date(b.quando).getTime()<Date.now()?0:1;return atA!==atB?atA-atB:new Date(a.quando).getTime()-new Date(b.quando).getTime()});
   box.innerHTML=ordenadas.map(a=>{
     const d=a.dados||{},q=new Date(a.quando).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),atraso=formatarAtraso(a.quando),jan=infoJanelaAgendamento(a.quando);
@@ -1117,7 +1243,7 @@ async function agSalvar(){
   const g=id=>$(id).value.trim(),q=$('ag-quando').value;if(!g('ag-nome')||!g('ag-orig')||!g('ag-dest')||!q){toast('Preencha paciente, origem, destino e data/hora.');return}
   try{const dados={nome:g('ag-nome'),origem:g('ag-orig'),destino:g('ag-dest'),viatura:$('ag-viat').value,obs:g('ag-obs')},quando=new Date(q).toISOString();if(agEd)await api('/rest/v1/agenda?id=eq.'+agEd,{method:'PATCH',h:{Prefer:'return=minimal'},body:{quando,dados}});else await api('/rest/v1/agenda',{method:'POST',h:{Prefer:'return=minimal'},body:{empresa_id:perfil?.empresa_id,quando,dados}});agCancelarEd();['ag-nome','ag-orig','ag-dest','ag-obs','ag-quando'].forEach(i=>$(i).value='');$('ag-viat').value='';toast('Remoção agendada.');renderAgenda()}catch(e){toast('Erro ao agendar. Verifique a internet.')}
 }
-async function agDel(id){if(!confirm('Cancelar esta remoção agendada?'))return;try{await api('/rest/v1/agenda?id=eq.'+id,{method:'DELETE'});renderAgenda()}catch(e){toast('Erro ao cancelar.')}}
+async function agDel(id){if(!await dlgC('Cancelar esta remoção agendada?'))return;try{await api('/rest/v1/agenda?id=eq.'+id,{method:'DELETE'});renderAgenda()}catch(e){toast('Erro ao cancelar.')}}
 function agUsar(id){
   const a=agData.find(x=>x.id===id);if(!a)return;
   const jan=infoJanelaAgendamento(a.quando);
@@ -1134,21 +1260,22 @@ function editarRemocao(id){
   const m=ld(K_REM,[]).find(x=>x.id===id);if(!m)return;editId=id;agId=null;fillViaturas();atualizarSugestoesInsumos();
   if(m.viatura&&!cfg.viaturas.includes(m.viatura))$('r-viatura').add(new Option(m.viatura,m.viatura));
   $('r-viatura').value=m.viatura||'';$('r-nome').value=m.nome;$('r-conv').value=m.convenio||'';$('r-guia').value=m.guia||'';$('r-trajeto').value=m.trajeto;$('r-orig').value=m.origem;$('r-dest').value=m.destino;$('r-h-saida').value=m.horaSaida||'';$('r-h-chegada').value=m.horaChegada||'';$('r-h-retorno').value=m.horaRetorno||'';$('r-ini').value=m.kmIni??0;$('r-fim').value=m.kmFim??m.totalKm;$('r-relato').value=m.relato||'';
-  insumosRemocao=Array.isArray(m.insumos)?m.insumos.map(x=>({...x})):[];renderInsumosRemocao();calcKm();$('btn-rem').textContent='Salvar alterações';$('btn-ced').classList.remove('hidden');switchTab('field');toast('Editando remoção. Altere e salve.');
+  insumosRemocao=Array.isArray(m.insumos)?m.insumos.map(x=>({...x})):[];renderInsumosRemocao();calcKm();atualizarAlertaViaturaRemocao();$('btn-rem').textContent='Salvar alterações';$('btn-ced').classList.remove('hidden');switchTab('field');toast('Editando remoção. Altere e salve.');
 }
 function cancelarEdicao(){editId=null;$('btn-rem').textContent='Finalizar remoção';$('btn-ced').classList.add('hidden');limparCamposRemocao()}
 function agEditar(id){const a=agData.find(x=>x.id===id);if(!a)return;const d=a.dados;agEd=id;fillViaturas();$('ag-nome').value=d.nome;$('ag-orig').value=d.origem;$('ag-dest').value=d.destino;$('ag-viat').value=d.viatura||'';$('ag-obs').value=d.obs||'';const t=new Date(a.quando);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('ag-quando').value=t.toISOString().slice(0,16);$('ag-btn').textContent='Salvar alterações';$('ag-ced').classList.remove('hidden');window.scrollTo(0,0)}
 function agCancelarEd(){agEd=null;['ag-nome','ag-orig','ag-dest','ag-obs','ag-quando'].forEach(i=>$(i).value='');if($('ag-viat'))$('ag-viat').value='';$('ag-btn').textContent='Agendar';$('ag-ced').classList.add('hidden')}
 
-function persist(syncViat=false,syncCarimbo=false){sv('fs_cfg',cfg);dirty=true;fillViaturas();renderPlantaoBar();atualizarSugestoesInsumos();if(syncViat&&sup())salvarViaturasNuvem();if(syncCarimbo&&sup())salvarCarimbosNuvem()}
+function persist(syncViat=false,syncCarimbo=false){sv('fs_cfg',cfg);fillViaturas();renderPlantaoBar();atualizarSugestoesInsumos();if(syncViat&&sup())salvarViaturasNuvem();if(syncCarimbo&&sup())salvarCarimbosNuvem()}
 function renderCarimbosAjustes(){
   if(!sup())return;if($('cb-estilo'))$('cb-estilo').value=cfg.carimbos.estilo||'simples';if($('cb-alinhamento'))$('cb-alinhamento').value=cfg.carimbos.alinhamento||'centro';
   const lista=cfg.carimbos.lista||[],box=$('cb-lista');if(!box)return;
   box.innerHTML=lista.length?lista.map((c,i)=>`<div class="carimbo-card"><div style="display:flex;justify-content:center;margin-bottom:8px">${renderCarimboRetangularHtml(c)}</div><div class="fg" style="margin-bottom:6px"><input value="${esc(c.nome)}" aria-label="Nome no carimbo" onchange="cfg.carimbos.lista[${i}].nome=this.value.trim();persist(false,true);renderCarimbosAjustes()"></div><div class="g2"><input value="${esc(c.categoria)}" aria-label="Categoria no carimbo" onchange="cfg.carimbos.lista[${i}].categoria=this.value.trim();persist(false,true);renderCarimbosAjustes()"><input value="${esc(c.registro)}" aria-label="Registro no carimbo" onchange="cfg.carimbos.lista[${i}].registro=this.value.trim();persist(false,true);renderCarimbosAjustes()"></div><div class="acts"><button class="sm badx" type="button" onclick="delCarimbo(${i})">Remover carimbo</button></div></div>`).join(''):'<p class="muted" style="font-size:.8rem">Nenhum carimbo cadastrado.</p>';
 }
-function delCarimbo(i){if(!sup()){toast('Apenas a supervisão pode remover carimbos.');return}if(confirm('Remover este carimbo cadastrado?')){cfg.carimbos.lista.splice(i,1);persist(false,true);renderCarimbosAjustes()}}
+async function delCarimbo(i){if(!sup()){toast('Apenas a supervisão pode remover carimbos.');return}if(await dlgC('Remover este carimbo cadastrado?')){cfg.carimbos.lista.splice(i,1);persist(false,true);renderCarimbosAjustes()}}
 
 function renderAjustes(open){
+  atualizarStatusNotifUI();
   if($('meu-nome')&&perfil)$('meu-nome').value=perfil.nome||'';
   fillViaturas();
   if(!sup()&&$('sel-viat-padrao')){const padraoAtual=getViaturaPadraoEfetiva();$('sel-viat-padrao').innerHTML=`<option value="">Rodízio (escolher ao iniciar plantão)</option>`+cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padraoAtual?' selected':''}>Fixo: ${esc(v)}</option>`).join('')}
@@ -1156,10 +1283,10 @@ function renderAjustes(open){
   $('aj-kits').innerHTML=cfg.kits.map((k,ki)=>`<details class="kit"${open===ki?' open':''}><summary>${esc(k.nome)} (${k.itens.length})</summary><div class="body"><div class="row"><input value="${esc(k.nome)}" aria-label="Nome do kit" onchange="cfg.kits[${ki}].nome=this.value.trim()||cfg.kits[${ki}].nome;persist(false,false)"><button class="sm badx" onclick="delKit(${ki})">Excluir kit</button></div>${k.itens.map((it,ii)=>`<div class="row"><input value="${esc(it.nome)}" aria-label="Nome do item" onchange="cfg.kits[${ki}].itens[${ii}].nome=this.value.trim()||cfg.kits[${ki}].itens[${ii}].nome;persist(false,false)"><input class="q" type="number" min="0" inputmode="numeric" value="${it.cota}" aria-label="Cota" onchange="cfg.kits[${ki}].itens[${ii}].cota=Math.max(0,parseInt(this.value)||0);persist(false,false)"><button class="sm badx" aria-label="Remover item" onclick="delItem(${ki},${ii})">✕</button></div>`).join('')}<button class="sm" onclick="addItem(${ki})">+ Item</button></div></details>`).join('');
 }
 
-function delViat(i){if(!sup()){toast('Apenas a supervisão pode remover viaturas.');return}if(cfg.viaturas.length<2){toast('Mantenha ao menos uma viatura.');return}if(confirm('Remover esta viatura? O histórico dela é mantido.')){cfg.viaturas.splice(i,1);persist(true,false);renderAjustes()}}
-function addItem(ki){const n=prompt('Nome do item:');if(!n||!n.trim())return;const c=parseInt(prompt('Cota (quantidade mínima):','1'));cfg.kits[ki].itens.push({nome:n.trim(),cota:isNaN(c)?1:Math.max(0,c)});persist(false,false);renderAjustes(ki)}
+async function delViat(i){if(!sup()){toast('Apenas a supervisão pode remover viaturas.');return}if(cfg.viaturas.length<2){toast('Mantenha ao menos uma viatura.');return}if(await dlgC('Remover esta viatura? O histórico dela é mantido.')){cfg.viaturas.splice(i,1);persist(true,false);renderAjustes()}}
+async function addItem(ki){const n=await dlgP('Nome do item:');if(!n||!n.trim())return;const c=parseInt(await dlgP('Cota (quantidade mínima):','1'));cfg.kits[ki].itens.push({nome:n.trim(),cota:isNaN(c)?1:Math.max(0,c)});persist(false,false);renderAjustes(ki)}
 const delItem=(ki,ii)=>{cfg.kits[ki].itens.splice(ii,1);persist(false,false);renderAjustes(ki)};
-const delKit=ki=>{if(confirm('Excluir o kit inteiro?')){cfg.kits.splice(ki,1);persist(false,false);renderAjustes()}};
+const delKit=async ki=>{if(await dlgC('Excluir o kit inteiro?')){cfg.kits.splice(ki,1);persist(false,false);renderAjustes()}};
 
 $('sel-viat-padrao').onchange=async e=>{
   const val=e.target.value;viaturaPadraoPerfil=val;sv(K_VIAT_PADRAO,val);if(val&&!plantaoAtivo)setViaturaAtual(val);renderPlantaoBar();
@@ -1175,13 +1302,13 @@ $('add-carimbo').onclick=()=>{
   cfg.carimbos.lista.push({id:Date.now(),nome,categoria:categoria||'Enfermagem',registro});
   $('cb-novo-nome').value='';$('cb-novo-cat').value='';$('cb-novo-reg').value='';persist(false,true);renderCarimbosAjustes();toast('Carimbo cadastrado e sincronizado.');
 };
-$('add-viat').onclick=()=>{if(!sup()){toast('Apenas a supervisão pode adicionar viaturas.');return}const n=prompt('Identificação da viatura (ex.: UTI-18):');if(n&&n.trim()&&!cfg.viaturas.includes(n.trim())){cfg.viaturas.push(n.trim());persist(true,false);renderAjustes();toast('Viatura '+n.trim()+' adicionada.')}};
-$('add-kit').onclick=()=>{const n=prompt('Nome do novo kit:');if(n&&n.trim()){cfg.kits.push({nome:n.trim(),itens:[]});persist(false,false);renderAjustes(cfg.kits.length-1)}};
-$('reset-cfg').onclick=()=>{if(confirm('Restaurar kits e cotas para o padrão? O histórico é mantido.')){const vAtual=cfg.viaturas,cAtual=cfg.carimbos;cfg=defCfg();cfg.carimbos=cAtual;if(!sup())cfg.viaturas=vAtual;persist(false,false);renderAjustes();toast('Padrão restaurado.')}};
+$('add-viat').onclick=async()=>{if(!sup()){toast('Apenas a supervisão pode adicionar viaturas.');return}const n=await dlgP('Identificação da viatura (ex.: UTI-18):');if(n&&n.trim()&&!cfg.viaturas.includes(n.trim())){cfg.viaturas.push(n.trim());persist(true,false);renderAjustes();toast('Viatura '+n.trim()+' adicionada.')}};
+$('add-kit').onclick=async()=>{const n=await dlgP('Nome do novo kit:');if(n&&n.trim()){cfg.kits.push({nome:n.trim(),itens:[]});persist(false,false);renderAjustes(cfg.kits.length-1)}};
+$('reset-cfg').onclick=async()=>{if(await dlgC('Restaurar kits e cotas para o padrão? O histórico é mantido.')){const vAtual=cfg.viaturas,cAtual=cfg.carimbos;cfg=defCfg();cfg.carimbos=cAtual;if(!sup())cfg.viaturas=vAtual;persist(false,false);renderAjustes();toast('Padrão restaurado.')}};
 
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
 $('chk-viatura').addEventListener('change',e=>{setViaturaAtual(e.target.value);renderChecklist()});$('chk-obs').addEventListener('input',salvarRascunhoChk);
-$('r-viatura').addEventListener('change',e=>setViaturaAtual(e.target.value));
+$('r-viatura').addEventListener('change',e=>{setViaturaAtual(e.target.value);atualizarAlertaViaturaRemocao()});
 $('av-viatura').addEventListener('change',e=>{e.target.dataset.userPicked='1';renderAvisos()});$('hist-viatura').addEventListener('change',e=>{e.target.dataset.userPicked='1';renderHistorico()});
 $('busca').addEventListener('input',filtrar);$('btn-add-ins').onclick=adicionarInsumoRemocao;
 $('r-ins-nome').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();adicionarInsumoRemocao()}});
@@ -1192,7 +1319,7 @@ $('rc-send').onclick=recuperarSenha;$('rc-back').onclick=()=>mostrarRecuperacao(
 sb?.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY'){$('login').classList.remove('hidden');mostrarRecuperacao('newpass-card')}});
 
 async function encerrarPlantaoSupervisor(i){
-  const ev=plantoesAtivos[i];if(!sup()||!ev||!confirm('Encerrar o plantão da '+ev.viatura+'?'))return;
+  const ev=plantoesAtivos[i];if(!sup()||!ev||!await dlgC('Encerrar o plantão da '+ev.viatura+'?'))return;
   const id=Date.now()+'_encerrado_sup';
   try{
     await api('/rest/v1/registros',{method:'POST',h:{Prefer:'return=minimal'},body:{empresa_id:perfil.empresa_id,tipo:'plantao_evento',local_id:id,dados:{id,acao:'encerrado',viatura:ev.viatura,profissional:ev.profissional,coren:ev.coren||'',inicio:ev.inicio||'',data:agora(),encerradoPor:perfil.nome||'Supervisão'}}});
@@ -1213,12 +1340,53 @@ async function salvarMeuNome(){
   }catch(e){toast('Não foi possível salvar o nome ('+e.message+').')}
 }
 
-renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
-  if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+const ICO_EMO=/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u;
+function limparEmojis(){document.querySelectorAll('h2').forEach(h=>{const n=h.firstChild;if(n&&n.nodeType===3&&ICO_EMO.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(ICO_EMO,'')})}
+let _emoT;new MutationObserver(()=>{cancelAnimationFrame(_emoT);_emoT=requestAnimationFrame(limparEmojis)}).observe(document.body,{childList:true,subtree:true});limparEmojis();
+
+function dlg(msg,isPrompt,def){
+  return new Promise(res=>{
+    const d=$('dlg'),i=$('dlg-in');
+    $('dlg-msg').textContent=msg;
+    i.classList.toggle('hidden',!isPrompt);
+    i.value=def||'';
+    d.classList.remove('hidden');
+    if(isPrompt)setTimeout(()=>i.focus(),50);
+    const cleanup=()=>{
+      document.removeEventListener('keydown',onKey);
+      d.removeEventListener('click',onBackdrop);
+      $('dlg-ok').onclick=$('dlg-no').onclick=i.onkeydown=null;
+    };
+    const f=v=>{d.classList.add('hidden');cleanup();res(v)};
+    const cancelVal=isPrompt?null:false;
+    const onKey=e=>{if(e.key==='Escape'){e.preventDefault();f(cancelVal)}};
+    const onBackdrop=e=>{if(e.target===d)f(cancelVal)};
+    document.addEventListener('keydown',onKey);
+    d.addEventListener('click',onBackdrop);
+    $('dlg-ok').onclick=()=>f(isPrompt?i.value:true);
+    $('dlg-no').onclick=()=>f(cancelVal);
+    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();f(i.value)}};
   });
-                      }
+}
+const dlgC=m=>dlg(m,false),dlgP=(m,d)=>dlg(m,true,d);
+
+function resumoChk(){
+  const box=$('chk-resumo');if(!box)return;let f=0,v=0,ok=0;
+  document.querySelectorAll('#kits .it[data-k]').forEach(r=>{
+    const k=cfg.kits[r.dataset.k],it=k&&k.itens[r.dataset.i];if(!it)return;
+    const at=r.querySelector('.at'),vl=r.querySelector('.vl'),ind=r.querySelector('.vl-sel')?.value==='indeterminada',d=!ind&&vl.value?diasAte(vl.value):null;
+    const low=(parseInt(at.value)||0)<it.cota,exp=d!==null&&d<=60;
+    at.classList.toggle('low',low);vl.classList.toggle('low',exp);
+    if(low)f++;if(exp)v++;if(!low&&!exp)ok++;
+  });
+  box.innerHTML=`<div class="r-bad"><b>${f}</b>abaixo da cota</div><div class="r-warn"><b>${v}</b>vencendo (60 d)</div><div class="r-ok"><b>${ok}</b>em ordem</div>`;
+}
+renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
