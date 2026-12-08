@@ -309,30 +309,70 @@ function atualizarAlertaViaturaRemocao(){
   }
 }
 
+const notifIdFromUUID=id=>{const nums=String(id??'').replace(/\D/g,'').slice(-8),n=parseInt(nums,10);return Number.isFinite(n)&&n>0?n:Math.abs(String(id).split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0))%2147483647||1};
+const getLocalNotifPlugin=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications?Capacitor.Plugins.LocalNotifications:null;
+function temSuporteNotifSistema(){
+  return !!(getLocalNotifPlugin()||('Notification' in window)||('serviceWorker' in navigator));
+}
+
 function atualizarStatusNotifUI(){
   const txt=$('notif-status-txt'),btn=$('btn-ativar-notif');
   if(!txt||!btn)return;
-  if(!('Notification' in window)){
+  if(!temSuporteNotifSistema()){
     txt.textContent='Este navegador não suporta notificações na barra do sistema.';
     btn.disabled=true;return;
   }
-  if(Notification.permission==='granted'){
-    txt.textContent='✅ Notificações ativadas neste celular. Os alertas aparecerão na barra superior.';
-    btn.textContent='🔔 Testar notificação no celular';
-  }else if(Notification.permission==='denied'){
-    txt.textContent='⚠️ Notificações bloqueadas no navegador. Toque no cadeado/configurações do site no Chrome e permita notificações.';
-    btn.textContent='🔔 Tentar ativar novamente';
-  }else{
-    txt.textContent='Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.';
-    btn.textContent='🔔 Ativar notificações no celular';
+  btn.disabled=false;
+  if('Notification' in window){
+    if(Notification.permission==='granted'){
+      txt.textContent='✅ Notificações ativadas neste celular. Os alertas aparecerão na barra superior.';
+      btn.textContent='🔔 Testar notificação no celular';
+      return;
+    }
+    if(Notification.permission==='denied'){
+      txt.textContent='⚠️ Notificações bloqueadas no navegador. Abra as configurações do site/aplicativo no Android e permita notificações.';
+      btn.textContent='🔔 Tentar ativar novamente';
+      return;
+    }
   }
+  txt.textContent='Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.';
+  btn.textContent='🔔 Ativar notificações no celular';
 }
 
 async function ativarNotifCelular(testar=false){
-  if(!('Notification' in window)){toast('Este navegador não suporta notificações.');return false}
+  const ln=getLocalNotifPlugin();
+  if(ln){
+    try{
+      let perm=await ln.checkPermissions();
+      if(perm.display!=='granted')perm=await ln.requestPermissions();
+      atualizarStatusNotifUI();
+      if(perm.display==='granted'){
+        if(testar)await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()),title:'🔔 FluxSaúde',body:'Notificações ativadas neste celular com sucesso!',schedule:{at:new Date(Date.now()+400)}}],false);
+        return true;
+      }
+      toast('Permissão de notificações não concedida.');
+      return false;
+    }catch(_){}
+  }
+
+  if(!('Notification' in window)){
+    atualizarStatusNotifUI();
+    if('serviceWorker' in navigator){
+      try{
+        const reg=await navigator.serviceWorker.ready;
+        if(reg&&reg.showNotification){
+          if(testar)await reg.showNotification('🔔 FluxSaúde',{body:'Alerta disparado pelo Service Worker neste aparelho.',tag:'teste_sw_notif',renotify:true});
+          toast('Service Worker ativo para alertas no aparelho.');
+          return true;
+        }
+      }catch(_){}
+    }
+    toast('Este contexto não expõe notificações de sistema diretamente.');
+    return false;
+  }
   if(Notification.permission==='denied'){
     atualizarStatusNotifUI();
-    toast('Notificações bloqueadas nas configurações do site no Chrome.');
+    toast('Notificações bloqueadas nas configurações do site.');
     return false;
   }
   let perm=Notification.permission;
@@ -668,7 +708,6 @@ function pendenciasViatura(viatura,c){
 }
 
 function atualizarDot(){const L=ld(K_CHK,[]);$('dot').style.display=viaturasConhecidas(L,ld(K_REM,[]),ld(K_SOL,[])).some(v=>{const c=L.find(x=>x.viatura===v);return pendenciasViatura(v,c).length>0})?'block':'none'}
-const notifIdFromUUID=id=>{const nums=String(id??'').replace(/\D/g,'').slice(-8),n=parseInt(nums,10);return Number.isFinite(n)&&n>0?n:Math.abs(String(id).split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0))%2147483647||1};
 const getLocalNotifPlugin=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications?Capacitor.Plugins.LocalNotifications:null;
 
 async function agendarNotificacoesLocais(listaNotif,pedirPermissao=false){
