@@ -8,6 +8,21 @@
 <meta name="theme-color" content="#003366">
 <meta name="color-scheme" content="light dark">
 <title>FluxSaúde</title>
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('fs_tema');
+    var tema=t?JSON.parse(t):'auto';
+    if(tema==='dark'||tema==='light'||tema==='auto'){
+      document.documentElement.setAttribute('data-theme',tema);
+    }else{
+      document.documentElement.setAttribute('data-theme','auto');
+    }
+  }catch(_){
+    document.documentElement.setAttribute('data-theme','auto');
+  }
+})();
+</script>
 <style>
 :root{--navy:#003366;--navy-d:#002244;--teal:#00a896;--teal-d:#008778;--bg:#f4f7fa;--card:#fff;--text:#1e293b;--bd:#cbd5e1;--bad:#dc2626;--bad-bg:#fee2e2;--warn:#d97706;--warn-bg:#fef3c7;--ok:#16a34a;--ok-bg:#dcfce7;--muted:#64748b;--ink:#003366}
 *{box-sizing:border-box}
@@ -112,7 +127,10 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 .dlg-box{background:var(--card);color:var(--text);border-radius:14px;padding:20px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #dlg-msg{margin:0 0 14px;white-space:pre-line;line-height:1.45;font-size:.95rem}#dlg-in{margin-bottom:14px}.dlg-acts{display:flex;gap:8px}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
-@media(prefers-color-scheme:dark){
+
+/* Tema escuro: aplicado quando data-theme="dark", ou automaticamente em data-theme="auto" quando o sistema está escuro */
+html[data-theme="dark"],
+html[data-theme="auto"] @media(prefers-color-scheme:dark){
 :root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac}
 .card,.evo-controls,.pdf-bar{border-color:#334155}h2{border-bottom-color:#334155}
 input,select,textarea{background:#0f172a;color:var(--text)}
@@ -120,9 +138,30 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 .plantao-bar,.plantao-bar.off,details.kit,.ins-chip,.rec,.carimbo-card,.vl-sel,.vl-ind{background:#16213a;border-color:#334155}
 .plantao-bar.off{background:#2a2110}details.kit>summary{background:#10303a}
 .it{border-bottom-color:#334155}.rec p,.rec div{border-color:#334155}
+#h-rem .rec > div[style*="background:#fff"]{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
 .brand svg{background:#fff;border-radius:10px;padding:4px}
 .sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
 .it input.low{background:#450a0a}
+}
+@media(prefers-color-scheme:dark){
+html:not([data-theme]){
+--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac;
+}
+html:not([data-theme]) .card,html:not([data-theme]) .evo-controls,html:not([data-theme]) .pdf-bar{border-color:#334155}
+html:not([data-theme]) h2{border-bottom-color:#334155}
+html:not([data-theme]) input,html:not([data-theme]) select,html:not([data-theme]) textarea{background:#0f172a;color:var(--text)}
+html:not([data-theme]) .sec{background:#334155;color:var(--text)}
+html:not([data-theme]) .sec:hover{background:#475569}
+html:not([data-theme]) .badx{color:#fca5a5}
+html:not([data-theme]) .plantao-bar,html:not([data-theme]) .plantao-bar.off,html:not([data-theme]) details.kit,html:not([data-theme]) .ins-chip,html:not([data-theme]) .rec,html:not([data-theme]) .carimbo-card,html:not([data-theme]) .vl-sel,html:not([data-theme]) .vl-ind{background:#16213a;border-color:#334155}
+html:not([data-theme]) .plantao-bar.off{background:#2a2110}
+html:not([data-theme]) details.kit>summary{background:#10303a}
+html:not([data-theme]) .it{border-bottom-color:#334155}
+html:not([data-theme]) .rec p,html:not([data-theme]) .rec div{border-color:#334155}
+html:not([data-theme]) #h-rem .rec > div[style*="background:#fff"]{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
+html:not([data-theme]) .brand svg{background:#fff;border-radius:10px;padding:4px}
+html:not([data-theme]) .sk{background:linear-gradient(90deg,#1e293b,#334155,#1e293b);background-size:200% 100%}
+html:not([data-theme]) .it input.low{background:#450a0a}
 }
 </style>
 </head>
@@ -220,6 +259,10 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 </section>
 
 <section id="v-config" class="view hidden">
+<div class="card"><h2>Aparência e tema</h2>
+<p class="muted" style="margin-top:0">Escolha entre usar o tema do celular ou fixar claro/escuro apenas dentro do aplicativo.</p>
+<div class="fg" style="margin-bottom:0"><label for="sel-tema">Tema do aplicativo</label><select id="sel-tema"><option value="auto">Automático (seguir sistema)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
+</div>
 <div class="card"><h2 id="cfg-notif-titulo">Alertas e notificações no celular</h2>
 <p id="notif-status-txt" class="muted" style="margin-top:0">Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.</p>
 <button class="sm teal" type="button" id="btn-ativar-notif" onclick="ativarNotifCelular(true)">Ativar notificações no celular</button>
@@ -322,6 +365,19 @@ const toast=(m,tipo='info')=>{
   t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800);
 };
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Erro ao salvar: armazenamento indisponível ou cheio.','err');return false}};
+
+function getTemaSalvo(){
+  const t=ld('fs_tema','auto');
+  return (t==='dark'||t==='light'||t==='auto')?t:'auto';
+}
+function aplicarTema(valor){
+  const tema=(valor==='dark'||valor==='light'||valor==='auto')?valor:'auto';
+  sv('fs_tema',tema);
+  document.documentElement.setAttribute('data-theme',tema);
+  const sel=$('sel-tema');
+  if(sel&&sel.value!==tema)sel.value=tema;
+}
+
 const defCarimbosCfg=()=>({estilo:'simples',alinhamento:'centro',lista:[]});
 const defCfg=()=>({viaturas:['UTI-15','UTI-16','UTI-17'],kits:KITS0.map(([n,i])=>({nome:n,itens:i.map(([a,b])=>({nome:a,cota:b}))})),carimbos:defCarimbosCfg()});
 
@@ -435,7 +491,9 @@ async function ativarNotifCelular(testar=false){
           return true;
         }
       }
-      toast('Este contexto não expõe notificações de sistema diretamente.','warn');
+      const msgSemApi='Notificação de barra indisponível neste navegador/WebView; os alertas seguem ativos no app.';
+      if($('notif-status-txt'))$('notif-status-txt').innerHTML=`${ico('alert','ico-xs')} ${esc(msgSemApi)}`;
+      toast(msgSemApi,'info');
       return false;
     }
     if(Notification.permission==='denied'){
@@ -458,7 +516,9 @@ async function ativarNotifCelular(testar=false){
     toast('Permissão não concedida ('+perm+').','warn');
     return false;
   }catch(_){
-    toast('Não foi possível alterar ou testar notificações neste ambiente.','warn');
+    const msgFallback='Notificação de barra indisponível neste ambiente; os alertas continuam funcionando no app.';
+    if($('notif-status-txt'))$('notif-status-txt').innerHTML=`${ico('alert','ico-xs')} ${esc(msgFallback)}`;
+    toast(msgFallback,'info');
     return false;
   }
 }
@@ -1303,7 +1363,7 @@ async function iniciar(){
   if(perfil){$('conta-info').textContent=[perfil.nome,perfil.coren,s?'Supervisor':'Funcionário'].filter(Boolean).join(' • ');const cbAtual=!(cfg.carimbos?.lista||[]).length?obterCarimboProfissionalAtual():null;if($('conta-carimbo-preview'))$('conta-carimbo-preview').innerHTML=cbAtual?renderCarimboRetangularHtml(cbAtual):''}
   fillViaturas();renderPlantaoBar();switchTab(s?'painel':'checklist');
   if(!s&&sess){backfill();await sync(false);await sincronizarLeituraFuncionarioNuvem(true);if(document.querySelector('.tab.on')?.dataset.t==='checklist')renderChecklist();atualizarDot();renderPlantaoBar()}
-  prepararNotificacoesLocais();atualizarStatusNotifUI();if(sess)renderAgenda();
+  prepararNotificacoesLocais();atualizarStatusNotifUI();aplicarTema(getTemaSalvo());if(sess)renderAgenda();
 }
 
 function enviar(tipo,o){if(!cloudOn||!sess||sup())return;const q=ld('fs_out',[]);q.push({tipo,local_id:String(o.id),dados:o});sv('fs_out',q);renderPlantaoBar();sync(false)}
@@ -1418,6 +1478,7 @@ function renderCarimbosAjustes(){
 async function delCarimbo(i){if(!sup()){toast('Apenas a supervisão pode remover carimbos.','warn');return}if(await dlgC('Remover este carimbo cadastrado?')){cfg.carimbos.lista.splice(i,1);persist(false,true);renderCarimbosAjustes()}}
 
 function renderAjustes(open){
+  aplicarTema(getTemaSalvo());
   atualizarStatusNotifUI();
   if($('meu-nome')&&perfil)$('meu-nome').value=perfil.nome||'';
   fillViaturas();
@@ -1431,6 +1492,11 @@ async function addItem(ki){const n=await dlgP('Nome do item:');if(!n||!n.trim())
 const delItem=(ki,ii)=>{cfg.kits[ki].itens.splice(ii,1);persist(false,false);renderAjustes(ki)};
 const delKit=async ki=>{if(await dlgC('Excluir o kit inteiro?')){cfg.kits.splice(ki,1);persist(false,false);renderAjustes()}};
 
+if($('sel-tema'))$('sel-tema').onchange=e=>{
+  aplicarTema(e.target.value);
+  const rotulo=e.target.value==='dark'?'Escuro':(e.target.value==='light'?'Claro':'Automático');
+  toast('Tema alterado para '+rotulo+'.','ok');
+};
 $('sel-viat-padrao').onchange=async e=>{
   const val=e.target.value;viaturaPadraoPerfil=val;sv(K_VIAT_PADRAO,val);if(val&&!plantaoAtivo)setViaturaAtual(val);renderPlantaoBar();
   if(cloudOn&&sess&&perfil&&perfil.id){try{await api('/rest/v1/perfis?id=eq.'+perfil.id,{method:'PATCH',h:{Prefer:'return=minimal'},body:{viatura_padrao:val||null}});perfil.viatura_padrao=val||null;sv('fs_perfil',perfil)}catch(_){}}
@@ -1520,7 +1586,7 @@ function resumoChk(){
   });
   box.innerHTML=`<div class="r-bad"><b>${f}</b>abaixo da cota</div><div class="r-warn"><b>${v}</b>vencendo (60 d)</div><div class="r-ok"><b>${ok}</b>em ordem</div>`;
 }
-aplicarIconesFixosUI();renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
+aplicarTema(getTemaSalvo());aplicarIconesFixosUI();renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
