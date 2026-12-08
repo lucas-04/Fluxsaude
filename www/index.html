@@ -25,13 +25,16 @@ label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bot
 .fg{margin-bottom:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:6px;font-size:.95rem;background:#fff;color:var(--text);font-family:inherit}
 input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-button{background:var(--navy);color:#fff;border:0;padding:13px 18px;font-size:.95rem;font-weight:600;border-radius:8px;cursor:pointer;width:100%}
+button{background:var(--navy);color:#fff;border:0;padding:13px 18px;font-size:.95rem;font-weight:600;border-radius:8px;cursor:pointer;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover{background:var(--navy-d)}button:disabled{opacity:.6;cursor:not-allowed}
 .teal{background:var(--teal)}.teal:hover{background:var(--teal-d)}
 .sec{background:#e2e8f0;color:var(--ink)}.sec:hover{background:#cbd5e1}
 .sm{padding:6px 10px;font-size:.75rem;width:auto}
 .badx{background:var(--bad-bg);color:var(--bad)}.badx:hover{background:#fecaca}
 .hidden{display:none!important}
+.ico{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-xs{width:13px;height:13px;vertical-align:-.15em}
+.ico-sm{width:15px;height:15px;vertical-align:-.16em}
 .plantao-bar{background:#fff;border:1px solid #cbd5e1;border-left:4px solid var(--teal);border-radius:10px;padding:10px 12px;margin-bottom:14px;box-shadow:0 2px 5px rgba(0,51,102,.04)}
 .plantao-bar.off{border-left-color:var(--warn);background:#fffbeb}
 .plantao-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -39,21 +42,20 @@ button:hover{background:var(--navy-d)}button:disabled{opacity:.6;cursor:not-allo
 .plantao-start-row{display:flex;gap:6px;align-items:center;margin-top:8px}.plantao-start-row select{padding:7px 8px;font-size:.84rem;flex:1}
 .chk-tip{font-size:.78rem;color:var(--muted);margin:-4px 0 10px;line-height:1.35}
 details.kit{border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;background:#fff}
-details.kit>summary{cursor:pointer;padding:11px 12px;font-weight:700;font-size:.88rem;color:var(--teal-d);background:#f0fdfa;border-radius:8px;border-left:3px solid var(--teal)}
+details.kit>summary{cursor:pointer;padding:11px 12px;font-weight:700;font-size:.88rem;color:var(--teal-d);background:#f0fdfa;border-radius:8px;border-left:3px solid var(--teal);display:flex;align-items:center;gap:6px}
 details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding:6px 8px 10px}
-.it{display:grid;grid-template-columns:1fr 44px 54px 122px;gap:4px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.88rem}
-.it.h{font-weight:700;color:var(--ink);font-size:.76rem}.it input{padding:8px 4px;font-size:.95rem;text-align:center}.it input[type=date]{font-size:.76rem;padding:6px 3px}.it .c{text-align:center;color:var(--muted)}
-.vl-box{display:flex;flex-direction:column;gap:3px}.vl-sel{font-size:.7rem;padding:3px 4px;border-radius:5px;border:1px solid var(--bd);background:#f8fafc;color:var(--ink);font-weight:600}
-.vl-ind{font-size:.7rem;color:var(--muted);font-weight:600;text-align:center;padding:4px 2px;background:#f1f5f9;border-radius:5px}
+.it{display:grid;grid-template-columns:1fr 42px 52px 128px;gap:5px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem}
+.it.h{font-weight:700;color:var(--ink);font-size:.75rem}.it input{padding:7px 4px;font-size:.92rem;text-align:center}.it input[type=date]{font-size:.72rem;padding:5px 4px;width:100%;min-width:0}.it .c{text-align:center;color:var(--muted)}
+.vl-box{display:flex;flex-direction:column;gap:4px;min-width:0}.vl-sel{font-size:.72rem;padding:4px 5px;border-radius:5px;border:1px solid var(--bd);background:#f8fafc;color:var(--ink);font-weight:600;width:100%}.vl-ind{font-size:.7rem;color:var(--muted);font-weight:600;text-align:center;padding:5px 4px;background:#f1f5f9;border-radius:5px}
 .row{display:flex;gap:6px;margin-bottom:6px;align-items:center}.row .q{width:64px;flex:none}
 .ins-add{display:grid;grid-template-columns:1fr 74px auto;gap:6px;align-items:center;margin-bottom:8px}
 .ins-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:.82rem}
 .sr{display:grid;grid-template-columns:24px 1fr 64px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.85rem}.sr input[type=checkbox]{width:20px;height:20px;padding:0}
-.badge{display:inline-block;padding:4px 8px;font-size:.75rem;font-weight:700;border-radius:4px;margin:2px 2px 2px 0}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;font-size:.75rem;font-weight:700;border-radius:4px;margin:2px 2px 2px 0}
 .b-bad{background:var(--bad-bg);color:var(--bad)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-ok{background:var(--ok-bg);color:var(--ok)}
 .rec{background:#f8fafc;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid #e2e8f0;border-left:4px solid var(--navy)}.rec.bad{border-left-color:var(--bad)}.rec.ok{border-left-color:var(--ok)}
 .muted{color:var(--muted);font-size:.85rem}.metric{font-size:1.15rem;font-weight:700;color:var(--teal-d)}.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy-d);color:#fff;padding:11px 18px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:30}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy-d);color:#fff;padding:11px 18px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:30;display:inline-flex;align-items:center;gap:6px}
 #toast.show{opacity:1}
 #pdf-modal{position:fixed;inset:0;background:#e2e8f0;z-index:25;overflow:auto;padding:12px}.pdf-bar{display:flex;gap:8px;justify-content:space-between;align-items:center;max-width:740px}
 .pdf-sheet{max-width:720px;margin:0 auto;color:#1e293b;font-size:13px;background:transparent}
@@ -129,7 +131,7 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 <p class="chk-tip"><b>Validade:</b> se houver mais de uma unidade, informe sempre a data mais próxima de vencer.</p>
 <div class="fg"><label for="chk-viatura">Viatura em operação</label><select id="chk-viatura"></select></div>
 <div id="chk-resumo" class="resumo"></div>
-<div class="fg"><input type="search" id="busca" placeholder="🔍 Buscar item ou medicamento" aria-label="Buscar item"></div>
+<div class="fg"><input type="search" id="busca" placeholder="Buscar item ou medicamento" aria-label="Buscar item"></div>
 <div id="kits"></div>
 <div class="fg"><label for="chk-obs">Observações (<span id="chk-obs-v"></span>)</label><textarea id="chk-obs" rows="2"></textarea></div>
 <button class="teal" id="btn-chk">Salvar checklist</button></div>
@@ -138,14 +140,14 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 <section id="v-avisos" class="view hidden"><div class="card"><h2>Avisos e pendências</h2>
 <div class="fg"><label for="av-viatura">Filtrar viatura</label><select id="av-viatura"></select></div>
 <p class="muted">Considera o último checklist da viatura, insumos consumidos em remoção e validades em até 60 dias.</p><div id="avisos"></div></div>
-<div class="card hidden" id="sol"><h2>📦 Solicitar à farmácia — <span id="sol-v"></span></h2>
+<div class="card hidden" id="sol"><h2 id="sol-titulo">Solicitar à farmácia — <span id="sol-v"></span></h2>
 <p class="muted">Ajuste as quantidades e desmarque o que não precisa.</p><div id="sol-list"></div>
 <div class="fg" style="margin-top:10px"><label for="sol-obs">Observações</label><textarea id="sol-obs" rows="2"></textarea></div>
 <button class="teal" onclick="solEnviar(false)">Enviar solicitação</button>
 <div class="acts"><button class="sm sec" onclick="solEnviar(true)">Copiar texto</button><button class="sm sec" onclick="$('sol').classList.add('hidden')">Cancelar</button></div></div></section>
 
 <section id="v-field" class="view hidden">
-<div class="card hidden" id="ag-f"><h2>📅 Remoções agendadas</h2><div id="ag-lista-f"></div></div>
+<div class="card hidden" id="ag-f"><h2 id="ag-f-titulo">Remoções agendadas</h2><div id="ag-lista-f"></div></div>
 <div class="card"><h2>1. Dados da remoção e autorização</h2>
 <div class="fg"><label for="r-viatura">Viatura</label><select id="r-viatura"></select>
 <p id="r-viat-alerta" class="muted hidden" style="margin:6px 0 0;color:var(--warn);font-size:.78rem"></p></div>
@@ -189,15 +191,15 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 <section id="v-history" class="view hidden">
 <div class="card"><h2>Filtro de histórico</h2>
 <div class="fg" style="margin-bottom:0"><label for="hist-viatura">Exibir registros da viatura</label><select id="hist-viatura"></select></div></div>
-<div class="card"><h2>🎒 Checklists realizados</h2><div id="h-chk"></div></div>
-<div class="card"><h2>🚑 Remoções concluídas</h2><div id="h-rem"></div></div>
-<div class="card"><h2>📦 Solicitações à farmácia</h2><div id="h-sol"></div></div>
-<div class="card" id="sec-backup"><h2>💾 Backup (LGPD)</h2><p class="muted" id="backup-nota">Exporte ou restaure uma cópia de segurança dos dados deste aparelho.</p>
+<div class="card"><h2 id="h-chk-titulo">Checklists realizados</h2><div id="h-chk"></div></div>
+<div class="card"><h2 id="h-rem-titulo">Remoções concluídas</h2><div id="h-rem"></div></div>
+<div class="card"><h2 id="h-sol-titulo">Solicitações à farmácia</h2><div id="h-sol"></div></div>
+<div class="card" id="sec-backup"><h2 id="sec-backup-titulo">Backup (LGPD)</h2><p class="muted" id="backup-nota">Exporte ou restaure uma cópia de segurança dos dados deste aparelho.</p>
 <div class="acts"><button class="sm teal" id="b-exp">Exportar backup</button><button class="sm sec" id="b-imp">Importar backup</button></div>
 <input type="file" id="b-file" accept="application/json" class="hidden"></div>
 </section>
 
-<section id="v-painel" class="view hidden"><div id="pn"></div><button class="sm sec" onclick="renderPainel()">🔄 Atualizar</button></section>
+<section id="v-painel" class="view hidden"><div id="pn"></div><button class="sm sec" id="btn-pn-upd" onclick="renderPainel()">Atualizar</button></section>
 
 <section id="v-agenda" class="view hidden">
 <div class="card"><h2>Agendar remoção</h2>
@@ -208,17 +210,17 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 <div class="fg"><label for="ag-viat">Viatura (opcional)</label><select id="ag-viat"></select></div>
 <div class="fg"><label for="ag-obs">Observações</label><textarea id="ag-obs" rows="2"></textarea></div>
 <button class="teal" id="ag-btn" onclick="agSalvar()">Agendar</button><button class="sec hidden" id="ag-ced" style="margin-top:8px" onclick="agCancelarEd()">Cancelar edição</button></div>
-<div class="card"><h2>📅 Próximas remoções</h2><div id="ag-lista"></div></div>
+<div class="card"><h2 id="ag-lista-titulo">Próximas remoções</h2><div id="ag-lista"></div></div>
 </section>
 
 <section id="v-config" class="view hidden">
-<div class="card"><h2>🔔 Alertas e notificações no celular</h2>
+<div class="card"><h2 id="cfg-notif-titulo">Alertas e notificações no celular</h2>
 <p id="notif-status-txt" class="muted" style="margin-top:0">Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.</p>
-<button class="sm teal" type="button" id="btn-ativar-notif" onclick="ativarNotifCelular(true)">🔔 Ativar notificações no celular</button>
+<button class="sm teal" type="button" id="btn-ativar-notif" onclick="ativarNotifCelular(true)">Ativar notificações no celular</button>
 </div>
-<div class="card hidden" id="conta"><h2>👤 Conta e sigilo (LGPD)</h2><p id="conta-info" class="muted"></p><div id="conta-carimbo-preview" style="margin-bottom:10px"></div><p class="muted" style="font-size:.78rem">Dados sensíveis de saúde ficam protegidos por sigilo profissional e são removidos deste aparelho ao sair.</p><div class="fg"><label for="meu-nome">Meu nome (aparece nos plantões e no carimbo)</label><input id="meu-nome" autocomplete="name"></div><button class="sm teal" type="button" onclick="salvarMeuNome()" style="margin-bottom:10px">Salvar nome</button><button class="sm sec" onclick="sair()">Sair e verificar pendências</button></div>
-<div class="card hidden" id="cfg-viat-padrao"><h2>🚑 Viatura padrão do meu perfil</h2><p class="muted" style="margin-top:0">Defina se você trabalha fixo em uma viatura (ex.: UTI-15) ou em rodízio entre as viaturas da base.</p><div class="fg" style="margin-bottom:0"><select id="sel-viat-padrao"></select></div></div>
-<div class="card hidden" id="cfg-carimbos-sup"><h2>🪪 Carimbos Profissionais (Supervisão)</h2>
+<div class="card hidden" id="conta"><h2 id="conta-titulo">Conta e sigilo (LGPD)</h2><p id="conta-info" class="muted"></p><div id="conta-carimbo-preview" style="margin-bottom:10px"></div><p class="muted" style="font-size:.78rem">Dados sensíveis de saúde ficam protegidos por sigilo profissional e são removidos deste aparelho ao sair.</p><div class="fg"><label for="meu-nome">Meu nome (aparece nos plantões e no carimbo)</label><input id="meu-nome" autocomplete="name"></div><button class="sm teal" type="button" onclick="salvarMeuNome()" style="margin-bottom:10px">Salvar nome</button><button class="sm sec" onclick="sair()">Sair e verificar pendências</button></div>
+<div class="card hidden" id="cfg-viat-padrao"><h2 id="cfg-vp-titulo">Viatura padrão do meu perfil</h2><p class="muted" style="margin-top:0">Defina se você trabalha fixo em uma viatura (ex.: UTI-15) ou em rodízio entre as viaturas da base.</p><div class="fg" style="margin-bottom:0"><select id="sel-viat-padrao"></select></div></div>
+<div class="card hidden" id="cfg-carimbos-sup"><h2 id="cfg-cb-titulo">Carimbos Profissionais (Supervisão)</h2>
 <div class="g2">
   <div class="fg"><label for="cb-estilo">Estilo visual do carimbo</label><select id="cb-estilo"><option value="simples">Retangular (Borda simples)</option><option value="dupla">Retangular (Borda dupla)</option><option value="compacto">Retangular compacto</option></select></div>
   <div class="fg"><label for="cb-alinhamento">Alinhamento</label><select id="cb-alinhamento"><option value="centro">Centralizado</option><option value="esquerda">À esquerda</option></select></div>
@@ -230,15 +232,15 @@ input,select,textarea{background:#0f172a;color:var(--text)}
   <div class="g2"><div class="fg"><input id="cb-novo-cat" placeholder="Categoria (ex.: Enfermeiro)"></div><div class="fg"><input id="cb-novo-reg" placeholder="Registro (ex.: COREN-PE)"></div></div>
   <button class="sm teal" type="button" id="add-carimbo">+ Salvar carimbo</button>
 </div></div>
-<div class="card hidden" id="cfg-viat-sup"><h2>🚐 Viaturas da empresa (Supervisão)</h2><p class="muted">Apenas a supervisão pode cadastrar, renomear ou remover viaturas. A equipe seleciona a viatura do plantão.</p><div id="aj-viat"></div><button class="sm teal" id="add-viat">+ Viatura</button></div>
-<div id="cfg-op"><div class="card"><h2>🚐 Viaturas disponíveis</h2><p class="muted" id="viat-readonly-list"></p><button class="sm sec" type="button" onclick="sincronizarViaturasAgora()" style="margin-top:6px">🔄 Sincronizar viaturas da empresa</button></div>
-<div class="card"><h2>🎒 Kits, itens e cotas</h2><div id="aj-kits"></div><div class="acts"><button class="sm teal" id="add-kit">+ Kit</button><button class="sm sec" id="reset-cfg">Restaurar padrão</button></div></div></div>
-<footer style="text-align:center;margin-top:14px;padding-bottom:8px;font-size:.75rem;color:var(--muted)">v.1.3.0</footer>
+<div class="card hidden" id="cfg-viat-sup"><h2 id="cfg-vs-titulo">Viaturas da empresa (Supervisão)</h2><p class="muted">Apenas a supervisão pode cadastrar, renomear ou remover viaturas. A equipe seleciona a viatura do plantão.</p><div id="aj-viat"></div><button class="sm teal" id="add-viat">+ Viatura</button></div>
+<div id="cfg-op"><div class="card"><h2 id="cfg-vo-titulo">Viaturas disponíveis</h2><p class="muted" id="viat-readonly-list"></p><button class="sm sec" type="button" id="btn-sync-viat" onclick="sincronizarViaturasAgora()" style="margin-top:6px">Sincronizar viaturas da empresa</button></div>
+<div class="card"><h2 id="cfg-ko-titulo">Kits, itens e cotas</h2><div id="aj-kits"></div><div class="acts"><button class="sm teal" id="add-kit">+ Kit</button><button class="sm sec" id="reset-cfg">Restaurar padrão</button></div></div></div>
+<footer style="text-align:center;margin-top:14px;padding-bottom:8px;font-size:.75rem;color:var(--muted)">v.1.3.1</footer>
 </section>
 </div>
 
 <div id="pdf-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Documento para impressão ou PDF">
-  <div class="pdf-bar no-print"><button class="sm sec" type="button" onclick="fecharPdf()">← Voltar</button><div style="display:flex;gap:6px"><button class="sm sec" type="button" id="pdf-share-btn">📤 Compartilhar PDF</button><button class="sm teal" type="button" id="pdf-print-btn">🖨️ Imprimir / PDF</button></div></div>
+  <div class="pdf-bar no-print"><button class="sm sec" type="button" onclick="fecharPdf()">← Voltar</button><div style="display:flex;gap:6px"><button class="sm sec" type="button" id="pdf-share-btn">Compartilhar PDF</button><button class="sm teal" type="button" id="pdf-print-btn">Imprimir / PDF</button></div></div>
   <div id="pdf-content" class="pdf-sheet"></div>
 </div>
 
@@ -253,33 +255,67 @@ input,select,textarea{background:#0f172a;color:var(--text)}
 <div id="toast" role="status"></div>
 
 <script>
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.3.1';
 const KITS0=[
-  ["🗄️ Parte Externa do Armário",[["Álcool 70% 500 - 1000 ml (Borrifador)",1],["Álcool Gel",1],["Ambú Adulto com Máscara e Reservatório",2],["Ambú Pediátrico com Máscara e Reservatório",1],["Aparadeira",1],["Bombona com Germe Rio",1],["Caixa de Pérfuro Cortante",1],["Cateter Tipo Óculos - Neo",1],["Cateter Tipo Óculos Longo - Adulto",2],["Circuito de Respirador",2],["Colar Cervical G",1],["Colar Cervical M",1],["Colar Cervical P",1],["Colar Cervical PP",1],["Copo Aspirador",2],["Eletrodos",5],["Equipo Parenteral BIC Fotossensível",1],["Equipo Parenteral Cristal BIC",1],["Espaço Morto",1],["Fita Tubular",1],["Frasco Umidificador",3],["Gel para ECG 100g",1],["Guarda-Chuva",1],["Kit de Drenagem Torácica Nº 28 - Pediátrico",1],["Kit de Drenagem Torácica Nº 34 - Adulto",1],["Kit de Lençol de Tecido",3],["Kit Venturi",2],["Lençol de Papel (Rolo)",1],["Luva de Procedimento - Caixa 50 Unid",1],["Manta Térmica",1],["Máscara de Micronebulização - Adulto",2],["Máscara de Micronebulização - Pediátrico",2],["Máscara de Venturi para TQT - Adulto",1],["Máscara de Venturi para TQT - Pediátrico",1],["Máscara Descartável - Caixa 50 Unid",1],["Máscara Não Reinalante - Adulto",1],["Máscara Não Reinalante - Pediátrico",1],["Pano Multiuso Perfex Descartável - Rolo",1],["Papagaio",1],["Saco de Lixo Branco (Pacote)",1],["Saco de Lixo Preto (Pacote)",1],["Sonda de Aspiração Nº 12",2],["Touca Descartável - Pacote com 100 Unid",1],["Tubo Extensor Estéril 2m para Aspiração",2]]],
-  ["🫁 Kit de Intubação",[["Avental Descartável",2],["Cabo Laringo Adulto - com Pilhas",1],["Cabo Laringo Infantil - com Pilhas",1],["Cadarço",2],["Cânula de Guedel Nº 0",1],["Cânula de Guedel Nº 1,0",1],["Cânula de Guedel Nº 2,0",1],["Cânula de Guedel Nº 3,0",1],["Cânula de Guedel Nº 4,0",1],["Cânula de Guedel Nº 5,0",1],["Fio Guia - Adulto",1],["Fio Guia - Infantil",1],["Gaze Estéril",5],["Lâmina Laringo Curva Nº 1",1],["Lâmina Laringo Curva Nº 2",1],["Lâmina Laringo Curva Nº 3",1],["Lâmina Laringo Curva Nº 4",1],["Lâmina Laringo Reta Nº 1",1],["Lâmina Laringo Reta Nº 2",1],["Lâmina Laringo Reta Nº 3",1],["Lâmina Laringo Reta Nº 4",1],["Lidocaína Gel",1],["Luva Estéril",3],["Óculos de Proteção",1],["Pilha Reserva C",2],["Pilha Reserva Média AA",2],["Pinça Magyl",1],["Seringa de 10 ml",1],["Seringa de 20 ml",1],["Sonda de Aspiração Nº 06",3],["Sonda de Aspiração Nº 08",3],["Sonda de Aspiração Nº 10",3],["Sonda de Aspiração Nº 12",3],["Tubo Endotraqueal Nº 2,0",1],["Tubo Endotraqueal Nº 2,5",1],["Tubo Endotraqueal Nº 3,0",1],["Tubo Endotraqueal Nº 3,5",1],["Tubo Endotraqueal Nº 4,0",1],["Tubo Endotraqueal Nº 4,5",1],["Tubo Endotraqueal Nº 5,0",1],["Tubo Endotraqueal Nº 5,5",1],["Tubo Endotraqueal Nº 6,0",1],["Tubo Endotraqueal Nº 6,5",1],["Tubo Endotraqueal Nº 7,0",2],["Tubo Endotraqueal Nº 7,5",2],["Tubo Endotraqueal Nº 8,0",2],["Tubo Endotraqueal Nº 8,5",2],["Tubo Endotraqueal Nº 9,0",1],["Tubo Endotraqueal Nº 9,5",1]]],
-  ["🩺 Equipamentos",[["Bomba de Infusão - Validade Calibração",1],["Cadeira de Rodas",1],["Caixa Térmica com Termômetro - Calibração",1],["Cardioversor - Validade Calibração",1],["Chave de Torpedo",2],["Cilindro de Oxigênio Portátil",1],["Colchão",1],["Conexão T",1],["Escadinha",2],["Fluxômetro",1],["Imobilizadores de Cabeça (Adulto e Infantil)",1],["KED",1],["Lixeira com Pedal (Lixo Infectado)",1],["Maca",1],["Manômetro",1],["Otoscópio - com Pilha Reserva",1],["Oxímetro Portátil Recarregável - Validade",1],["Prancha para Resgate - com Cinto",1],["Respirador - Validade Calibração",2],["Torpedo de Oxigênio - 4 ou 6 m³",1],["Válvula Redutora",1]]],
-  ["💧 Kit Soluções",[["Água Destilada de 500ml",5],["Soro Fisiológico 0,9% de 500 ml",5],["Soro Glicosado 5% de 500 ml",5],["Soro Ringer Lactado de 500 ml",5]]],
-  ["🩹 Kit Evisceração",[["Atadura 15 cm",2],["Atadura 30 cm",1],["Compressa Estéril",3],["Esparadrapo",1],["Gaze Estéril",3],["Luva Estéril",3],["Manta Térmica",1],["Protetor para Eviscerado",1],["Soro Fisiológico 0,9% 500 ml",2],["Transofix",1]]],
-  ["🎒 Kit de Cateterismo (Sondagem)",[["Água Destilada 10ml Ampola",4],["Clorexidina Aquosa 0,2% 100 ml",1],["Coletor de Urina Sistema Aberto",1],["Coletor de Urina Sistema Fechado",2],["Compressa Estéril",2],["Dispositivo Urinário",2],["Gaze Estéril",4],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa de 20 ml",2],["Sonda Foley Nº 12",2],["Sonda Foley Nº 14",2],["Sonda Foley Nº 16",2],["Sonda Foley Nº 18",2],["Sonda Foley Nº 20",2],["Sonda Foley Nº 22",2],["Sonda Foley Nº 24",2],["Sonda Foley Três Vias Nº 24",1],["Sonda Nasoenteral 120 cm - Adulto",1],["Sonda Nasoenteral 60 cm - Infantil",1],["Sonda Nasogástrica Longa Nº 06",1],["Sonda Nasogástrica Longa Nº 08",1],["Sonda Nasogástrica Nº 12",2],["Sonda Nasogástrica Nº 14",2],["Sonda Nasogástrica Nº 16",2],["Sonda Nasogástrica Nº 18",2],["Sonda Nasogástrica Nº 20",2],["Sonda Uretral Nº 06",1],["Sonda Uretral Nº 08",1],["Sonda Uretral Nº 10",1],["Sonda Uretral Nº 12",1]]],
-  ["🧰 Kit Acessórios",[["Estetoscópio",1],["Fitas Medidor Glicemia",10],["Garrote ou Vacuette",1],["Glicosímetro",1],["Lancetas",10],["Tensiómetro Adulto",1],["Tensiómetro Infantil",1],["Tensiómetro Neonatal",1],["Tensiómetro Obeso",1],["Termômetro Digital",1],["Tesoura",1]]],
-  ["🛡️ Kit de EPI",[["Avental Descartável",3],["Máscara N95",3],["Óculos de Proteção",3]]],
-  ["🫁 Kit TQT",[["Cânula de TQT Nº 3,0",1],["Cânula de TQT Nº 3,5",1],["Cânula de TQT Nº 4,0",1],["Cânula de TQT Nº 5,0",1],["Cânula de TQT Nº 6,0",1],["Cânula de TQT Nº 6,5",1],["Cânula de TQT Nº 7,0",2],["Cânula de TQT Nº 7,5",2],["Cânula de TQT Nº 8,0",2],["Cânula de TQT Nº 8,5",2],["Cânula de TQT Nº 9,0",1],["Cânula de TQT Nº 9,5",1],["Gaze Estéril",5],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa 10 ml",4],["Seringa 20 ml",4]]],
-  ["👶 Kit Parto",[["Absorvente Hospitalar",1],["Avental em Falso Tecido",1],["Bracelete de Identificação",2],["Clamps Umbilicais em Plástico",2],["Compressa 10x15 cm",1],["Compressa 15x30 cm",1],["Fio Sutura Catgut Cromado",1],["Gaze Estéril",2],["Instrumental Cirúrgico",1],["Lâmina de Bisturi com Cabo Nº 22 - Descartável",1],["Lençol Descartável",1],["Luva Estéril",2],["Manta Térmica",2],["Saco Plástico - Lixo Infectante",1],["Swab de Álcool",2]]],
-  ["💉 Kit Punção Central",[["Água Destilada 10 ml",2],["Agulha 13 x 4,5 cm",5],["Agulha 25 x 7 cm",5],["Atadura de Crepom 10 cm",1],["Atadura de Crepom 15 cm",1],["Avental Estéril Descartável",1],["Campo Fenestrado",1],["Cateter Mono Lúmen 16 GA - Pediátrico",1],["Cateter Mono Lúmen 14 GA - Adulto",2],["Clorexidina Alcoólica 0,5% 100 ml",1],["Clorexidina Dergemante 2% 100 ml",1],["Compressa Cirúrgica 45 x 45 cm",4],["Equipo Macrogotas",1],["Equipo Polifix 2 Vias",1],["Fio de Nylon Nº 2.0",2],["Fio de Nylon Nº 3.0",2],["Fio de Nylon Nº 4.0",2],["Gaze Estéril",5],["Instrumental Cirúrgico",1],["Lâmina de Bisturi Nº 15",1],["Lâmina de Bisturi Nº 22",1],["Lidocaína 2% S/V 5 ml",2],["Luva Estéril",2],["Seringa 10 ml",2],["Seringa 20 ml",2],["Sonda Uretral Nº 10",2],["Sonda Uretral Nº 12",2],["Sonda Uretral Nº 8",2],["Soro Fisiológico 0,9% 250 ml",1]]],
-  ["💉 Kit de Punção Periférica",[["Agulha 25x7",5],["Agulha 40x12",5],["Algodão (Pacote)",1],["Atadura de Crepom 10 cm",2],["Atadura de Crepom 15 cm",2],["Equipo Macro Gotas",5],["Equipo Polifix 2 Vias",5],["Filme Transparente",5],["Garrote + Cuba Rim + Micropore - Cada",1],["Jelco Nº 18",3],["Jelco Nº 20",5],["Jelco Nº 22",5],["Jelco Nº 24",5],["Organizador com Etiquetas",1],["Scalp Nº 21",3],["Scalp Nº 25",3],["Seringa 01 ml",5],["Seringa 05 ml",5],["Seringa 10 ml",5],["Seringa 20 ml",5],["Soro Fisiológico 0,9% 10 ml Amp.",8]]],
-  ["🫁 Kit Drenagem Torácica",[["Avental Estéril Descartável",1],["Campo Fenestrado",1],["Fio Catgut 0",1],["Fio Nylon 3.0",1],["Fio Nylon 4.0",1],["Fio Nylon 5.0",1],["Gaze Estéril",2],["Instrumental Cirúrgico",1],["Lâmina de Bisturi Nº 22",1],["Lidocaína Injetável",1],["Luva Estéril",2],["Seringa c/Agulha 10 ml",1],["Seringa c/Agulha 20 ml",1]]],
-  ["🔒 Kit Contenção",[["MMSS",2],["Região Abdominal",1],["MMII",2]]],
-  ["🎭 Kit Máscara Laríngea",[["Máscara Laríngea Nº 01",1],["Máscara Laríngea Nº 02",1],["Máscara Laríngea Nº 03",1],["Máscara Laríngea Nº 04",1],["Máscara Laríngea Nº 05",1]]],
-  ["💉 Bolsa de Ampolagem",[["AAS 100 mg",4],["Adenosina 3mg",2],["Adrenalina 1mg/ml",10],["Água Destilada 10ml",15],["Aminofilina 24 mg/ml",5],["Amiodarona (Ancoron) 50mg/ml",5],["Atropina 0,25 mg/ml",10],["Atrovent (Brometo de Ipratrópio) 0,25mg/ml - 20 ml",1],["Bicarbonato de Sódio 8,4 % 250 ml",1],["Bicarbonato de Sódio 8,4% 10ml",5],["Buscopan Composto 04mg/ml",2],["Buscopan Simples 20mg/ml (Butilbrometo de Escopolamina) Inj.",2],["Captopril 25 mg",2],["Cedilanide (Deslanol) 0,2mg/ml",2],["Cloreto de Potássio (KCL) 19,1%",2],["Cloreto de Sódio 10%",2],["Decadron (Dexametasona) 4mg/2,5 ml",3],["Dipirona 500mg/ml",5],["Dipirona 500mg/ml 10 ml - Gotas.",1],["Dobutrex (Dobutamina) 250mg/20ml",1],["Dopamina 05mg/ml - 10ml",5],["Dramin B6 - 10 ml",2],["Efortil (Etilefrina) 10mg/ml",1],["Fernegan (Cloridrato de Prometazina) 50mg/2ml",2],["Fleet Enema - 130 ml",1],["Glicose 50% 10 ml",10],["Gluconato de Cálcio 10% - 10ml",2],["Heparina 5.000UI/5 ml",1],["Hidrocortisona 100 mg",5],["Hidrocortisona 500 mg",5],["Isordil 10 mg",2],["Isordil 5 mg SL",2],["Lasix (Furosemida) 10 mg/ml",5],["Methergin 0,2mg/ml",2],["Nitroprussiato de Sódio (Nipride) 50mg/2ml",1],["Noradrenalina 4mg - 1mg/ml",5],["Omeprazol Frasco 40mg + Diluente 10 ml",2],["Ondansetrona (Zofran) 8mg/4ml",2],["Paracetamol 200mg/ml - 15 ml - Gotas",1],["Plamet (Bromoprida) 10mg/ml",2],["Plamet (Bromoprida) Gotas",1],["Solução Glicerinada - 500 ml",1],["Soro Fisiológico 0,9% 100 ml",3],["Soro Glicosado 5% 250 ml",1],["Sulfato de Magnésio 10%",4],["Sulfato de Terbutalina (Bricanyl) 0,5mg/ml",3],["Vasopressina (Encrise) 20U/ml",1],["Vitamina K 10mg/ml",2],["Xilocaína 2% s/v 2ml amp",2]]],
-  ["🔒 Bolsa de Ampolagem - Controlados",[["Amplictil (Cloridrato de Clorpromazina) 5mg/ml",2],["Diazepam 10 mg/2ml.",3],["Dormonid 5mg/ml - 10ml",2],["Dormonid 5mg/ml - 3ml",2],["Etomidato 2mg/ml",1],["Fenobarbital 200mg/ml (Gardenal)",2],["Fentanil 50mcg/ml - 10ml",2],["Flumazenil 0,5mg/5ml",2],["Haloperidol 5mg/ml - 1ml",1],["Hidantal (Fenitoína) 100 mg",5],["Morfina (Dimorf) 10mg/1ml",2],["Naloxone (Narcan) 0,4mg/ml",2],["Nubain 10mg/ml",1],["Succinin (Cloreto Suxametônio) 100mg",1],["Tramal 100 mg/2ml",2],["Tramal 50 mg/1ml",2]]]
+  ["Parte Externa do Armário",[["Álcool 70% 500 - 1000 ml (Borrifador)",1],["Álcool Gel",1],["Ambú Adulto com Máscara e Reservatório",2],["Ambú Pediátrico com Máscara e Reservatório",1],["Aparadeira",1],["Bombona com Germe Rio",1],["Caixa de Pérfuro Cortante",1],["Cateter Tipo Óculos - Neo",1],["Cateter Tipo Óculos Longo - Adulto",2],["Circuito de Respirador",2],["Colar Cervical G",1],["Colar Cervical M",1],["Colar Cervical P",1],["Colar Cervical PP",1],["Copo Aspirador",2],["Eletrodos",5],["Equipo Parenteral BIC Fotossensível",1],["Equipo Parenteral Cristal BIC",1],["Espaço Morto",1],["Fita Tubular",1],["Frasco Umidificador",3],["Gel para ECG 100g",1],["Guarda-Chuva",1],["Kit de Drenagem Torácica Nº 28 - Pediátrico",1],["Kit de Drenagem Torácica Nº 34 - Adulto",1],["Kit de Lençol de Tecido",3],["Kit Venturi",2],["Lençol de Papel (Rolo)",1],["Luva de Procedimento - Caixa 50 Unid",1],["Manta Térmica",1],["Máscara de Micronebulização - Adulto",2],["Máscara de Micronebulização - Pediátrico",2],["Máscara de Venturi para TQT - Adulto",1],["Máscara de Venturi para TQT - Pediátrico",1],["Máscara Descartável - Caixa 50 Unid",1],["Máscara Não Reinalante - Adulto",1],["Máscara Não Reinalante - Pediátrico",1],["Pano Multiuso Perfex Descartável - Rolo",1],["Papagaio",1],["Saco de Lixo Branco (Pacote)",1],["Saco de Lixo Preto (Pacote)",1],["Sonda de Aspiração Nº 12",2],["Touca Descartável - Pacote com 100 Unid",1],["Tubo Extensor Estéril 2m para Aspiração",2]]],
+  ["Kit de Intubação",[["Avental Descartável",2],["Cabo Laringo Adulto - com Pilhas",1],["Cabo Laringo Infantil - com Pilhas",1],["Cadarço",2],["Cânula de Guedel Nº 0",1],["Cânula de Guedel Nº 1,0",1],["Cânula de Guedel Nº 2,0",1],["Cânula de Guedel Nº 3,0",1],["Cânula de Guedel Nº 4,0",1],["Cânula de Guedel Nº 5,0",1],["Fio Guia - Adulto",1],["Fio Guia - Infantil",1],["Gaze Estéril",5],["Lâmina Laringo Curva Nº 1",1],["Lâmina Laringo Curva Nº 2",1],["Lâmina Laringo Curva Nº 3",1],["Lâmina Laringo Curva Nº 4",1],["Lâmina Laringo Reta Nº 1",1],["Lâmina Laringo Reta Nº 2",1],["Lâmina Laringo Reta Nº 3",1],["Lâmina Laringo Reta Nº 4",1],["Lidocaína Gel",1],["Luva Estéril",3],["Óculos de Proteção",1],["Pilha Reserva C",2],["Pilha Reserva Média AA",2],["Pinça Magyl",1],["Seringa de 10 ml",1],["Seringa de 20 ml",1],["Sonda de Aspiração Nº 06",3],["Sonda de Aspiração Nº 08",3],["Sonda de Aspiração Nº 10",3],["Sonda de Aspiração Nº 12",3],["Tubo Endotraqueal Nº 2,0",1],["Tubo Endotraqueal Nº 2,5",1],["Tubo Endotraqueal Nº 3,0",1],["Tubo Endotraqueal Nº 3,5",1],["Tubo Endotraqueal Nº 4,0",1],["Tubo Endotraqueal Nº 4,5",1],["Tubo Endotraqueal Nº 5,0",1],["Tubo Endotraqueal Nº 5,5",1],["Tubo Endotraqueal Nº 6,0",1],["Tubo Endotraqueal Nº 6,5",1],["Tubo Endotraqueal Nº 7,0",2],["Tubo Endotraqueal Nº 7,5",2],["Tubo Endotraqueal Nº 8,0",2],["Tubo Endotraqueal Nº 8,5",2],["Tubo Endotraqueal Nº 9,0",1],["Tubo Endotraqueal Nº 9,5",1]]],
+  ["Equipamentos",[["Bomba de Infusão - Validade Calibração",1],["Cadeira de Rodas",1],["Caixa Térmica com Termômetro - Calibração",1],["Cardioversor - Validade Calibração",1],["Chave de Torpedo",2],["Cilindro de Oxigênio Portátil",1],["Colchão",1],["Conexão T",1],["Escadinha",2],["Fluxômetro",1],["Imobilizadores de Cabeça (Adulto e Infantil)",1],["KED",1],["Lixeira com Pedal (Lixo Infectado)",1],["Maca",1],["Manômetro",1],["Otoscópio - com Pilha Reserva",1],["Oxímetro Portátil Recarregável - Validade",1],["Prancha para Resgate - com Cinto",1],["Respirador - Validade Calibração",2],["Torpedo de Oxigênio - 4 ou 6 m³",1],["Válvula Redutora",1]]],
+  ["Kit Soluções",[["Água Destilada de 500ml",5],["Soro Fisiológico 0,9% de 500 ml",5],["Soro Glicosado 5% de 500 ml",5],["Soro Ringer Lactado de 500 ml",5]]],
+  ["Kit Evisceração",[["Atadura 15 cm",2],["Atadura 30 cm",1],["Compressa Estéril",3],["Esparadrapo",1],["Gaze Estéril",3],["Luva Estéril",3],["Manta Térmica",1],["Protetor para Eviscerado",1],["Soro Fisiológico 0,9% 500 ml",2],["Transofix",1]]],
+  ["Kit de Cateterismo (Sondagem)",[["Água Destilada 10ml Ampola",4],["Clorexidina Aquosa 0,2% 100 ml",1],["Coletor de Urina Sistema Aberto",1],["Coletor de Urina Sistema Fechado",2],["Compressa Estéril",2],["Dispositivo Urinário",2],["Gaze Estéril",4],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa de 20 ml",2],["Sonda Foley Nº 12",2],["Sonda Foley Nº 14",2],["Sonda Foley Nº 16",2],["Sonda Foley Nº 18",2],["Sonda Foley Nº 20",2],["Sonda Foley Nº 22",2],["Sonda Foley Nº 24",2],["Sonda Foley Três Vias Nº 24",1],["Sonda Nasoenteral 120 cm - Adulto",1],["Sonda Nasoenteral 60 cm - Infantil",1],["Sonda Nasogástrica Longa Nº 06",1],["Sonda Nasogástrica Longa Nº 08",1],["Sonda Nasogástrica Nº 12",2],["Sonda Nasogástrica Nº 14",2],["Sonda Nasogástrica Nº 16",2],["Sonda Nasogástrica Nº 18",2],["Sonda Nasogástrica Nº 20",2],["Sonda Uretral Nº 06",1],["Sonda Uretral Nº 08",1],["Sonda Uretral Nº 10",1],["Sonda Uretral Nº 12",1]]],
+  ["Kit Acessórios",[["Estetoscópio",1],["Fitas Medidor Glicemia",10],["Garrote ou Vacuette",1],["Glicosímetro",1],["Lancetas",10],["Tensiómetro Adulto",1],["Tensiómetro Infantil",1],["Tensiómetro Neonatal",1],["Tensiómetro Obeso",1],["Termômetro Digital",1],["Tesoura",1]]],
+  ["Kit de EPI",[["Avental Descartável",3],["Máscara N95",3],["Óculos de Proteção",3]]],
+  ["Kit TQT",[["Cânula de TQT Nº 3,0",1],["Cânula de TQT Nº 3,5",1],["Cânula de TQT Nº 4,0",1],["Cânula de TQT Nº 5,0",1],["Cânula de TQT Nº 6,0",1],["Cânula de TQT Nº 6,5",1],["Cânula de TQT Nº 7,0",2],["Cânula de TQT Nº 7,5",2],["Cânula de TQT Nº 8,0",2],["Cânula de TQT Nº 8,5",2],["Cânula de TQT Nº 9,0",1],["Cânula de TQT Nº 9,5",1],["Gaze Estéril",5],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa 10 ml",4],["Seringa 20 ml",4]]],
+  ["Kit Parto",[["Absorvente Hospitalar",1],["Avental em Falso Tecido",1],["Bracelete de Identificação",2],["Clamps Umbilicais em Plástico",2],["Compressa 10x15 cm",1],["Compressa 15x30 cm",1],["Fio Sutura Catgut Cromado",1],["Gaze Estéril",2],["Instrumental Cirúrgico",1],["Lâmina de Bisturi com Cabo Nº 22 - Descartável",1],["Lençol Descartável",1],["Luva Estéril",2],["Manta Térmica",2],["Saco Plástico - Lixo Infectante",1],["Swab de Álcool",2]]],
+  ["Kit Punção Central",[["Água Destilada 10 ml",2],["Agulha 13 x 4,5 cm",5],["Agulha 25 x 7 cm",5],["Atadura de Crepom 10 cm",1],["Atadura de Crepom 15 cm",1],["Avental Estéril Descartável",1],["Campo Fenestrado",1],["Cateter Mono Lúmen 16 GA - Pediátrico",1],["Cateter Mono Lúmen 14 GA - Adulto",2],["Clorexidina Alcoólica 0,5% 100 ml",1],["Clorexidina Dergemante 2% 100 ml",1],["Compressa Cirúrgica 45 x 45 cm",4],["Equipo Macrogotas",1],["Equipo Polifix 2 Vias",1],["Fio de Nylon Nº 2.0",2],["Fio de Nylon Nº 3.0",2],["Fio de Nylon Nº 4.0",2],["Gaze Estéril",5],["Instrumental Cirúrgico",1],["Lâmina de Bisturi Nº 15",1],["Lâmina de Bisturi Nº 22",1],["Lidocaína 2% S/V 5 ml",2],["Luva Estéril",2],["Seringa 10 ml",2],["Seringa 20 ml",2],["Sonda Uretral Nº 10",2],["Sonda Uretral Nº 12",2],["Sonda Uretral Nº 8",2],["Soro Fisiológico 0,9% 250 ml",1]]],
+  ["Kit de Punção Periférica",[["Agulha 25x7",5],["Agulha 40x12",5],["Algodão (Pacote)",1],["Atadura de Crepom 10 cm",2],["Atadura de Crepom 15 cm",2],["Equipo Macro Gotas",5],["Equipo Polifix 2 Vias",5],["Filme Transparente",5],["Garrote + Cuba Rim + Micropore - Cada",1],["Jelco Nº 18",3],["Jelco Nº 20",5],["Jelco Nº 22",5],["Jelco Nº 24",5],["Organizador com Etiquetas",1],["Scalp Nº 21",3],["Scalp Nº 25",3],["Seringa 01 ml",5],["Seringa 05 ml",5],["Seringa 10 ml",5],["Seringa 20 ml",5],["Soro Fisiológico 0,9% 10 ml Amp.",8]]],
+  ["Kit Drenagem Torácica",[["Avental Estéril Descartável",1],["Campo Fenestrado",1],["Fio Catgut 0",1],["Fio Nylon 3.0",1],["Fio Nylon 4.0",1],["Fio Nylon 5.0",1],["Gaze Estéril",2],["Instrumental Cirúrgico",1],["Lâmina de Bisturi Nº 22",1],["Lidocaína Injetável",1],["Luva Estéril",2],["Seringa c/Agulha 10 ml",1],["Seringa c/Agulha 20 ml",1]]],
+  ["Kit Contenção",[["MMSS",2],["Região Abdominal",1],["MMII",2]]],
+  ["Kit Máscara Laríngea",[["Máscara Laríngea Nº 01",1],["Máscara Laríngea Nº 02",1],["Máscara Laríngea Nº 03",1],["Máscara Laríngea Nº 04",1],["Máscara Laríngea Nº 05",1]]],
+  ["Bolsa de Ampolagem",[["AAS 100 mg",4],["Adenosina 3mg",2],["Adrenalina 1mg/ml",10],["Água Destilada 10ml",15],["Aminofilina 24 mg/ml",5],["Amiodarona (Ancoron) 50mg/ml",5],["Atropina 0,25 mg/ml",10],["Atrovent (Brometo de Ipratrópio) 0,25mg/ml - 20 ml",1],["Bicarbonato de Sódio 8,4 % 250 ml",1],["Bicarbonato de Sódio 8,4% 10ml",5],["Buscopan Composto 04mg/ml",2],["Buscopan Simples 20mg/ml (Butilbrometo de Escopolamina) Inj.",2],["Captopril 25 mg",2],["Cedilanide (Deslanol) 0,2mg/ml",2],["Cloreto de Potássio (KCL) 19,1%",2],["Cloreto de Sódio 10%",2],["Decadron (Dexametasona) 4mg/2,5 ml",3],["Dipirona 500mg/ml",5],["Dipirona 500mg/ml 10 ml - Gotas.",1],["Dobutrex (Dobutamina) 250mg/20ml",1],["Dopamina 05mg/ml - 10ml",5],["Dramin B6 - 10 ml",2],["Efortil (Etilefrina) 10mg/ml",1],["Fernegan (Cloridrato de Prometazina) 50mg/2ml",2],["Fleet Enema - 130 ml",1],["Glicose 50% 10 ml",10],["Gluconato de Cálcio 10% - 10ml",2],["Heparina 5.000UI/5 ml",1],["Hidrocortisona 100 mg",5],["Hidrocortisona 500 mg",5],["Isordil 10 mg",2],["Isordil 5 mg SL",2],["Lasix (Furosemida) 10 mg/ml",5],["Methergin 0,2mg/ml",2],["Nitroprussiato de Sódio (Nipride) 50mg/2ml",1],["Noradrenalina 4mg - 1mg/ml",5],["Omeprazol Frasco 40mg + Diluente 10 ml",2],["Ondansetrona (Zofran) 8mg/4ml",2],["Paracetamol 200mg/ml - 15 ml - Gotas",1],["Plamet (Bromoprida) 10mg/ml",2],["Plamet (Bromoprida) Gotas",1],["Solução Glicerinada - 500 ml",1],["Soro Fisiológico 0,9% 100 ml",3],["Soro Glicosado 5% 250 ml",1],["Sulfato de Magnésio 10%",4],["Sulfato de Terbutalina (Bricanyl) 0,5mg/ml",3],["Vasopressina (Encrise) 20U/ml",1],["Vitamina K 10mg/ml",2],["Xilocaína 2% s/v 2ml amp",2]]],
+  ["Bolsa de Ampolagem - Controlados",[["Amplictil (Cloridrato de Clorpromazina) 5mg/ml",2],["Diazepam 10 mg/2ml.",3],["Dormonid 5mg/ml - 10ml",2],["Dormonid 5mg/ml - 3ml",2],["Etomidato 2mg/ml",1],["Fenobarbital 200mg/ml (Gardenal)",2],["Fentanil 50mcg/ml - 10ml",2],["Flumazenil 0,5mg/5ml",2],["Haloperidol 5mg/ml - 1ml",1],["Hidantal (Fenitoína) 100 mg",5],["Morfina (Dimorf) 10mg/1ml",2],["Naloxone (Narcan) 0,4mg/ml",2],["Nubain 10mg/ml",1],["Succinin (Cloreto Suxametônio) 100mg",1],["Tramal 100 mg/2ml",2],["Tramal 50 mg/1ml",2]]]
 ];
 
 const ANTECEDENCIA_INICIO_MIN = 10;
 
+const ICONS={
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  sync:'<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  edit:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',
+  printer:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+  file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  badge:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  flask:'<path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4.5 8.5A1 1 0 0 0 6.4 19h11.2a1 1 0 0 0 .9-1.5L14 9V3"/>',
+  clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  dotOk:'<circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>',
+  dotWarn:'<circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>',
+  dotOff:'<circle cx="12" cy="12" r="5"/>'
+};
+const ico=(name,cls='')=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||ICONS.dotOk}</svg>`;
+
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800)};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Erro ao salvar: armazenamento indisponível ou cheio.');return false}};
+let tt;
+const toast=(m,tipo='info')=>{
+  const t=$('toast');
+  const iconName=tipo==='ok'?'check':(tipo==='warn'||tipo==='err'?'alert':'bell');
+  t.innerHTML=`${ico(iconName,'ico-sm')}<span>${esc(m)}</span>`;
+  t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800);
+};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Erro ao salvar: armazenamento indisponível ou cheio.','err');return false}};
 const defCarimbosCfg=()=>({estilo:'simples',alinhamento:'centro',lista:[]});
 const defCfg=()=>({viaturas:['UTI-15','UTI-16','UTI-17'],kits:KITS0.map(([n,i])=>({nome:n,itens:i.map(([a,b])=>({nome:a,cota:b}))})),carimbos:defCarimbosCfg()});
 
@@ -301,7 +337,7 @@ function atualizarAlertaViaturaRemocao(){
   const el=$('r-viat-alerta'),sel=$('r-viatura');
   if(!el||!sel)return;
   if(plantaoAtivo&&plantaoAtivo.viatura&&sel.value&&sel.value!==plantaoAtivo.viatura){
-    el.textContent=`⚠️ Atenção: seu plantão ativo está na ${plantaoAtivo.viatura}, mas você selecionou ${sel.value}.`;
+    el.innerHTML=`${ico('alert','ico-xs')} Atenção: seu plantão ativo está na ${esc(plantaoAtivo.viatura)}, mas você selecionou ${esc(sel.value)}.`;
     el.classList.remove('hidden');
   }else{
     el.textContent='';
@@ -325,18 +361,42 @@ function atualizarStatusNotifUI(){
   btn.disabled=false;
   if('Notification' in window){
     if(Notification.permission==='granted'){
-      txt.textContent='✅ Notificações ativadas neste celular. Os alertas aparecerão na barra superior.';
-      btn.textContent='🔔 Testar notificação no celular';
+      txt.innerHTML=`${ico('check','ico-xs')} Notificações ativadas neste aparelho. Os alertas aparecerão na barra do sistema.`;
+      btn.innerHTML=`${ico('bell','ico-sm')} Testar notificação no celular`;
       return;
     }
     if(Notification.permission==='denied'){
-      txt.textContent='⚠️ Notificações bloqueadas no navegador. Abra as configurações do site/aplicativo no Android e permita notificações.';
-      btn.textContent='🔔 Tentar ativar novamente';
+      txt.innerHTML=`${ico('alert','ico-xs')} Notificações bloqueadas no navegador. Abra as configurações do site/aplicativo no Android e permita notificações.`;
+      btn.innerHTML=`${ico('bell','ico-sm')} Tentar ativar novamente`;
       return;
     }
   }
   txt.textContent='Ative para receber alertas sonoros e na barra do celular sobre remoções agendadas, validades e pendências.';
-  btn.textContent='🔔 Ativar notificações no celular';
+  btn.innerHTML=`${ico('bell','ico-sm')} Ativar notificações no celular`;
+}
+
+async function dispararNotifSistema(titulo,corpo,tag='fluxsaude'){
+  const ln=getLocalNotifPlugin();
+  if(ln){
+    try{
+      await ln.schedule({notifications:[{id:notifIdFromUUID(Date.now()+Math.floor(Math.random()*900)),title:titulo,body:corpo,schedule:{at:new Date(Date.now()+300)}}]});
+      return true;
+    }catch(_){}
+  }
+  if(!('Notification' in window)||Notification.permission!=='granted')return false;
+  try{
+    if('serviceWorker' in navigator){
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg&&reg.showNotification){
+        await reg.showNotification(titulo,{body:corpo,tag,renotify:true});
+        return true;
+      }
+    }
+    new Notification(titulo,{body:corpo,tag});
+    return true;
+  }catch(_){
+    return false;
+  }
 }
 
 async function ativarNotifCelular(testar=false){
@@ -347,10 +407,13 @@ async function ativarNotifCelular(testar=false){
       if(perm.display!=='granted')perm=await ln.requestPermissions();
       atualizarStatusNotifUI();
       if(perm.display==='granted'){
-        if(testar)await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()),title:'🔔 FluxSaúde',body:'Notificações ativadas neste celular com sucesso!',schedule:{at:new Date(Date.now()+400)}}],false);
+        if(testar){
+          await dispararNotifSistema('FluxSaúde','Notificações ativadas neste celular com sucesso!','teste_notif');
+          toast('Notificação enviada para a barra do celular.','ok');
+        }
         return true;
       }
-      toast('Permissão de notificações não concedida.');
+      toast('Permissão de notificações não concedida no aparelho.','warn');
       return false;
     }catch(_){}
   }
@@ -361,40 +424,36 @@ async function ativarNotifCelular(testar=false){
       try{
         const reg=await navigator.serviceWorker.ready;
         if(reg&&reg.showNotification){
-          if(testar)await reg.showNotification('🔔 FluxSaúde',{body:'Alerta disparado pelo Service Worker neste aparelho.',tag:'teste_sw_notif',renotify:true});
-          toast('Service Worker ativo para alertas no aparelho.');
+          if(testar){
+            await reg.showNotification('FluxSaúde',{body:'Alerta disparado pelo Service Worker neste aparelho.',tag:'teste_sw_notif',renotify:true});
+            toast('Notificação enviada via Service Worker.','ok');
+          }
           return true;
         }
       }catch(_){}
     }
-    toast('Este contexto não expõe notificações de sistema diretamente.');
+    toast('Este contexto não expõe notificações de sistema diretamente.','warn');
     return false;
   }
   if(Notification.permission==='denied'){
     atualizarStatusNotifUI();
-    toast('Notificações bloqueadas nas configurações do site.');
+    toast('Notificações bloqueadas nas configurações do site/navegador.','warn');
     return false;
   }
   let perm=Notification.permission;
-  if(perm!=='granted')perm=await Notification.requestPermission();
+  if(perm!=='granted'){
+    try{perm=await Notification.requestPermission();}catch(_){}
+  }
   atualizarStatusNotifUI();
   if(perm==='granted'){
-    if(testar)await dispararNotifSistema('🔔 FluxSaúde','Notificações ativadas neste celular com sucesso!','teste_notif');
+    if(testar){
+      const ok=await dispararNotifSistema('FluxSaúde','Notificações ativadas neste celular com sucesso!','teste_notif');
+      toast(ok?'Notificação enviada para a barra do celular.':'Permissão ativa, mas o navegador bloqueou o pop-up.',ok?'ok':'warn');
+    }
     return true;
   }
+  toast('Permissão não concedida ('+perm+').','warn');
   return false;
-}
-
-async function dispararNotifSistema(titulo,corpo,tag='fluxsaude'){
-  if(!('Notification' in window)||Notification.permission!=='granted')return;
-  try{
-    const reg=await navigator.serviceWorker?.getRegistration();
-    if(reg&&reg.showNotification){
-      await reg.showNotification(titulo,{body:corpo,tag,renotify:true});
-      return;
-    }
-    new Notification(titulo,{body:corpo,tag});
-  }catch(_){}
 }
 
 function getViaturaPadraoEfetiva(){const p=String(perfil?.viatura_padrao||viaturaPadraoPerfil||'').trim();return cfg.viaturas.includes(p)?p:''}
@@ -429,14 +488,14 @@ async function limparFilaPresa(){
   if(!await dlgC(`Remover ${q.length} item(ns) travado(s) da fila de sincronização deste aparelho?`))return;
   localStorage.removeItem('fs_out');
   renderPlantaoBar();
-  toast('Fila de envio limpa.');
+  toast('Fila de envio limpa.','ok');
 }
 
 async function sincronizarViaturasAgora(){
   toast('Sincronizando viaturas...');
   const ok=await carregarConfigEmpresaNuvem(true);
-  if(ok)toast('✅ Viaturas atualizadas: '+cfg.viaturas.join(', '));
-  else toast('Não foi possível obter viaturas novas da nuvem agora.');
+  if(ok)toast('Viaturas atualizadas: '+cfg.viaturas.join(', '),'ok');
+  else toast('Não foi possível obter viaturas novas da nuvem agora.','warn');
 }
 
 async function atualizarTudoFuncionario(){
@@ -454,7 +513,7 @@ async function atualizarTudoFuncionario(){
   else if(aba==='config')renderAjustes();
   atualizarDot();
   renderPlantaoBar();
-  if(!ld('fs_out',[]).length)toast('✅ Tudo sincronizado com a supervisão.');
+  if(!ld('fs_out',[]).length)toast('Tudo sincronizado com a supervisão.','ok');
 }
 
 function renderPlantaoBar(){
@@ -462,27 +521,27 @@ function renderPlantaoBar(){
   if(perfil&&sup()){box.classList.add('hidden');return}
   box.classList.remove('hidden');
   const pend=ld('fs_out',[]).length;
-  const btnSync=`<button class="sm teal" type="button" onclick="atualizarTudoFuncionario()">🔄 Atualizar${pend?` (${pend})`:''}</button>`;
-  const btnLimparFila=pend?`<button class="sm badx" type="button" onclick="limparFilaPresa()" title="Limpar itens travados na fila">🧹 Limpar fila</button>`:'';
+  const btnSync=`<button class="sm teal" type="button" onclick="atualizarTudoFuncionario()">${ico('sync','ico-xs')} Atualizar${pend?` (${pend})`:''}</button>`;
+  const btnLimparFila=pend?`<button class="sm badx" type="button" onclick="limparFilaPresa()" title="Limpar itens travados na fila">${ico('trash','ico-xs')} Limpar fila</button>`:'';
   if(plantaoAtivo&&plantaoAtivo.viatura){
     box.classList.remove('off');
-    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">🟢 <b>Plantão ativo:</b> <span class="badge b-ok" style="margin:0 4px">${esc(plantaoAtivo.viatura)}</span><span class="muted" style="font-size:.76rem">Início: ${esc(plantaoAtivo.inicio)}</span></div><div class="plantao-acts">${btnSync}${btnLimparFila}<button class="sm sec" type="button" onclick="abrirTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>🔄 Trocar</button><button class="sm badx" type="button" onclick="finalizarPlantao()"${plantaoBusy?' disabled':''}>Encerrar</button></div></div><div id="plantao-troca-area" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1"><div class="plantao-start-row" style="margin-top:0"><select id="sel-troca-viat" aria-label="Nova viatura do plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===plantaoAtivo.viatura?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="confirmarTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>Confirmar</button><button class="sm sec" type="button" onclick="$('plantao-troca-area').classList.add('hidden')">Cancelar</button></div></div>`;
+    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">${ico('dotOk','ico-xs')} <b>Plantão ativo:</b> <span class="badge b-ok" style="margin:0 4px">${esc(plantaoAtivo.viatura)}</span><span class="muted" style="font-size:.76rem">Início: ${esc(plantaoAtivo.inicio)}</span></div><div class="plantao-acts">${btnSync}${btnLimparFila}<button class="sm sec" type="button" onclick="abrirTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>${ico('sync','ico-xs')} Trocar</button><button class="sm badx" type="button" onclick="finalizarPlantao()"${plantaoBusy?' disabled':''}>Encerrar</button></div></div><div id="plantao-troca-area" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1"><div class="plantao-start-row" style="margin-top:0"><select id="sel-troca-viat" aria-label="Nova viatura do plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===plantaoAtivo.viatura?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="confirmarTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>Confirmar</button><button class="sm sec" type="button" onclick="$('plantao-troca-area').classList.add('hidden')">Cancelar</button></div></div>`;
   }else{
     box.classList.add('off');const padrao=getViaturaPadraoEfetiva()||getViaturaAtual();
-    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">🟡 <b>Nenhum plantão iniciado</b>${getViaturaPadraoEfetiva()?` • Padrão: <b>${esc(getViaturaPadraoEfetiva())}</b>`:' • Selecione a viatura do turno'}</div><div class="plantao-acts">${btnSync}${btnLimparFila}</div></div><div class="plantao-start-row"><select id="sel-inicio-plantao" aria-label="Viatura para iniciar plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padrao?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="iniciarPlantao()"${plantaoBusy?' disabled':''}>Iniciar plantão</button></div>`;
+    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">${ico('dotWarn','ico-xs')} <b>Nenhum plantão iniciado</b>${getViaturaPadraoEfetiva()?` • Padrão: <b>${esc(getViaturaPadraoEfetiva())}</b>`:' • Selecione a viatura do turno'}</div><div class="plantao-acts">${btnSync}${btnLimparFila}</div></div><div class="plantao-start-row"><select id="sel-inicio-plantao" aria-label="Viatura para iniciar plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padrao?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="iniciarPlantao()"${plantaoBusy?' disabled':''}>Iniciar plantão</button></div>`;
   }
   atualizarAlertaViaturaRemocao();
 }
 
 async function iniciarPlantao(){
   if(plantaoBusy||plantaoAtivo)return;
-  const v=$('sel-inicio-plantao')?$('sel-inicio-plantao').value:getViaturaAtual();if(!v){toast('Selecione uma viatura.');return}
+  const v=$('sel-inicio-plantao')?$('sel-inicio-plantao').value:getViaturaAtual();if(!v){toast('Selecione uma viatura.','warn');return}
   plantaoBusy=true;
   try{
     const inicioFmt=agora();plantaoAtivo={viatura:v,inicio:inicioFmt,profissional:perfil?.nome||''};
     sv(K_PLANTAO,plantaoAtivo);setViaturaAtual(v);renderPlantaoBar();renderChecklist();
     await registrarEventoPlantaoNuvem('iniciado',v,inicioFmt,true);
-    toast('🟢 Plantão iniciado na viatura '+v+'.');
+    toast('Plantão iniciado na viatura '+v+'.','ok');
   }finally{plantaoBusy=false;renderPlantaoBar()}
 }
 function abrirTrocaViaturaPlantao(){$('plantao-troca-area')?.classList.toggle('hidden')}
@@ -499,7 +558,7 @@ async function confirmarTrocaViaturaPlantao(){
     sv(K_PLANTAO,plantaoAtivo);setViaturaAtual(novaViat);renderChecklist();
     await registrarEventoPlantaoNuvem('encerrado',antigaViat,inicioAnterior,false);
     await registrarEventoPlantaoNuvem('iniciado',novaViat,novoInicio,true);
-    toast(`🔄 Plantão alterado de ${antigaViat} para ${novaViat}.`);
+    toast(`Plantão alterado de ${antigaViat} para ${novaViat}.`,'ok');
   }finally{plantaoBusy=false;renderPlantaoBar()}
 }
 async function finalizarPlantao(){
@@ -521,7 +580,7 @@ async function finalizarPlantao(){
 
 function atualizarSugestoesInsumos(){const dl=$('dl-insumos');if(!dl)return;const nomes=new Set();cfg.kits.forEach(k=>k.itens.forEach(it=>{if(it&&it.nome)nomes.add(it.nome)}));dl.innerHTML=[...nomes].map(n=>`<option value="${esc(n)}"></option>`).join('')}
 function renderInsumosRemocao(){const box=$('r-ins-lista');if(!box)return;box.innerHTML=insumosRemocao.length?insumosRemocao.map((item,idx)=>`<div class="ins-chip"><span><b>${esc(item.nome)}</b> <span class="muted">(${item.qtd} un)</span></span><button class="sm badx" type="button" onclick="removerInsumoRemocao(${idx})" aria-label="Remover insumo">✕</button></div>`).join(''):'<p class="muted" style="margin:4px 0 0;font-size:.78rem">Nenhum insumo adicionado nesta remoção.</p>'}
-function adicionarInsumoRemocao(){const nomeEl=$('r-ins-nome'),qtdEl=$('r-ins-qtd'),nome=(nomeEl?.value||'').trim(),qtd=Math.max(1,parseInt(qtdEl?.value,10)||1);if(!nome){toast('Informe ou selecione o insumo/material.');nomeEl?.focus();return}const ex=insumosRemocao.find(x=>x.nome.toLowerCase()===nome.toLowerCase());if(ex)ex.qtd+=qtd;else insumosRemocao.push({nome,qtd});nomeEl.value='';qtdEl.value='1';renderInsumosRemocao()}
+function adicionarInsumoRemocao(){const nomeEl=$('r-ins-nome'),qtdEl=$('r-ins-qtd'),nome=(nomeEl?.value||'').trim(),qtd=Math.max(1,parseInt(qtdEl?.value,10)||1);if(!nome){toast('Informe ou selecione o insumo/material.','warn');nomeEl?.focus();return}const ex=insumosRemocao.find(x=>x.nome.toLowerCase()===nome.toLowerCase());if(ex)ex.qtd+=qtd;else insumosRemocao.push({nome,qtd});nomeEl.value='';qtdEl.value='1';renderInsumosRemocao()}
 function removerInsumoRemocao(idx){insumosRemocao.splice(idx,1);renderInsumosRemocao()}
 
 function buscarCotaEKitItem(nomeItem){
@@ -623,6 +682,7 @@ function switchTab(t){
 }
 
 function fillViaturas(){
+  if(!Array.isArray(cfg.viaturas)||!cfg.viaturas.length)cfg.viaturas=['UTI-15','UTI-16','UTI-17'];
   const vSel=getViaturaAtual(),o=cfg.viaturas.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
   ['chk-viatura','r-viatura'].forEach(id=>{const s=$(id);if(s){s.innerHTML=o;s.value=vSel}});
   const agV=$('ag-viat');if(agV){const curAg=agV.value;agV.innerHTML=`<option value="">Qualquer viatura</option>`+o;if(curAg&&cfg.viaturas.includes(curAg))agV.value=curAg}
@@ -647,11 +707,22 @@ function getBaseChecklistViatura(viatura){
 }
 
 function renderChecklist(){
-  fillViaturas();atualizarSugestoesInsumos();const viatura=$('chk-viatura').value||getViaturaAtual();setViaturaAtual(viatura);
-  if($('chk-obs-v'))$('chk-obs-v').textContent=viatura;const base=getBaseChecklistViatura(viatura);$('chk-obs').value=base.obs||'';
-  $('kits').innerHTML=cfg.kits.map((k,ki)=>{
+  if(!Array.isArray(cfg.kits)||!cfg.kits.length)cfg=defCfg();
+  fillViaturas();
+  atualizarSugestoesInsumos();
+  const selV=$('chk-viatura');
+  const viatura=(selV&&selV.value)||getViaturaAtual();
+  viatAtiva=viatura;
+  sv('fs_viat_ativa',viatura);
+  if(selV&&selV.value!==viatura)selV.value=viatura;
+  if($('chk-obs-v'))$('chk-obs-v').textContent=viatura;
+  const base=getBaseChecklistViatura(viatura);
+  if($('chk-obs'))$('chk-obs').value=base.obs||'';
+  const kitsEl=$('kits');
+  if(!kitsEl)return;
+  kitsEl.innerHTML=cfg.kits.map((k,ki)=>{
     const temAlteracao=k.itens.some(it=>{const sal=base.itens[chaveItemChk(k.nome,it.nome)]||base.itens[chaveItemChk('',it.nome)];return sal&&(Number(sal.atual)!==Number(it.cota)||!!sal.validade||!!sal.indeterminada)});
-    return`<details class="kit"${temAlteracao?' open':''}><summary>${esc(k.nome)} (${k.itens.length})</summary><div class="body"><div class="it h"><span>Item</span><span class="c">Cota</span><span class="c">Atual</span><span class="c">Validade</span></div>${k.itens.map((it,ii)=>{
+    return`<details class="kit"${temAlteracao?' open':''}><summary>${ico('box','ico-sm')} <span>${esc(k.nome)} (${k.itens.length})</span></summary><div class="body"><div class="it h"><span>Item</span><span class="c">Cota</span><span class="c">Atual</span><span class="c">Validade</span></div>${k.itens.map((it,ii)=>{
       const sal=base.itens[chaveItemChk(k.nome,it.nome)]||base.itens[chaveItemChk('',it.nome)],atualVal=sal&&sal.atual!==undefined?sal.atual:it.cota,isInd=!!(sal&&sal.indeterminada),valData=!isInd&&sal&&sal.validade?sal.validade:'';
       return`<div class="it" data-k="${ki}" data-i="${ii}"><span>${esc(it.nome)}</span><span class="c">${it.cota}</span><input type="number" inputmode="numeric" min="0" class="at" value="${esc(atualVal)}" aria-label="Quantidade atual de ${esc(it.nome)}"><div class="vl-box"><select class="vl-sel" aria-label="Tipo de validade de ${esc(it.nome)}"><option value="data"${!isInd?' selected':''}>Data</option><option value="indeterminada"${isInd?' selected':''}>Indeterminada</option></select><input type="date" class="vl${isInd?' hidden':''}" value="${esc(valData)}"${isInd?' disabled':''} aria-label="Validade de ${esc(it.nome)}"><span class="vl-ind${isInd?'':' hidden'}">Indeterminada</span></div></div>`;
     }).join('')}</div></details>`;
@@ -670,11 +741,11 @@ function filtrar(){
 }
 
 function salvarChecklist(){
-  const viatura=$('chk-viatura').value;if(!viatura){toast('Nenhuma viatura disponível. Peça à supervisão para cadastrar.');return}
+  const viatura=$('chk-viatura').value;if(!viatura){toast('Nenhuma viatura disponível. Peça à supervisão para cadastrar.','warn');return}
   const itens=[];document.querySelectorAll('#kits .it[data-k]').forEach(r=>{const k=cfg.kits[r.dataset.k],it=k.itens[r.dataset.i],ind=r.querySelector('.vl-sel')?.value==='indeterminada';itens.push({kit:k.nome,nome:it.nome,cota:it.cota,atual:Math.max(0,parseInt(r.querySelector('.at').value)||0),validade:ind?'':r.querySelector('.vl').value,indeterminada:ind})});
   const L=ld(K_CHK,[]),novoId=Date.now();
   L.unshift({id:novoId,data:agora(),viatura,itens,obs:$('chk-obs').value.trim(),responsavel:perfil?.nome||'',coren:perfil?.coren||''});
-  if(!sv(K_CHK,L))return;enviar('checklist',L[0]);limparRascunhoChk(viatura);$('chk-obs').value='';sincronizarNotificacoesValidade();toast('Checklist de '+viatura+' salvo.');switchTab('avisos');
+  if(!sv(K_CHK,L))return;enviar('checklist',L[0]);limparRascunhoChk(viatura);$('chk-obs').value='';sincronizarNotificacoesValidade();toast('Checklist de '+viatura+' salvo.','ok');switchTab('avisos');
 }
 
 const viaturasConhecidas=(L=[],M=[],S=[])=>[...new Set([...cfg.viaturas,...L.map(c=>c.viatura),...M.map(m=>m.viatura),...S.map(s=>s.viatura),...Object.keys(ld(K_CONSUMO_VIAT,{}))].filter(Boolean))];
@@ -708,7 +779,6 @@ function pendenciasViatura(viatura,c){
 }
 
 function atualizarDot(){const L=ld(K_CHK,[]);$('dot').style.display=viaturasConhecidas(L,ld(K_REM,[]),ld(K_SOL,[])).some(v=>{const c=L.find(x=>x.viatura===v);return pendenciasViatura(v,c).length>0})?'block':'none'}
-const getLocalNotifPlugin=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications?Capacitor.Plugins.LocalNotifications:null;
 
 async function agendarNotificacoesLocais(listaNotif,pedirPermissao=false){
   if(!Array.isArray(listaNotif)||!listaNotif.length)return;
@@ -734,8 +804,8 @@ async function sincronizarNotificacoesValidade(){
     const c=L.find(x=>x.viatura===v);if(!c||!Array.isArray(c.itens))continue;
     for(const it of c.itens){
       if(it.indeterminada||!it.validade)continue;const d=diasAte(it.validade);if(d===null)continue;seq++;
-      if(d<=0){const chave=`val_${v}_${it.nome}_${it.validade}_${d<0?'vencido':'hoje'}`;if(!notifDisparadas.has(chave)){notifDisparadas.add(chave);notificacoes.push({id:seq,title:d<0?`⚠️ Item vencido (${v})`:`⚠️ Item vence hoje (${v})`,body:`${it.nome} — ${d<0?'vencido em '+br(it.validade):'validade vence hoje ('+br(it.validade)+')'}.`,schedule:{at:new Date(Date.now()+1500)}})}}
-      else if(d<=60){notificacoes.push({id:seq,title:`⚠️ Validade próxima (${v})`,body:`${it.nome} vence em ${d} d (${br(it.validade)}).`,schedule:{at:new Date(it.validade+'T08:00:00')}})}
+      if(d<=0){const chave=`val_${v}_${it.nome}_${it.validade}_${d<0?'vencido':'hoje'}`;if(!notifDisparadas.has(chave)){notifDisparadas.add(chave);notificacoes.push({id:seq,title:d<0?`Item vencido (${v})`:`Item vence hoje (${v})`,body:`${it.nome} — ${d<0?'vencido em '+br(it.validade):'validade vence hoje ('+br(it.validade)+')'}.`,schedule:{at:new Date(Date.now()+1500)}})}}
+      else if(d<=60){notificacoes.push({id:seq,title:`Validade próxima (${v})`,body:`${it.nome} vence em ${d} d (${br(it.validade)}).`,schedule:{at:new Date(it.validade+'T08:00:00')}})}
     }
   }
   if(notificacoes.length)await agendarNotificacoesLocais(notificacoes.slice(0,25),false);
@@ -743,8 +813,8 @@ async function sincronizarNotificacoesValidade(){
 
 async function notificarSolucaoDemandaSupervisao(titulo,corpo,chaveUnica){
   if(!sup())return;if(chaveUnica){if(notifDisparadas.has(chaveUnica))return;notifDisparadas.add(chaveUnica)}
-  toast('✅ '+titulo+' — '+corpo);
-  await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()+Math.floor(Math.random()*900)),title:'✅ '+titulo,body:corpo,schedule:{at:new Date(Date.now()+400)}}],true);
+  toast(titulo+' — '+corpo,'ok');
+  await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()+Math.floor(Math.random()*900)),title:titulo,body:corpo,schedule:{at:new Date(Date.now()+400)}}],true);
 }
 
 async function renderAvisos(){
@@ -756,7 +826,7 @@ async function renderAvisos(){
     $('avisos').innerHTML=alvos.map(v=>{
       const c=listaChecklists.find(x=>x.viatura===v),p=pendenciasViatura(v,c);
       if(!c&&!p.length)return`<div class="rec"><strong>${esc(v)}</strong><p class="muted" style="margin:4px 0 0">Sem checklist registrado para esta viatura.</p></div>`;
-      return`<div class="rec ${p.length?'bad':'ok'}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${esc(v)}</strong><span class="muted" style="font-size:.76rem">${esc(c?c.data:'Consumo em remoção')}</span></div><div style="margin-top:6px">${p.length?p.map(x=>`<div style="margin-bottom:6px"><b>${esc(x.i.nome)}</b>${x.i.kit?' <span class="muted">('+esc(x.i.kit)+')</span>':''}<br>${x.s.a.map(t=>`<span class="badge ${x.s.lvl>1?'b-bad':'b-warn'}">${esc(t)}</span>`).join('')}</div>`).join(''):'<span class="badge b-ok">✅ Tudo em ordem</span>'}</div>${p.length?`<div class="acts"><button class="sm teal" type="button" data-viat="${esc(v)}" onclick="abrirSolViatura(this.dataset.viat)">📦 Solicitar à farmácia (${esc(v)})</button></div>`:''}</div>`;
+      return`<div class="rec ${p.length?'bad':'ok'}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${esc(v)}</strong><span class="muted" style="font-size:.76rem">${esc(c?c.data:'Consumo em remoção')}</span></div><div style="margin-top:6px">${p.length?p.map(x=>`<div style="margin-bottom:6px"><b>${esc(x.i.nome)}</b>${x.i.kit?' <span class="muted">('+esc(x.i.kit)+')</span>':''}<br>${x.s.a.map(t=>`<span class="badge ${x.s.lvl>1?'b-bad':'b-warn'}">${ico(x.s.lvl>1?'alert':'clock','ico-xs')} ${esc(t)}</span>`).join('')}</div>`).join(''):`<span class="badge b-ok">${ico('check','ico-xs')} Tudo em ordem</span>`}</div>${p.length?`<div class="acts"><button class="sm teal" type="button" data-viat="${esc(v)}" onclick="abrirSolViatura(this.dataset.viat)">${ico('box','ico-xs')} Solicitar à farmácia (${esc(v)})</button></div>`:''}</div>`;
     }).join('');
     atualizarDot();
   };
@@ -771,7 +841,7 @@ function calcKm(){const a=parseFloat($('r-ini').value),b=parseFloat($('r-fim').v
 async function notificarConclusaoRemocao(rec){
   const resumoIns=rec.insumos&&rec.insumos.length?` • ${rec.insumos.length} insumo(s) descontado(s) e com aviso pendente na farmácia`:'';
   const msg=`Remoção concluída — ${rec.nome} (${rec.viatura||'—'}) • ${rec.totalKm} km${resumoIns}.`;
-  toast('✅ '+msg);await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()),title:'✅ Remoção concluída — FluxSaúde',body:msg,schedule:{at:new Date(Date.now()+500)}}],true);
+  toast(msg,'ok');await agendarNotificacoesLocais([{id:notifIdFromUUID(Date.now()),title:'Remoção concluída — FluxSaúde',body:msg,schedule:{at:new Date(Date.now()+500)}}],true);
 }
 function limparCamposRemocao(){['r-nome','r-conv','r-guia','r-orig','r-dest','r-h-saida','r-h-chegada','r-h-retorno','r-ini','r-fim','r-relato','r-ins-nome'].forEach(id=>{if($(id))$(id).value=''});if($('r-ins-qtd'))$('r-ins-qtd').value='1';insumosRemocao=[];renderInsumosRemocao();calcKm();atualizarAlertaViaturaRemocao()}
 function obterCarimboProfissionalAtual(){
@@ -782,16 +852,16 @@ function obterCarimboProfissionalAtual(){
 
 function salvarRemocao(){
   const g=id=>$(id).value.trim(),ini=parseFloat($('r-ini').value),fim=parseFloat($('r-fim').value),relato=g('r-relato');
-  if(!g('r-nome')||!g('r-orig')||!g('r-dest')){toast('Preencha paciente, origem e destino.');return}
-  if(!relato||relato.length<5){toast('Preencha o relato clínico / evolução de enfermagem para evitar glosa.');$('r-relato').focus();return}
-  if(isNaN(ini)||isNaN(fim)){toast('Informe o hodômetro inicial e final.');return}if(fim<ini){toast('O hodômetro final não pode ser menor que o inicial.');return}
+  if(!g('r-nome')||!g('r-orig')||!g('r-dest')){toast('Preencha paciente, origem e destino.','warn');return}
+  if(!relato||relato.length<5){toast('Preencha o relato clínico / evolução de enfermagem para evitar glosa.','warn');$('r-relato').focus();return}
+  if(isNaN(ini)||isNaN(fim)){toast('Informe o hodômetro inicial e final.','warn');return}if(fim<ini){toast('O hodômetro final não pode ser menor que o inicial.','warn');return}
   const carimboAtual=obterCarimboProfissionalAtual(),M=ld(K_REM,[]);
   const rec={viatura:$('r-viatura').value,nome:g('r-nome'),convenio:g('r-conv'),guia:g('r-guia'),trajeto:$('r-trajeto').value,origem:g('r-orig'),destino:g('r-dest'),horaSaida:g('r-h-saida'),horaChegada:g('r-h-chegada'),horaRetorno:g('r-h-retorno'),totalKm:fim-ini,kmIni:ini,kmFim:fim,insumos:insumosRemocao.map(x=>({...x})),relato,profissionalNome:carimboAtual?.nome||perfil?.nome||'',profissionalCategoria:carimboAtual?.categoria||perfil?.categoria||'',profissionalCoren:carimboAtual?.registro||perfil?.coren||'',profissionalPapel:perfil?.papel||'',carimbo:carimboAtual};
   if(editId){
-    const ix=M.findIndex(x=>x.id===editId);if(ix<0){toast('Registro não encontrado.');return}const antigo=M[ix];
+    const ix=M.findIndex(x=>x.id===editId);if(ix<0){toast('Registro não encontrado.','err');return}const antigo=M[ix];
     if(Array.isArray(antigo.insumos)&&antigo.insumos.length)aplicarMovimentoInsumosMaleta(antigo.viatura,antigo.insumos,+1);
     if(rec.insumos.length)aplicarMovimentoInsumosMaleta(rec.viatura,rec.insumos,-1);
-    M[ix]={...antigo,...rec,editadoEm:agora(),retificado:true};if(!sv(K_REM,M))return;enviarEdicao('remocao',M[ix]);cancelarEdicao(false);toast('Remoção atualizada e maleta ajustada.');switchTab('history');return;
+    M[ix]={...antigo,...rec,editadoEm:agora(),retificado:true};if(!sv(K_REM,M))return;enviarEdicao('remocao',M[ix]);cancelarEdicao(false);toast('Remoção atualizada e maleta ajustada.','ok');switchTab('history');return;
   }
   const salvo={id:Date.now(),data:agora(),...rec};M.unshift(salvo);if(!sv(K_REM,M))return;
   const qtdDesc=rec.insumos.length?aplicarMovimentoInsumosMaleta(rec.viatura,rec.insumos,-1):0;enviar('remocao',salvo);
@@ -807,33 +877,33 @@ function renderHistorico(evitarLoopNuvem=false){
   fillViaturas();const filtro=$('hist-viatura')?.value||getViaturaAtual(),byV=arr=>filtro==='__ALL__'?arr:arr.filter(x=>x.viatura===filtro),podeExportar=!cloudOn||!perfil||sup();
   if($('sec-backup')){$('b-exp').classList.toggle('hidden',!podeExportar);$('b-imp').classList.toggle('hidden',!podeExportar);$('backup-nota').textContent=podeExportar?'Exporte ou restaure uma cópia de segurança dos dados deste aparelho.':'Por segurança (LGPD), a exportação de backup completo fica restrita à supervisão.'}
   renderSolHist(filtro);const L=byV(ld(K_CHK,[])),M=byV(ld(K_REM,[]));
-  $('h-chk').innerHTML=L.length?L.map(c=>{const p=pendenciasViatura(c?.viatura||'',c);return`<div class="rec ${p.length?'bad':'ok'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(c.viatura)}</strong><span class="badge ${p.length?'b-bad':'b-ok'}">${p.length?'⚠️ '+p.length+' pendência(s)':'✅ 100% OK'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(c.data)}${c.obs?' • '+esc(c.obs):''}</p>${p.map(x=>`<div style="font-size:.75rem;color:var(--bad)">• <b>${esc(x.i.nome)}:</b> ${esc(x.s.a.join(' | '))}</div>`).join('')}<div class="acts"><button class="sm sec" onclick="corrigirViaturaChecklist(${c.id})">🔄 Corrigir viatura</button><button class="sm badx" onclick="apagar('${K_CHK}',${c.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhum checklist registrado para esta seleção.</p>';
-  $('h-rem').innerHTML=M.length?M.map(m=>{const hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>🧪 Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'',guiaTxt=m.guia?` • Guia: ${esc(m.guia)}`:'';return`<div class="rec"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(m.nome)}</strong><div><span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span></div></div><p class="muted" style="margin:6px 0">📍 ${esc(m.origem)} ➔ ${esc(m.destino)}<br>🚑 ${esc(m.viatura||'—')} • 🚗 ${m.totalKm} km (${esc(m.trajeto)})${guiaTxt}${hrs?'<br>⏱️ '+esc(hrs):''}${insTxt}<br>🕒 ${esc(m.data)}</p><div style="background:#fff;padding:8px;border-radius:4px;border:1px solid #e2e8f0;font-size:.82rem">💬 <i>${esc(m.relato||'Sem relato.')}</i></div><div class="acts"><button class="sm teal" onclick="editarRemocao(${m.id})">✏️ Editar</button><button class="sm sec" onclick="compartilhar(${m.id})">Compartilhar resumo</button><button class="sm badx" onclick="apagar('${K_REM}',${m.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhuma remoção registrada para esta seleção.</p>';
+  $('h-chk').innerHTML=L.length?L.map(c=>{const p=pendenciasViatura(c?.viatura||'',c);return`<div class="rec ${p.length?'bad':'ok'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(c.viatura)}</strong><span class="badge ${p.length?'b-bad':'b-ok'}">${ico(p.length?'alert':'check','ico-xs')} ${p.length?p.length+' pendência(s)':'100% OK'}</span></div><p class="muted" style="margin:4px 0">${ico('clock','ico-xs')} ${esc(c.data)}${c.obs?' • '+esc(c.obs):''}</p>${p.map(x=>`<div style="font-size:.75rem;color:var(--bad)">• <b>${esc(x.i.nome)}:</b> ${esc(x.s.a.join(' | '))}</div>`).join('')}<div class="acts"><button class="sm sec" onclick="corrigirViaturaChecklist(${c.id})">${ico('sync','ico-xs')} Corrigir viatura</button><button class="sm badx" onclick="apagar('${K_CHK}',${c.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhum checklist registrado para esta seleção.</p>';
+  $('h-rem').innerHTML=M.length?M.map(m=>{const hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>${ico('flask','ico-xs')} Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'',guiaTxt=m.guia?` • Guia: ${esc(m.guia)}`:'';return`<div class="rec"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(m.nome)}</strong><div><span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span></div></div><p class="muted" style="margin:6px 0">${ico('pin','ico-xs')} ${esc(m.origem)} ➔ ${esc(m.destino)}<br>${ico('truck','ico-xs')} ${esc(m.viatura||'—')} • ${m.totalKm} km (${esc(m.trajeto)})${guiaTxt}${hrs?'<br>'+ico('clock','ico-xs')+' '+esc(hrs):''}${insTxt}<br>${ico('clock','ico-xs')} ${esc(m.data)}</p><div style="background:#fff;padding:8px;border-radius:4px;border:1px solid #e2e8f0;font-size:.82rem">${ico('msg','ico-xs')} <i>${esc(m.relato||'Sem relato.')}</i></div><div class="acts"><button class="sm teal" onclick="editarRemocao(${m.id})">${ico('edit','ico-xs')} Editar</button><button class="sm sec" onclick="compartilhar(${m.id})">${ico('share','ico-xs')} Compartilhar resumo</button><button class="sm badx" onclick="apagar('${K_REM}',${m.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhuma remoção registrada para esta seleção.</p>';
   if(!evitarLoopNuvem&&cloudOn&&sess&&!sup()&&navigator.onLine)sincronizarLeituraFuncionarioNuvem(false).then(atualizou=>{if(atualizou)renderHistorico(true)});
 }
 
 async function corrigirViaturaChecklist(id){
   const L=ld(K_CHK,[]),ix=L.findIndex(x=>x.id===id);if(ix<0)return;
   const atual=L[ix].viatura||'',opcoes=cfg.viaturas.join(', '),nova=await dlgP(`Viatura atual: ${atual}\nDigite a viatura correta (${opcoes}):`,atual);
-  if(!nova||!nova.trim())return;const limpa=nova.trim();if(!cfg.viaturas.includes(limpa)){toast('Viatura inválida. Escolha entre: '+opcoes);return}if(limpa===atual)return;
-  L[ix].viatura=limpa;L[ix].editadoEm=agora();if(!sv(K_CHK,L))return;enviarEdicao('checklist',L[ix]);renderHistorico();atualizarDot();toast('Viatura do checklist corrigida para '+limpa+'.');
+  if(!nova||!nova.trim())return;const limpa=nova.trim();if(!cfg.viaturas.includes(limpa)){toast('Viatura inválida. Escolha entre: '+opcoes,'warn');return}if(limpa===atual)return;
+  L[ix].viatura=limpa;L[ix].editadoEm=agora();if(!sv(K_CHK,L))return;enviarEdicao('checklist',L[ix]);renderHistorico();atualizarDot();toast('Viatura do checklist corrigida para '+limpa+'.','ok');
 }
 function enfileirarExclusaoNuvem(tipo,id){if(!cloudOn||!sess||sup())return;const lid=String(id),q=ld('fs_out',[]).filter(x=>!(x.tipo===tipo&&String(x.local_id)===lid));q.push({op:'del',tipo,local_id:lid});sv('fs_out',q);renderPlantaoBar();sync(false)}
-async function apagar(k,id){if(!await dlgC('Excluir este registro? Isso não pode ser desfeito.'))return;sv(k,ld(k,[]).filter(x=>String(x.id)!==String(id)));if(k===K_SOL)enfileirarExclusaoNuvem('solicitacao',id);else if(k===K_CHK)enfileirarExclusaoNuvem('checklist',id);else if(k===K_REM)enfileirarExclusaoNuvem('remocao',id);renderHistorico();atualizarDot();toast('Registro excluído.')}
+async function apagar(k,id){if(!await dlgC('Excluir este registro? Isso não pode ser desfeito.'))return;sv(k,ld(k,[]).filter(x=>String(x.id)!==String(id)));if(k===K_SOL)enfileirarExclusaoNuvem('solicitacao',id);else if(k===K_CHK)enfileirarExclusaoNuvem('checklist',id);else if(k===K_REM)enfileirarExclusaoNuvem('remocao',id);renderHistorico();atualizarDot();toast('Registro excluído.','ok')}
 
 const nat=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
-async function compartilharTexto(t){try{if(nat())await Capacitor.Plugins.Share.share({text:t});else if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Resumo copiado.')}}catch(e){}}
+async function compartilharTexto(t){try{if(nat())await Capacitor.Plugins.Share.share({text:t});else if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Resumo copiado.','ok')}}catch(e){}}
 async function compartilhar(id){const m=ld(K_REM,[]).find(x=>x.id===id);if(!m)return;const hrs=formatarHorariosRemocao(m);await compartilharTexto(`Resumo Operacional — Remoção ${m.data}\nConvênio: ${formatarConvenioExibicao(m.convenio)}${m.guia?`\nGuia/Autorização: ${m.guia}`:''}\nViatura: ${m.viatura||'—'}\nRota: ${m.origem} > ${m.destino} (${m.trajeto})\nDistância: ${m.totalKm} km${hrs?`\nHorários: ${hrs}`:''}\n(Dados clínicos detalhados protegidos pela LGPD — use o PDF oficial na supervisão.)`)}
 
 async function exportar(){
-  if(cloudOn&&perfil&&!sup()){toast('Exportação restrita à supervisão (LGPD).');return}
+  if(cloudOn&&perfil&&!sup()){toast('Exportação restrita à supervisão (LGPD).','warn');return}
   const d={versao:APP_VERSION,cfg,checklists:ld(K_CHK,[]),remocoes:ld(K_REM,[]),solicitacoes:ld(K_SOL,[])},nome='fluxsaude-backup-'+new Date().toISOString().slice(0,10)+'.json';
-  if(nat()){try{const r=await Capacitor.Plugins.Filesystem.writeFile({path:nome,data:JSON.stringify(d),directory:'CACHE',encoding:'utf8'});await Capacitor.Plugins.Share.share({title:'Backup FluxSaúde',url:r.uri})}catch(e){toast('Não foi possível exportar o backup.')}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();toast('Backup gerado.');
+  if(nat()){try{const r=await Capacitor.Plugins.Filesystem.writeFile({path:nome,data:JSON.stringify(d),directory:'CACHE',encoding:'utf8'});await Capacitor.Plugins.Share.share({title:'Backup FluxSaúde',url:r.uri})}catch(e){toast('Não foi possível exportar o backup.','err')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();toast('Backup gerado.','ok');
 }
 function importar(f){
-  if(!f)return;if(cloudOn&&perfil&&!sup()){toast('Importação restrita à supervisão (LGPD).');$('b-file').value='';return}
-  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!await dlgC('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);renderHistorico();atualizarDot();toast('Backup importado.')}catch(e){toast('Arquivo de backup inválido.')}};r.readAsText(f);$('b-file').value='';
+  if(!f)return;if(cloudOn&&perfil&&!sup()){toast('Importação restrita à supervisão (LGPD).','warn');$('b-file').value='';return}
+  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!await dlgC('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);renderHistorico();atualizarDot();toast('Backup importado.','ok')}catch(e){toast('Arquivo de backup inválido.','err')}};r.readAsText(f);$('b-file').value='';
 }
 
 function qtdSol(i){
@@ -870,21 +940,21 @@ function marcarItensSolicitadosViatura(viatura,itensSolicitados,chkIdAtual){
   sv(K_CONSUMO_VIAT,allCons);sv(K_SOL_ENVIADAS,allSolEnv);
 }
 
-const formatarTextoSol=s=>`📦 SOLICITAÇÃO DE MATERIAL\nProtocolo: #${s.id}\nViatura: ${s.viatura}\nData: ${s.data}\n\n`+s.itens.map(r=>`• ${r.nome} — ${r.qtd} un (${r.motivo||'Reposição'})`).join('\n')+(s.obs?`\n\nObs: ${s.obs}`:'');
+const formatarTextoSol=s=>`SOLICITAÇÃO DE MATERIAL\nProtocolo: #${s.id}\nViatura: ${s.viatura}\nData: ${s.data}\n\n`+s.itens.map(r=>`• ${r.nome} — ${r.qtd} un (${r.motivo||'Reposição'})`).join('\n')+(s.obs?`\n\nObs: ${s.obs}`:'');
 async function solEnviar(copiar){
-  const it=solRows.filter(r=>r.on);if(!it.length){toast('Marque ao menos um item.');return}
+  const it=solRows.filter(r=>r.on);if(!it.length){toast('Marque ao menos um item.','warn');return}
   const S=ld(K_SOL,[]),novo={id:Date.now(),data:agora(),viatura:solV,itens:it.map(r=>({nome:r.nome,qtd:r.qtd,motivo:r.motivo})),obs:$('sol-obs').value.trim(),status:'pendente'};
   S.unshift(novo);if(!sv(K_SOL,S))return;
   const ultimoChk=ld(K_CHK,[]).find(x=>x.viatura===solV);
   marcarItensSolicitadosViatura(solV,novo.itens,ultimoChk?.id||0);
   const hv=$('hist-viatura');if(hv){hv.value=solV;hv.dataset.userPicked='1'}
   enviar('solicitacao',novo);const t=formatarTextoSol(novo);
-  try{if(!copiar&&nat())await Capacitor.Plugins.Share.share({text:t});else if(!copiar&&navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Texto copiado e aviso da viatura atualizado.')}}catch(e){toast('Solicitação salva e aviso da viatura atualizado.')}
+  try{if(!copiar&&nat())await Capacitor.Plugins.Share.share({text:t});else if(!copiar&&navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Texto copiado e aviso da viatura atualizado.','ok')}}catch(e){toast('Solicitação salva e aviso da viatura atualizado.','ok')}
   $('sol').classList.add('hidden');atualizarDot();renderAvisos();
 }
 function renderSolHist(filtro='__ALL__'){
   const allS=ld(K_SOL,[]),S=filtro==='__ALL__'?allS:allS.filter(x=>x.viatura===filtro);
-  $('h-sol').innerHTML=S.length?S.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'✅ Recebida':'⏳ Pendente'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}${s.obs?`<p class="muted" style="margin:4px 0;font-size:.78rem">📝 ${esc(s.obs)}</p>`:''}<div class="acts"><button class="sm sec" onclick="solPdf(${s.id})">📄 PDF / Imprimir</button><button class="sm teal" onclick="solStatus(${s.id})">${ok?'Reabrir':'Marcar recebida'}</button><button class="sm badx" onclick="apagar('${K_SOL}',${s.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhuma solicitação para esta seleção.</p>';
+  $('h-sol').innerHTML=S.length?S.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ico(ok?'check':'clock','ico-xs')} ${ok?'Recebida':'Pendente'}</span></div><p class="muted" style="margin:4px 0">${ico('clock','ico-xs')} ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}${s.obs?`<p class="muted" style="margin:4px 0;font-size:.78rem">${ico('edit','ico-xs')} ${esc(s.obs)}</p>`:''}<div class="acts"><button class="sm sec" onclick="solPdf(${s.id})">${ico('file','ico-xs')} PDF / Imprimir</button><button class="sm teal" onclick="solStatus(${s.id})">${ok?'Reabrir':'Marcar recebida'}</button><button class="sm badx" onclick="apagar('${K_SOL}',${s.id})">Excluir</button></div></div>`}).join(''):'<p class="vazio">Nenhuma solicitação para esta seleção.</p>';
 }
 
 function initSignatureCanvas(canvasId,imgId,solId,fieldKey){
@@ -909,7 +979,7 @@ function solPdf(id){
   const s=ld(K_SOL,[]).find(x=>x.id===id);if(!s)return;currentPdfDoc={prefix:'requisicao-fluxsaude-',id:s.id};
   const boxCheck='<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #334155;border-radius:2px;vertical-align:middle"></span>';
   const rows=s.itens.map((i,idx)=>`<tr><td style="text-align:center">${idx+1}</td><td>${formatarItemPdf(i.nome)}</td><td>${esc(i.motivo||'Reposição')}</td><td style="text-align:center"><b>${i.qtd}</b></td><td style="text-align:center">${boxCheck}</td></tr>`).join('');
-  $('pdf-content').innerHTML=`<div class="pdf-sign-editor no-print"><div class="sig-tools" style="margin-top:0;margin-bottom:8px"><span class="sig-hint">✍️ Assinatura do Solicitante (desenhe abaixo)</span><button class="sm sec" type="button" onclick="limparAssinatura('sig-sol-canvas')">Limpar</button></div><canvas id="sig-sol-canvas" class="sig-canvas" aria-label="Assinar como solicitante"></canvas></div><div id="pdf-printable-area" style="background:#fff;padding:8px"><div class="pdf-top"><div class="pdf-brand">Flux<span>Saúde</span></div><div style="text-align:right"><strong>REQUISIÇÃO DE MATERIAL / FARMÁCIA</strong><br><span style="color:#64748b;font-size:11px">Protocolo #${s.id}</span></div></div><div class="pdf-meta"><div><b>Viatura:</b> ${esc(s.viatura)}</div><div><b>Data/Hora:</b> ${esc(s.data)}</div><div><b>Status:</b> ${s.status==='recebida'?'Recebida':'Pendente'}</div><div><b>Total de itens:</b> ${s.itens.length}</div></div><table><colgroup><col style="width:36px"><col style="width:43%"><col style="width:24%"><col style="width:54px"><col style="width:76px"></colgroup><thead><tr><th style="text-align:center">#</th><th>Material / Medicamento</th><th>Motivo</th><th style="text-align:center;white-space:nowrap">Qtd.</th><th style="text-align:center;white-space:nowrap">Conferido</th></tr></thead><tbody>${rows}</tbody></table><div class="pdf-obs"><b>Observações:</b> ${esc(s.obs||'Nenhuma.')}</div><div class="pdf-signs"><div class="pdf-sign-box"><div class="sig-slot"><img id="sig-sol-img" class="sig-img hidden" alt="Assinatura do solicitante"></div><div class="pdf-sign">Solicitante (Enfermagem / Operação)</div></div><div class="pdf-sign-box"><div class="sig-slot"></div><div class="pdf-sign">Dispensação (Farmácia / Almoxarifado)</div></div></div></div>`;
+  $('pdf-content').innerHTML=`<div class="pdf-sign-editor no-print"><div class="sig-tools" style="margin-top:0;margin-bottom:8px"><span class="sig-hint">${ico('edit','ico-xs')} Assinatura do Solicitante (desenhe abaixo)</span><button class="sm sec" type="button" onclick="limparAssinatura('sig-sol-canvas')">Limpar</button></div><canvas id="sig-sol-canvas" class="sig-canvas" aria-label="Assinar como solicitante"></canvas></div><div id="pdf-printable-area" style="background:#fff;padding:8px"><div class="pdf-top"><div class="pdf-brand">Flux<span>Saúde</span></div><div style="text-align:right"><strong>REQUISIÇÃO DE MATERIAL / FARMÁCIA</strong><br><span style="color:#64748b;font-size:11px">Protocolo #${s.id}</span></div></div><div class="pdf-meta"><div><b>Viatura:</b> ${esc(s.viatura)}</div><div><b>Data/Hora:</b> ${esc(s.data)}</div><div><b>Status:</b> ${s.status==='recebida'?'Recebida':'Pendente'}</div><div><b>Total de itens:</b> ${s.itens.length}</div></div><table><colgroup><col style="width:36px"><col style="width:43%"><col style="width:24%"><col style="width:54px"><col style="width:76px"></colgroup><thead><tr><th style="text-align:center">#</th><th>Material / Medicamento</th><th>Motivo</th><th style="text-align:center;white-space:nowrap">Qtd.</th><th style="text-align:center;white-space:nowrap">Conferido</th></tr></thead><tbody>${rows}</tbody></table><div class="pdf-obs"><b>Observações:</b> ${esc(s.obs||'Nenhuma.')}</div><div class="pdf-signs"><div class="pdf-sign-box"><div class="sig-slot"><img id="sig-sol-img" class="sig-img hidden" alt="Assinatura do solicitante"></div><div class="pdf-sign">Solicitante (Enfermagem / Operação)</div></div><div class="pdf-sign-box"><div class="sig-slot"></div><div class="pdf-sign">Dispensação (Farmácia / Almoxarifado)</div></div></div></div>`;
   initSignatureCanvas('sig-sol-canvas','sig-sol-img',s.id,'assinaturaSolicitante');
   abrirPdf();
 }
@@ -929,10 +999,10 @@ async function gerarECompartilharPdf(compartilhar){
     const pdfFile=new File([pdfBlob],nomeArquivo,{type:'application/pdf'});
     if(compartilhar&&navigator.canShare&&navigator.canShare({files:[pdfFile]})){await navigator.share({files:[pdfFile],title:'Documento FluxSaúde #'+currentPdfDoc.id});return}
     const url=URL.createObjectURL(pdfBlob);if(!compartilhar&&window.open(url,'_blank'))return;
-    const a=document.createElement('a');a.href=url;a.download=nomeArquivo;document.body.appendChild(a);a.click();a.remove();toast('PDF salvo no aparelho. Abra para imprimir ou enviar.');setTimeout(()=>URL.revokeObjectURL(url),15000);
+    const a=document.createElement('a');a.href=url;a.download=nomeArquivo;document.body.appendChild(a);a.click();a.remove();toast('PDF salvo no aparelho. Abra para imprimir ou enviar.','ok');setTimeout(()=>URL.revokeObjectURL(url),15000);
   }catch(e){
     el.style.width=prevWidth;el.style.maxWidth=prevMaxWidth;if(e&&e.name==='AbortError')return;
-    if(!compartilhar){try{window.print();return}catch(_){}}toast('Não foi possível gerar o PDF. Verifique a conexão.');
+    if(!compartilhar){try{window.print();return}catch(_){}}toast('Não foi possível gerar o PDF. Verifique a conexão.','err');
   }
 }
 
@@ -967,7 +1037,7 @@ function selecionarCarimboEvo(idxStr){const c=(cfg.carimbos?.lista||[])[parseInt
 const renderLinhasEvolucaoHtml=(n=22)=>Array.from({length:n},()=>'<div class="evo-line-row"></div>').join('');
 
 function abrirEvolucaoModelo(remId,modeloForcado){
-  const r=ultimoPainelRms.find(x=>String(x.local_id||x.dados?.id)===String(remId)),m=r?(r.dados||{}):null;if(!m){toast('Dados da remoção não encontrados.');return}
+  const r=ultimoPainelRms.find(x=>String(x.local_id||x.dados?.id)===String(remId)),m=r?(r.dados||{}):null;if(!m){toast('Dados da remoção não encontrados.','err');return}
   const modelo=modeloForcado||detectarModeloPorConvenio(m.convenio),titulo=modelo==='enfermagem'?'REGISTRO DE ENFERMAGEM':'EVOLUÇÃO CLÍNICA';
   const dataCurta=(m.data||agora()).split(',')[0].trim(),convAtual=$('evo-conv-inp')?$('evo-conv-inp').value:(m.convenio||''),prontAtual=$('evo-pront-inp')?$('evo-pront-inp').value:(m.prontuario||'');
   const guiaAtual=m.guia||'',hrs=formatarHorariosRemocao(m);
@@ -1012,7 +1082,7 @@ async function sincronizarLeituraFuncionarioNuvem(silencioso=true){
     }
 
     if(houveAtualizacao){fillViaturas();atualizarDot();sincronizarNotificacoesValidade()}
-  }catch(_){if(!silencioso)toast('Sem conexão para atualizar registros da nuvem; exibindo dados locais.')}
+  }catch(_){if(!silencioso)toast('Sem conexão para atualizar registros da nuvem; exibindo dados locais.','warn')}
   finally{syncingRead=false}return houveAtualizacao;
 }
 
@@ -1024,7 +1094,7 @@ async function salvarConfigTipoNuvem(tipo,localId,dados){
       h:{Prefer:'resolution=merge-duplicates,return=minimal'},
       body:{empresa_id:perfil.empresa_id,tipo,local_id:localId,dados}
     });
-  }catch(_){toast('Configuração salva localmente, mas sem conexão para sincronizar.')}
+  }catch(_){toast('Configuração salva localmente, mas sem conexão para sincronizar.','warn')}
 }
 async function carregarConfigEmpresaNuvem(forcar=false){
   if(!cloudOn||!sess||!perfil||!perfil.empresa_id)return false;
@@ -1075,7 +1145,7 @@ function infoJanelaAgendamento(quandoIso){
       :(diffMin>=60?`em ${Math.floor(diffMin/60)}h ${diffMin%60}min`:`em ${diffMin} min`);
     return{
       liberado:false,
-      textoBotao:`🔒 Libera ${ANTECEDENCIA_INICIO_MIN}m antes (${horaPrev})`,
+      textoBotao:`Libera ${ANTECEDENCIA_INICIO_MIN}m antes (${horaPrev})`,
       aviso:`Disponível para iniciar a partir de ${ANTECEDENCIA_INICIO_MIN} min antes do horário (${faltaTxt}).`
     };
   }
@@ -1093,16 +1163,16 @@ async function sincronizarNotificacoesAgenda(lista){
       const chaveAtraso=`atraso_${a.id}`;
       if(!notifDisparadas.has(chaveAtraso)){
         notifDisparadas.add(chaveAtraso);
-        agendamentos.push({id:idNum,title:'⚠️ Remoção fora do prazo — '+(d.nome||'Paciente'),body:`${formatarAtraso(a.quando)||'Remoção atrasada'} (previsto ${horaFmt}) • ${d.origem||''} ➔ ${d.destino||''}`,schedule:{at:new Date(Date.now()+500)}});
+        agendamentos.push({id:idNum,title:'Remoção fora do prazo — '+(d.nome||'Paciente'),body:`${formatarAtraso(a.quando)||'Remoção atrasada'} (previsto ${horaFmt}) • ${d.origem||''} ➔ ${d.destino||''}`,schedule:{at:new Date(Date.now()+500)}});
       }
     }else if(diffMin<=ANTECEDENCIA_INICIO_MIN){
       const chaveJanela=`janela_${a.id}`;
       if(!notifDisparadas.has(chaveJanela)){
         notifDisparadas.add(chaveJanela);
-        agendamentos.push({id:idNum,title:'🚑 Remoção liberada para iniciar — '+(d.nome||'Paciente'),body:`Prevista às ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(Date.now()+500)}});
+        agendamentos.push({id:idNum,title:'Remoção liberada para iniciar — '+(d.nome||'Paciente'),body:`Prevista às ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(Date.now()+500)}});
       }
     }else{
-      agendamentos.push({id:idNum,title:'🚑 Remoção agendada — '+(d.nome||'Paciente'),body:`Horário: ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(alvoMs)}});
+      agendamentos.push({id:idNum,title:'Remoção agendada — '+(d.nome||'Paciente'),body:`Horário: ${horaFmt} • ${d.origem||''} ➔ ${d.destino||''}${d.viatura?' ('+d.viatura+')':''}`,schedule:{at:new Date(alvoMs)}});
     }
   }
   if(agendamentos.length)await agendarNotificacoesLocais(agendamentos,false);
@@ -1180,13 +1250,34 @@ async function sair(){
   const filaFinal=ld('fs_out',[]);
   const avisoSaida=filaFinal.length?`Saída concluída com ${filaFinal.length} item(ns) pendente(s) na fila.`:'Verificação concluída: tudo ok e dados sensíveis limpos deste aparelho.';
   try{if(sb)await sb.auth.signOut()}catch(e){}[...K_LIMPAR,'fs_sess','fs_perfil'].forEach(k=>localStorage.removeItem(k));
-  toast('✅ '+avisoSaida);setTimeout(()=>location.reload(),700);
+  toast(avisoSaida,'ok');setTimeout(()=>location.reload(),700);
 }
 
 function limparResiduosLocalSupervisor(){
   if(ld('fs_out',[]).length)return;
   K_LIMPAR.forEach(k=>localStorage.removeItem(k));
   plantaoAtivo=null;
+}
+
+function aplicarIconesFixosUI(){
+  if($('sol-titulo'))$('sol-titulo').innerHTML=`${ico('box','ico-sm')} Solicitar à farmácia — <span id="sol-v">${esc(solV)}</span>`;
+  if($('ag-f-titulo'))$('ag-f-titulo').innerHTML=`${ico('calendar','ico-sm')} Remoções agendadas`;
+  if($('h-chk-titulo'))$('h-chk-titulo').innerHTML=`${ico('clipboard','ico-sm')} Checklists realizados`;
+  if($('h-rem-titulo'))$('h-rem-titulo').innerHTML=`${ico('truck','ico-sm')} Remoções concluídas`;
+  if($('h-sol-titulo'))$('h-sol-titulo').innerHTML=`${ico('box','ico-sm')} Solicitações à farmácia`;
+  if($('sec-backup-titulo'))$('sec-backup-titulo').innerHTML=`${ico('save','ico-sm')} Backup (LGPD)`;
+  if($('btn-pn-upd'))$('btn-pn-upd').innerHTML=`${ico('sync','ico-xs')} Atualizar`;
+  if($('ag-lista-titulo'))$('ag-lista-titulo').innerHTML=`${ico('calendar','ico-sm')} Próximas remoções`;
+  if($('cfg-notif-titulo'))$('cfg-notif-titulo').innerHTML=`${ico('bell','ico-sm')} Alertas e notificações no celular`;
+  if($('conta-titulo'))$('conta-titulo').innerHTML=`${ico('user','ico-sm')} Conta e sigilo (LGPD)`;
+  if($('cfg-vp-titulo'))$('cfg-vp-titulo').innerHTML=`${ico('truck','ico-sm')} Viatura padrão do meu perfil`;
+  if($('cfg-cb-titulo'))$('cfg-cb-titulo').innerHTML=`${ico('badge','ico-sm')} Carimbos Profissionais (Supervisão)`;
+  if($('cfg-vs-titulo'))$('cfg-vs-titulo').innerHTML=`${ico('truck','ico-sm')} Viaturas da empresa (Supervisão)`;
+  if($('cfg-vo-titulo'))$('cfg-vo-titulo').innerHTML=`${ico('truck','ico-sm')} Viaturas disponíveis`;
+  if($('btn-sync-viat'))$('btn-sync-viat').innerHTML=`${ico('sync','ico-xs')} Sincronizar viaturas da empresa`;
+  if($('cfg-ko-titulo'))$('cfg-ko-titulo').innerHTML=`${ico('box','ico-sm')} Kits, itens e cotas`;
+  if($('pdf-share-btn'))$('pdf-share-btn').innerHTML=`${ico('share','ico-xs')} Compartilhar PDF`;
+  if($('pdf-print-btn'))$('pdf-print-btn').innerHTML=`${ico('printer','ico-xs')} Imprimir / PDF`;
 }
 
 async function iniciar(){
@@ -1209,7 +1300,7 @@ function backfill(){if(!cloudOn||ld('fs_bf',false))return;ld(K_CHK,[]).forEach(o
 let syncing=false;
 async function sync(mostrarErro=false){
   if(!cloudOn||!sess||!perfil||sup()||syncing)return;
-  if(!perfil.empresa_id){if(mostrarErro)toast('⚠️ Perfil sem empresa_id vinculado.');return}
+  if(!perfil.empresa_id){if(mostrarErro)toast('Perfil sem empresa_id vinculado.','warn');return}
   syncing=true;
   const q=ld('fs_out',[]),restantes=[];
   let primeiroErro='';
@@ -1235,7 +1326,7 @@ async function sync(mostrarErro=false){
       }
     }
     sv('fs_out',restantes);
-    if(primeiroErro&&mostrarErro){toast('⚠️ '+primeiroErro)}
+    if(primeiroErro&&mostrarErro){toast(primeiroErro,'err')}
   }finally{syncing=false;renderPlantaoBar()}
 }
 
@@ -1255,7 +1346,7 @@ async function renderPainel(){
     for(const s of so){if(s?.status==='recebida')await notificarSolucaoDemandaSupervisao(`Solicitação recebida (${s.viatura})`,`Pedido #${s.id} solucionado${s.solucionadaEm?' em '+s.solucionadaEm:''}.`,`sol_painel_${s.id}_${s.solucionadaEm||s.status}`)}
     const vs=[...new Set([...cfg.viaturas,...ck.map(c=>c.viatura)].filter(Boolean))];
     const viaturasJaMostradasAbertas=new Set();
-    $('pn').innerHTML=`<div class="card"><h2>🔔 Situação das viaturas</h2>${vs.length?vs.map(v=>{const c=ck.find(x=>x.viatura===v);if(!c)return`<div class="rec"><strong>${esc(v)}</strong><p class="muted" style="margin:4px 0 0">Sem checklist enviado ainda.</p></div>`;const p=pendenciasViatura(v,c);return`<div class="rec ${p.length?'bad':'ok'}"><strong>${esc(v)}</strong> <span class="muted">${esc(c.data)}</span><div style="margin-top:6px">${p.length?p.map(x=>`<div style="font-size:.8rem">• <b>${esc(x.i.nome)}</b> — ${esc(x.s.a.join(' | '))}</div>`).join(''):'<span class="badge b-ok">✅ Tudo em ordem</span>'}</div></div>`}).join(''):'<p class="vazio">Nenhuma viatura cadastrada.</p>'}</div><div class="card"><h2>🟢 Movimentação de plantões</h2>${plantoesAtivos.length?plantoesAtivos.map((ev,i)=>`<div class="rec ok"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura)}</strong><span class="badge b-ok">🟢 Em plantão agora</span></div><p class="muted" style="margin:4px 0">👤 ${esc(ev.profissional||'Profissional')} • desde ${esc(ev.data||'')}</p><div class="acts"><button class="sm badx" type="button" onclick="encerrarPlantaoSupervisor(${i})">Encerrar plantão</button></div></div>`).join(''):'<p class="vazio">Nenhuma viatura em plantão agora.</p>'}${evPlantao.length?`<div style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><p class="muted" style="font-size:.78rem;margin:0 0 8px"><b>Histórico recente de aberturas e encerramentos:</b></p>${evPlantao.map(ev=>{const isIni=ev.acao==='iniciado';const aindaAberto=isIni&&viaturasEmPlantao.has(ev.viatura)&&!viaturasJaMostradasAbertas.has(ev.viatura);if(aindaAberto)viaturasJaMostradasAbertas.add(ev.viatura);const badgeTxt=aindaAberto?'🟢 Em andamento':(isIni?'⚪ Abertura (já encerrada)':'🔴 Plantão encerrado');const badgeCls=aindaAberto?'b-ok':(isIni?'':'b-warn');const badgeStyle=(isIni&&!aindaAberto)?' style="background:#f1f5f9;color:#475569"':'';return`<div class="rec ${aindaAberto?'ok':(isIni?'':'bad')}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura||'—')}</strong><span class="badge ${badgeCls}"${badgeStyle}>${badgeTxt}</span></div><p class="muted" style="margin:4px 0 0">👤 ${esc(ev.profissional||'Profissional')}${ev.coren?' ('+esc(ev.coren)+')':''} • 🕒 ${esc(ev.data||'')}${!isIni&&ev.inicio?' • Início: '+esc(ev.inicio):''}</p></div>`}).join('')}</div>`:'<p class="vazio">Nenhuma abertura ou encerramento de plantão registrado.</p>'}</div><div class="card"><h2>🚑 Remoções recentes</h2>${rm.length?rm.map(r=>{const m=r.dados,recKey=r.local_id||(m&&m.id)||'',hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>🧪 Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'';return`<div class="rec"><strong>${esc(m.nome)}</strong> <span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span>${m.guia?`<span class="badge" style="background:#f1f5f9;color:#334155">Guia ${esc(m.guia)}</span>`:''}<p class="muted" style="margin:6px 0 0">📍 ${esc(m.origem)} ➔ ${esc(m.destino)}<br>🚑 ${esc(m.viatura||'—')} • 🚗 ${esc(m.totalKm)} km • 🕒 ${esc(m.data)}${hrs?' • '+esc(hrs):''}${insTxt}<br>💬 ${esc(m.relato||'Sem relato.')}</p><div class="acts"><button class="sm teal" type="button" onclick="abrirEvolucaoModelo('${esc(recKey)}')">🖨️ Imprimir evolução</button></div>${ed(r)}</div>`}).join(''):'<p class="vazio">Nenhuma remoção.</p>'}</div><div class="card"><h2>📦 Solicitações à farmácia</h2>${so.length?so.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'✅ Solucionada / Recebida':'⏳ Pendente'}</span></div><p class="muted" style="margin:4px 0">🕒 ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}</div>`}).join(''):'<p class="vazio">Nenhuma solicitação.</p>'}</div>`;
+    $('pn').innerHTML=`<div class="card"><h2>${ico('bell','ico-sm')} Situação das viaturas</h2>${vs.length?vs.map(v=>{const c=ck.find(x=>x.viatura===v);if(!c)return`<div class="rec"><strong>${esc(v)}</strong><p class="muted" style="margin:4px 0 0">Sem checklist enviado ainda.</p></div>`;const p=pendenciasViatura(v,c);return`<div class="rec ${p.length?'bad':'ok'}"><strong>${esc(v)}</strong> <span class="muted">${esc(c.data)}</span><div style="margin-top:6px">${p.length?p.map(x=>`<div style="font-size:.8rem">• <b>${esc(x.i.nome)}</b> — ${esc(x.s.a.join(' | '))}</div>`).join(''):`<span class="badge b-ok">${ico('check','ico-xs')} Tudo em ordem</span>`}</div></div>`}).join(''):'<p class="vazio">Nenhuma viatura cadastrada.</p>'}</div><div class="card"><h2>${ico('dotOk','ico-sm')} Movimentação de plantões</h2>${plantoesAtivos.length?plantoesAtivos.map((ev,i)=>`<div class="rec ok"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura)}</strong><span class="badge b-ok">${ico('dotOk','ico-xs')} Em plantão agora</span></div><p class="muted" style="margin:4px 0">${ico('user','ico-xs')} ${esc(ev.profissional||'Profissional')} • desde ${esc(ev.data||'')}</p><div class="acts"><button class="sm badx" type="button" onclick="encerrarPlantaoSupervisor(${i})">Encerrar plantão</button></div></div>`).join(''):'<p class="vazio">Nenhuma viatura em plantão agora.</p>'}${evPlantao.length?`<div style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><p class="muted" style="font-size:.78rem;margin:0 0 8px"><b>Histórico recente de aberturas e encerramentos:</b></p>${evPlantao.map(ev=>{const isIni=ev.acao==='iniciado';const aindaAberto=isIni&&viaturasEmPlantao.has(ev.viatura)&&!viaturasJaMostradasAbertas.has(ev.viatura);if(aindaAberto)viaturasJaMostradasAbertas.add(ev.viatura);const badgeTxt=aindaAberto?'Em andamento':(isIni?'Abertura (já encerrada)':'Plantão encerrado');const badgeIcon=aindaAberto?'dotOk':(isIni?'dotOff':'dotWarn');const badgeCls=aindaAberto?'b-ok':(isIni?'':'b-warn');const badgeStyle=(isIni&&!aindaAberto)?' style="background:#f1f5f9;color:#475569"':'';return`<div class="rec ${aindaAberto?'ok':(isIni?'':'bad')}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(ev.viatura||'—')}</strong><span class="badge ${badgeCls}"${badgeStyle}>${ico(badgeIcon,'ico-xs')} ${badgeTxt}</span></div><p class="muted" style="margin:4px 0 0">${ico('user','ico-xs')} ${esc(ev.profissional||'Profissional')}${ev.coren?' ('+esc(ev.coren)+')':''} • ${ico('clock','ico-xs')} ${esc(ev.data||'')}${!isIni&&ev.inicio?' • Início: '+esc(ev.inicio):''}</p></div>`}).join('')}</div>`:'<p class="vazio">Nenhuma abertura ou encerramento de plantão registrado.</p>'}</div><div class="card"><h2>${ico('truck','ico-sm')} Remoções recentes</h2>${rm.length?rm.map(r=>{const m=r.dados,recKey=r.local_id||(m&&m.id)||'',hrs=formatarHorariosRemocao(m),insTxt=m.insumos&&m.insumos.length?`<br>${ico('flask','ico-xs')} Insumos gastos: ${esc(m.insumos.map(i=>`${i.nome} (${i.qtd})`).join(', '))}`:'';return`<div class="rec"><strong>${esc(m.nome)}</strong> <span class="badge b-warn" style="background:#e0f2fe;color:#0369a1">${esc(formatarConvenioExibicao(m.convenio))}</span>${m.guia?`<span class="badge" style="background:#f1f5f9;color:#334155">Guia ${esc(m.guia)}</span>`:''}<p class="muted" style="margin:6px 0 0">${ico('pin','ico-xs')} ${esc(m.origem)} ➔ ${esc(m.destino)}<br>${ico('truck','ico-xs')} ${esc(m.viatura||'—')} • ${esc(m.totalKm)} km • ${ico('clock','ico-xs')} ${esc(m.data)}${hrs?' • '+esc(hrs):''}${insTxt}<br>${ico('msg','ico-xs')} ${esc(m.relato||'Sem relato.')}</p><div class="acts"><button class="sm teal" type="button" onclick="abrirEvolucaoModelo('${esc(recKey)}')">${ico('printer','ico-xs')} Imprimir evolução</button></div>${ed(r)}</div>`}).join(''):'<p class="vazio">Nenhuma remoção.</p>'}</div><div class="card"><h2>${ico('box','ico-sm')} Solicitações à farmácia</h2>${so.length?so.map(s=>{const ok=s.status==='recebida';return`<div class="rec ${ok?'ok':'bad'}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(s.viatura)}</strong><span class="badge ${ok?'b-ok':'b-warn'}">${ico(ok?'check':'clock','ico-xs')} ${ok?'Solucionada / Recebida':'Pendente'}</span></div><p class="muted" style="margin:4px 0">${ico('clock','ico-xs')} ${esc(s.data)}${s.solucionadaEm?' • Solucionada em '+esc(s.solucionadaEm):''}</p>${s.itens.map(i=>`<div style="font-size:.8rem">• ${esc(i.nome)} — <b>${i.qtd}</b></div>`).join('')}</div>`}).join(''):'<p class="vazio">Nenhuma solicitação.</p>'}</div>`;
   }catch(e){$('pn').innerHTML='<div class="card"><p class="muted">Não foi possível carregar. Verifique a internet.</p></div>'}
 }
 
@@ -1266,7 +1357,8 @@ function pintarListaAgenda(lista){
   const ordenadas=[...lista].sort((a,b)=>{const atA=new Date(a.quando).getTime()<Date.now()?0:1,atB=new Date(b.quando).getTime()<Date.now()?0:1;return atA!==atB?atA-atB:new Date(a.quando).getTime()-new Date(b.quando).getTime()});
   box.innerHTML=ordenadas.map(a=>{
     const d=a.dados||{},q=new Date(a.quando).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),atraso=formatarAtraso(a.quando),jan=infoJanelaAgendamento(a.quando);
-    return`<div class="${atraso?'rec bad':'rec'}"><strong>${esc(d.nome)}</strong> <span class="badge" style="background:#e0f2fe;color:#0369a1">${esc(q)}</span>${atraso?`<span class="badge b-bad">⚠️ ${esc(atraso)}</span>`:''}<p class="muted" style="margin:4px 0">📍 ${esc(d.origem)} ➔ ${esc(d.destino)}${d.viatura?'<br>🚑 '+esc(d.viatura):''}${d.obs?'<br>📝 '+esc(d.obs):''}</p>${!jan.liberado&&!sup()?`<p class="muted" style="margin:4px 0 0;font-size:.76rem">⏳ ${esc(jan.aviso)}</p>`:''}<div class="acts">${sup()?`<button class="sm teal" onclick="agEditar('${esc(a.id)}')">✏️ Editar</button><button class="sm badx" onclick="agDel('${esc(a.id)}')">Cancelar</button>`:`<button class="sm ${jan.liberado?'teal':'sec'}" ${jan.liberado?'':'disabled'} onclick="agUsar('${esc(a.id)}')">${esc(jan.textoBotao)}</button>`}</div></div>`;
+    const btnIcon=jan.liberado?'':ico('lock','ico-xs');
+    return`<div class="${atraso?'rec bad':'rec'}"><strong>${esc(d.nome)}</strong> <span class="badge" style="background:#e0f2fe;color:#0369a1">${ico('clock','ico-xs')} ${esc(q)}</span>${atraso?`<span class="badge b-bad">${ico('alert','ico-xs')} ${esc(atraso)}</span>`:''}<p class="muted" style="margin:4px 0">${ico('pin','ico-xs')} ${esc(d.origem)} ➔ ${esc(d.destino)}${d.viatura?'<br>'+ico('truck','ico-xs')+' '+esc(d.viatura):''}${d.obs?'<br>'+ico('edit','ico-xs')+' '+esc(d.obs):''}</p>${!jan.liberado&&!sup()?`<p class="muted" style="margin:4px 0 0;font-size:.76rem">${ico('clock','ico-xs')} ${esc(jan.aviso)}</p>`:''}<div class="acts">${sup()?`<button class="sm teal" onclick="agEditar('${esc(a.id)}')">${ico('edit','ico-xs')} Editar</button><button class="sm badx" onclick="agDel('${esc(a.id)}')">Cancelar</button>`:`<button class="sm ${jan.liberado?'teal':'sec'}" ${jan.liberado?'':'disabled'} onclick="agUsar('${esc(a.id)}')">${btnIcon} <span>${esc(jan.textoBotao)}</span></button>`}</div></div>`;
   }).join('');
 }
 
@@ -1279,21 +1371,21 @@ async function renderAgenda(){
   }catch(e){box.innerHTML='<p class="muted">Agenda indisponível (sem internet).</p>'}
 }
 async function agSalvar(){
-  const g=id=>$(id).value.trim(),q=$('ag-quando').value;if(!g('ag-nome')||!g('ag-orig')||!g('ag-dest')||!q){toast('Preencha paciente, origem, destino e data/hora.');return}
-  try{const dados={nome:g('ag-nome'),origem:g('ag-orig'),destino:g('ag-dest'),viatura:$('ag-viat').value,obs:g('ag-obs')},quando=new Date(q).toISOString();if(agEd)await api('/rest/v1/agenda?id=eq.'+agEd,{method:'PATCH',h:{Prefer:'return=minimal'},body:{quando,dados}});else await api('/rest/v1/agenda',{method:'POST',h:{Prefer:'return=minimal'},body:{empresa_id:perfil?.empresa_id,quando,dados}});agCancelarEd();['ag-nome','ag-orig','ag-dest','ag-obs','ag-quando'].forEach(i=>$(i).value='');$('ag-viat').value='';toast('Remoção agendada.');renderAgenda()}catch(e){toast('Erro ao agendar. Verifique a internet.')}
+  const g=id=>$(id).value.trim(),q=$('ag-quando').value;if(!g('ag-nome')||!g('ag-orig')||!g('ag-dest')||!q){toast('Preencha paciente, origem, destino e data/hora.','warn');return}
+  try{const dados={nome:g('ag-nome'),origem:g('ag-orig'),destino:g('ag-dest'),viatura:$('ag-viat').value,obs:g('ag-obs')},quando=new Date(q).toISOString();if(agEd)await api('/rest/v1/agenda?id=eq.'+agEd,{method:'PATCH',h:{Prefer:'return=minimal'},body:{quando,dados}});else await api('/rest/v1/agenda',{method:'POST',h:{Prefer:'return=minimal'},body:{empresa_id:perfil?.empresa_id,quando,dados}});agCancelarEd();['ag-nome','ag-orig','ag-dest','ag-obs','ag-quando'].forEach(i=>$(i).value='');$('ag-viat').value='';toast('Remoção agendada.','ok');renderAgenda()}catch(e){toast('Erro ao agendar. Verifique a internet.','err')}
 }
-async function agDel(id){if(!await dlgC('Cancelar esta remoção agendada?'))return;try{await api('/rest/v1/agenda?id=eq.'+id,{method:'DELETE'});renderAgenda()}catch(e){toast('Erro ao cancelar.')}}
+async function agDel(id){if(!await dlgC('Cancelar esta remoção agendada?'))return;try{await api('/rest/v1/agenda?id=eq.'+id,{method:'DELETE'});renderAgenda()}catch(e){toast('Erro ao cancelar.','err')}}
 function agUsar(id){
   const a=agData.find(x=>x.id===id);if(!a)return;
   const jan=infoJanelaAgendamento(a.quando);
-  if(!jan.liberado){toast(jan.aviso||'Esta remoção ainda não está na janela de início.');return}
+  if(!jan.liberado){toast(jan.aviso||'Esta remoção ainda não está na janela de início.','warn');return}
   const d=a.dados||{},atraso=formatarAtraso(a.quando);
   $('r-nome').value=d.nome||'';$('r-orig').value=d.origem||'';$('r-dest').value=d.destino||'';
   if(d.viatura&&cfg.viaturas.includes(d.viatura))setViaturaAtual(d.viatura);
-  agId=id;toast(atraso?`Atenção: remoção estava prevista para este horário (${atraso}).`:'Dados carregados. Preencha o hodômetro.');$('r-ini').focus();
+  agId=id;toast(atraso?`Atenção: remoção estava prevista para este horário (${atraso}).`:'Dados carregados. Preencha o hodômetro.',atraso?'warn':'info');$('r-ini').focus();
 }
 
-const ed=r=>(r.editado_em||(r.dados&&r.dados.retificado))?`<div style="margin-top:6px"><span class="badge b-warn">✏️ Editada em ${esc(r.editado_em?new Date(r.editado_em).toLocaleString('pt-BR'):(r.dados?.editadoEm||''))}</span><details><summary class="muted" style="cursor:pointer">Versões anteriores (${(r.historico||[]).length})</summary>${(r.historico||[]).map(h=>`<div style="font-size:.75rem;border-top:1px solid #e2e8f0;padding:4px 0">${esc(new Date(h.em).toLocaleString('pt-BR'))}: ${esc(h.dados.nome)} • ${esc(h.dados.viatura||'—')} • ${esc(h.dados.origem)} ➔ ${esc(h.dados.destino)} • ${esc(h.dados.totalKm)} km • ${esc(h.dados.relato||'')}</div>`).join('')}</details></div>`:'';
+const ed=r=>(r.editado_em||(r.dados&&r.dados.retificado))?`<div style="margin-top:6px"><span class="badge b-warn">${ico('edit','ico-xs')} Editada em ${esc(r.editado_em?new Date(r.editado_em).toLocaleString('pt-BR'):(r.dados?.editadoEm||''))}</span><details><summary class="muted" style="cursor:pointer">Versões anteriores (${(r.historico||[]).length})</summary>${(r.historico||[]).map(h=>`<div style="font-size:.75rem;border-top:1px solid #e2e8f0;padding:4px 0">${esc(new Date(h.em).toLocaleString('pt-BR'))}: ${esc(h.dados.nome)} • ${esc(h.dados.viatura||'—')} • ${esc(h.dados.origem)} ➔ ${esc(h.dados.destino)} • ${esc(h.dados.totalKm)} km • ${esc(h.dados.relato||'')}</div>`).join('')}</details></div>`:'';
 function enviarEdicao(tipo,o){if(!cloudOn||!sess||sup())return;const q=ld('fs_out',[]),lid=String(o.id),p=q.find(x=>x.tipo===tipo&&x.local_id===lid);if(p)p.dados=o;else q.push({op:'upd',tipo,local_id:lid,dados:o});sv('fs_out',q);renderPlantaoBar();sync(false)}
 function editarRemocao(id){
   const m=ld(K_REM,[]).find(x=>x.id===id);if(!m)return;editId=id;agId=null;fillViaturas();atualizarSugestoesInsumos();
@@ -1311,7 +1403,7 @@ function renderCarimbosAjustes(){
   const lista=cfg.carimbos.lista||[],box=$('cb-lista');if(!box)return;
   box.innerHTML=lista.length?lista.map((c,i)=>`<div class="carimbo-card"><div style="display:flex;justify-content:center;margin-bottom:8px">${renderCarimboRetangularHtml(c)}</div><div class="fg" style="margin-bottom:6px"><input value="${esc(c.nome)}" aria-label="Nome no carimbo" onchange="cfg.carimbos.lista[${i}].nome=this.value.trim();persist(false,true);renderCarimbosAjustes()"></div><div class="g2"><input value="${esc(c.categoria)}" aria-label="Categoria no carimbo" onchange="cfg.carimbos.lista[${i}].categoria=this.value.trim();persist(false,true);renderCarimbosAjustes()"><input value="${esc(c.registro)}" aria-label="Registro no carimbo" onchange="cfg.carimbos.lista[${i}].registro=this.value.trim();persist(false,true);renderCarimbosAjustes()"></div><div class="acts"><button class="sm badx" type="button" onclick="delCarimbo(${i})">Remover carimbo</button></div></div>`).join(''):'<p class="muted" style="font-size:.8rem">Nenhum carimbo cadastrado.</p>';
 }
-async function delCarimbo(i){if(!sup()){toast('Apenas a supervisão pode remover carimbos.');return}if(await dlgC('Remover este carimbo cadastrado?')){cfg.carimbos.lista.splice(i,1);persist(false,true);renderCarimbosAjustes()}}
+async function delCarimbo(i){if(!sup()){toast('Apenas a supervisão pode remover carimbos.','warn');return}if(await dlgC('Remover este carimbo cadastrado?')){cfg.carimbos.lista.splice(i,1);persist(false,true);renderCarimbosAjustes()}}
 
 function renderAjustes(open){
   atualizarStatusNotifUI();
@@ -1319,10 +1411,10 @@ function renderAjustes(open){
   fillViaturas();
   if(!sup()&&$('sel-viat-padrao')){const padraoAtual=getViaturaPadraoEfetiva();$('sel-viat-padrao').innerHTML=`<option value="">Rodízio (escolher ao iniciar plantão)</option>`+cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padraoAtual?' selected':''}>Fixo: ${esc(v)}</option>`).join('')}
   if(sup()){renderCarimbosAjustes();$('aj-viat').innerHTML=cfg.viaturas.map((v,i)=>`<div class="row"><input value="${esc(v)}" aria-label="Nome da viatura" onchange="cfg.viaturas[${i}]=this.value.trim()||cfg.viaturas[${i}];persist(true,false);renderAjustes()"><button class="sm badx" onclick="delViat(${i})">Remover</button></div>`).join('')}
-  $('aj-kits').innerHTML=cfg.kits.map((k,ki)=>`<details class="kit"${open===ki?' open':''}><summary>${esc(k.nome)} (${k.itens.length})</summary><div class="body"><div class="row"><input value="${esc(k.nome)}" aria-label="Nome do kit" onchange="cfg.kits[${ki}].nome=this.value.trim()||cfg.kits[${ki}].nome;persist(false,false)"><button class="sm badx" onclick="delKit(${ki})">Excluir kit</button></div>${k.itens.map((it,ii)=>`<div class="row"><input value="${esc(it.nome)}" aria-label="Nome do item" onchange="cfg.kits[${ki}].itens[${ii}].nome=this.value.trim()||cfg.kits[${ki}].itens[${ii}].nome;persist(false,false)"><input class="q" type="number" min="0" inputmode="numeric" value="${it.cota}" aria-label="Cota" onchange="cfg.kits[${ki}].itens[${ii}].cota=Math.max(0,parseInt(this.value)||0);persist(false,false)"><button class="sm badx" aria-label="Remover item" onclick="delItem(${ki},${ii})">✕</button></div>`).join('')}<button class="sm" onclick="addItem(${ki})">+ Item</button></div></details>`).join('');
+  $('aj-kits').innerHTML=cfg.kits.map((k,ki)=>`<details class="kit"${open===ki?' open':''}><summary>${ico('box','ico-sm')} <span>${esc(k.nome)} (${k.itens.length})</span></summary><div class="body"><div class="row"><input value="${esc(k.nome)}" aria-label="Nome do kit" onchange="cfg.kits[${ki}].nome=this.value.trim()||cfg.kits[${ki}].nome;persist(false,false)"><button class="sm badx" onclick="delKit(${ki})">Excluir kit</button></div>${k.itens.map((it,ii)=>`<div class="row"><input value="${esc(it.nome)}" aria-label="Nome do item" onchange="cfg.kits[${ki}].itens[${ii}].nome=this.value.trim()||cfg.kits[${ki}].itens[${ii}].nome;persist(false,false)"><input class="q" type="number" min="0" inputmode="numeric" value="${it.cota}" aria-label="Cota" onchange="cfg.kits[${ki}].itens[${ii}].cota=Math.max(0,parseInt(this.value)||0);persist(false,false)"><button class="sm badx" aria-label="Remover item" onclick="delItem(${ki},${ii})">✕</button></div>`).join('')}<button class="sm" onclick="addItem(${ki})">+ Item</button></div></details>`).join('');
 }
 
-async function delViat(i){if(!sup()){toast('Apenas a supervisão pode remover viaturas.');return}if(cfg.viaturas.length<2){toast('Mantenha ao menos uma viatura.');return}if(await dlgC('Remover esta viatura? O histórico dela é mantido.')){cfg.viaturas.splice(i,1);persist(true,false);renderAjustes()}}
+async function delViat(i){if(!sup()){toast('Apenas a supervisão pode remover viaturas.','warn');return}if(cfg.viaturas.length<2){toast('Mantenha ao menos uma viatura.','warn');return}if(await dlgC('Remover esta viatura? O histórico dela é mantido.')){cfg.viaturas.splice(i,1);persist(true,false);renderAjustes()}}
 async function addItem(ki){const n=await dlgP('Nome do item:');if(!n||!n.trim())return;const c=parseInt(await dlgP('Cota (quantidade mínima):','1'));cfg.kits[ki].itens.push({nome:n.trim(),cota:isNaN(c)?1:Math.max(0,c)});persist(false,false);renderAjustes(ki)}
 const delItem=(ki,ii)=>{cfg.kits[ki].itens.splice(ii,1);persist(false,false);renderAjustes(ki)};
 const delKit=async ki=>{if(await dlgC('Excluir o kit inteiro?')){cfg.kits.splice(ki,1);persist(false,false);renderAjustes()}};
@@ -1330,20 +1422,20 @@ const delKit=async ki=>{if(await dlgC('Excluir o kit inteiro?')){cfg.kits.splice
 $('sel-viat-padrao').onchange=async e=>{
   const val=e.target.value;viaturaPadraoPerfil=val;sv(K_VIAT_PADRAO,val);if(val&&!plantaoAtivo)setViaturaAtual(val);renderPlantaoBar();
   if(cloudOn&&sess&&perfil&&perfil.id){try{await api('/rest/v1/perfis?id=eq.'+perfil.id,{method:'PATCH',h:{Prefer:'return=minimal'},body:{viatura_padrao:val||null}});perfil.viatura_padrao=val||null;sv('fs_perfil',perfil)}catch(_){}}
-  toast(val?`Viatura padrão definida para ${val}.`:'Modo rodízio ativado para seu perfil.');
+  toast(val?`Viatura padrão definida para ${val}.`:'Modo rodízio ativado para seu perfil.','ok');
 };
 $('cb-estilo').onchange=e=>{if(!sup())return;cfg.carimbos.estilo=e.target.value;persist(false,true);renderCarimbosAjustes()};
 $('cb-alinhamento').onchange=e=>{if(!sup())return;cfg.carimbos.alinhamento=e.target.value;persist(false,true);renderCarimbosAjustes()};
 $('add-carimbo').onclick=()=>{
-  if(!sup()){toast('Apenas a supervisão pode adicionar carimbos.');return}
+  if(!sup()){toast('Apenas a supervisão pode adicionar carimbos.','warn');return}
   const nome=$('cb-novo-nome').value.trim(),categoria=$('cb-novo-cat').value.trim(),registro=$('cb-novo-reg').value.trim();
-  if(!nome||!registro){toast('Informe pelo menos o nome completo e o registro (COREN).');return}
+  if(!nome||!registro){toast('Informe pelo menos o nome completo e o registro (COREN).','warn');return}
   cfg.carimbos.lista.push({id:Date.now(),nome,categoria:categoria||'Enfermagem',registro});
-  $('cb-novo-nome').value='';$('cb-novo-cat').value='';$('cb-novo-reg').value='';persist(false,true);renderCarimbosAjustes();toast('Carimbo cadastrado e sincronizado.');
+  $('cb-novo-nome').value='';$('cb-novo-cat').value='';$('cb-novo-reg').value='';persist(false,true);renderCarimbosAjustes();toast('Carimbo cadastrado e sincronizado.','ok');
 };
-$('add-viat').onclick=async()=>{if(!sup()){toast('Apenas a supervisão pode adicionar viaturas.');return}const n=await dlgP('Identificação da viatura (ex.: UTI-18):');if(n&&n.trim()&&!cfg.viaturas.includes(n.trim())){cfg.viaturas.push(n.trim());persist(true,false);renderAjustes();toast('Viatura '+n.trim()+' adicionada.')}};
+$('add-viat').onclick=async()=>{if(!sup()){toast('Apenas a supervisão pode adicionar viaturas.','warn');return}const n=await dlgP('Identificação da viatura (ex.: UTI-18):');if(n&&n.trim()&&!cfg.viaturas.includes(n.trim())){cfg.viaturas.push(n.trim());persist(true,false);renderAjustes();toast('Viatura '+n.trim()+' adicionada.','ok')}};
 $('add-kit').onclick=async()=>{const n=await dlgP('Nome do novo kit:');if(n&&n.trim()){cfg.kits.push({nome:n.trim(),itens:[]});persist(false,false);renderAjustes(cfg.kits.length-1)}};
-$('reset-cfg').onclick=async()=>{if(await dlgC('Restaurar kits e cotas para o padrão? O histórico é mantido.')){const vAtual=cfg.viaturas,cAtual=cfg.carimbos;cfg=defCfg();cfg.carimbos=cAtual;if(!sup())cfg.viaturas=vAtual;persist(false,false);renderAjustes();toast('Padrão restaurado.')}};
+$('reset-cfg').onclick=async()=>{if(await dlgC('Restaurar kits e cotas para o padrão? O histórico é mantido.')){const vAtual=cfg.viaturas,cAtual=cfg.carimbos;cfg=defCfg();cfg.carimbos=cAtual;if(!sup())cfg.viaturas=vAtual;persist(false,false);renderAjustes();toast('Padrão restaurado.','ok')}};
 
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
 $('chk-viatura').addEventListener('change',e=>{setViaturaAtual(e.target.value);renderChecklist()});$('chk-obs').addEventListener('input',salvarRascunhoChk);
@@ -1362,11 +1454,11 @@ async function encerrarPlantaoSupervisor(i){
   const id=Date.now()+'_encerrado_sup';
   try{
     await api('/rest/v1/registros',{method:'POST',h:{Prefer:'return=minimal'},body:{empresa_id:perfil.empresa_id,tipo:'plantao_evento',local_id:id,dados:{id,acao:'encerrado',viatura:ev.viatura,profissional:ev.profissional,coren:ev.coren||'',inicio:ev.inicio||'',data:agora(),encerradoPor:perfil.nome||'Supervisão'}}});
-    toast('Plantão encerrado pela supervisão.');renderPainel();
-  }catch(e){toast('Não foi possível encerrar: '+e.message)}
+    toast('Plantão encerrado pela supervisão.','ok');renderPainel();
+  }catch(e){toast('Não foi possível encerrar: '+e.message,'err')}
 }
 async function salvarMeuNome(){
-  const nome=$('meu-nome').value.trim();if(nome.length<3){toast('Informe o nome completo.');return}
+  const nome=$('meu-nome').value.trim();if(nome.length<3){toast('Informe o nome completo.','warn');return}
   try{
     const r=await api('/rest/v1/perfis?id=eq.'+perfil.id,{method:'PATCH',h:{Prefer:'return=representation'},body:{nome}});
     if(!Array.isArray(r)||!r.length)throw new Error('sem permissão');
@@ -1375,13 +1467,9 @@ async function salvarMeuNome(){
     $('conta-info').textContent=[perfil.nome,perfil.coren,sup()?'Supervisor':'Funcionário'].filter(Boolean).join(' • ');
     const cbAtual=!(cfg.carimbos?.lista||[]).length?obterCarimboProfissionalAtual():null;
     if($('conta-carimbo-preview'))$('conta-carimbo-preview').innerHTML=cbAtual?renderCarimboRetangularHtml(cbAtual):'';
-    toast('Nome atualizado.');
-  }catch(e){toast('Não foi possível salvar o nome ('+e.message+').')}
+    toast('Nome atualizado.','ok');
+  }catch(e){toast('Não foi possível salvar o nome ('+e.message+').','err')}
 }
-
-const ICO_EMO=/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u;
-function limparEmojis(){document.querySelectorAll('h2').forEach(h=>{const n=h.firstChild;if(n&&n.nodeType===3&&ICO_EMO.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(ICO_EMO,'')})}
-let _emoT;new MutationObserver(()=>{cancelAnimationFrame(_emoT);_emoT=requestAnimationFrame(limparEmojis)}).observe(document.body,{childList:true,subtree:true});limparEmojis();
 
 function dlg(msg,isPrompt,def){
   return new Promise(res=>{
@@ -1420,7 +1508,7 @@ function resumoChk(){
   });
   box.innerHTML=`<div class="r-bad"><b>${f}</b>abaixo da cota</div><div class="r-warn"><b>${v}</b>vencendo (60 d)</div><div class="r-ok"><b>${ok}</b>em ordem</div>`;
 }
-renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
+aplicarIconesFixosUI();renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
