@@ -44,9 +44,15 @@ button:hover{background:var(--navy-d)}button:disabled{opacity:.6;cursor:not-allo
 details.kit{border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;background:#fff}
 details.kit>summary{cursor:pointer;padding:11px 12px;font-weight:700;font-size:.88rem;color:var(--teal-d);background:#f0fdfa;border-radius:8px;border-left:3px solid var(--teal);display:flex;align-items:center;gap:6px}
 details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding:6px 8px 10px}
-.it{display:grid;grid-template-columns:1fr 42px 52px 128px;gap:5px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem}
-.it.h{font-weight:700;color:var(--ink);font-size:.75rem}.it input{padding:7px 4px;font-size:.92rem;text-align:center}.it input[type=date]{font-size:.72rem;padding:5px 4px;width:100%;min-width:0}.it .c{text-align:center;color:var(--muted)}
-.vl-box{display:flex;flex-direction:column;gap:4px;min-width:0}.vl-sel{font-size:.72rem;padding:4px 5px;border-radius:5px;border:1px solid var(--bd);background:#f8fafc;color:var(--ink);font-weight:600;width:100%}.vl-ind{font-size:.7rem;color:var(--muted);font-weight:600;text-align:center;padding:5px 4px;background:#f1f5f9;border-radius:5px}
+.it{display:grid;grid-template-columns:1fr 34px 46px 146px;gap:5px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.86rem}
+.it.h{font-weight:700;color:var(--ink);font-size:.75rem}
+.it>span:first-child{min-width:0;word-break:break-word}
+.it input{padding:7px 4px;font-size:.9rem;text-align:center;min-width:0}
+.it input[type=date]{font-size:.76rem;padding:6px 4px;width:100%;min-width:0;text-align:left}
+.it .c{text-align:center;color:var(--muted)}
+.vl-box{display:flex;flex-direction:column;gap:4px;min-width:0;width:100%}
+.vl-sel{font-size:.74rem;padding:5px 6px;border-radius:5px;border:1px solid var(--bd);background:#f8fafc;color:var(--ink);font-weight:600;width:100%;min-width:0}
+.vl-ind{font-size:.72rem;color:var(--muted);font-weight:600;text-align:center;padding:5px 4px;background:#f1f5f9;border-radius:5px}
 .row{display:flex;gap:6px;margin-bottom:6px;align-items:center}.row .q{width:64px;flex:none}
 .ins-add{display:grid;grid-template-columns:1fr 74px auto;gap:6px;align-items:center;margin-bottom:8px}
 .ins-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:.82rem}
@@ -400,9 +406,9 @@ async function dispararNotifSistema(titulo,corpo,tag='fluxsaude'){
 }
 
 async function ativarNotifCelular(testar=false){
-  const ln=getLocalNotifPlugin();
-  if(ln){
-    try{
+  try{
+    const ln=getLocalNotifPlugin();
+    if(ln){
       let perm=await ln.checkPermissions();
       if(perm.display!=='granted')perm=await ln.requestPermissions();
       atualizarStatusNotifUI();
@@ -415,13 +421,11 @@ async function ativarNotifCelular(testar=false){
       }
       toast('Permissão de notificações não concedida no aparelho.','warn');
       return false;
-    }catch(_){}
-  }
+    }
 
-  if(!('Notification' in window)){
-    atualizarStatusNotifUI();
-    if('serviceWorker' in navigator){
-      try{
+    if(!('Notification' in window)){
+      atualizarStatusNotifUI();
+      if('serviceWorker' in navigator){
         const reg=await navigator.serviceWorker.ready;
         if(reg&&reg.showNotification){
           if(testar){
@@ -430,30 +434,33 @@ async function ativarNotifCelular(testar=false){
           }
           return true;
         }
-      }catch(_){}
+      }
+      toast('Este contexto não expõe notificações de sistema diretamente.','warn');
+      return false;
     }
-    toast('Este contexto não expõe notificações de sistema diretamente.','warn');
-    return false;
-  }
-  if(Notification.permission==='denied'){
+    if(Notification.permission==='denied'){
+      atualizarStatusNotifUI();
+      toast('Notificações bloqueadas nas configurações do site/navegador.','warn');
+      return false;
+    }
+    let perm=Notification.permission;
+    if(perm!=='granted'){
+      perm=await Notification.requestPermission();
+    }
     atualizarStatusNotifUI();
-    toast('Notificações bloqueadas nas configurações do site/navegador.','warn');
+    if(perm==='granted'){
+      if(testar){
+        const ok=await dispararNotifSistema('FluxSaúde','Notificações ativadas neste celular com sucesso!','teste_notif');
+        toast(ok?'Notificação enviada para a barra do celular.':'Permissão ativa, mas o navegador bloqueou o pop-up.',ok?'ok':'warn');
+      }
+      return true;
+    }
+    toast('Permissão não concedida ('+perm+').','warn');
+    return false;
+  }catch(_){
+    toast('Não foi possível alterar ou testar notificações neste ambiente.','warn');
     return false;
   }
-  let perm=Notification.permission;
-  if(perm!=='granted'){
-    try{perm=await Notification.requestPermission();}catch(_){}
-  }
-  atualizarStatusNotifUI();
-  if(perm==='granted'){
-    if(testar){
-      const ok=await dispararNotifSistema('FluxSaúde','Notificações ativadas neste celular com sucesso!','teste_notif');
-      toast(ok?'Notificação enviada para a barra do celular.':'Permissão ativa, mas o navegador bloqueou o pop-up.',ok?'ok':'warn');
-    }
-    return true;
-  }
-  toast('Permissão não concedida ('+perm+').','warn');
-  return false;
 }
 
 function getViaturaPadraoEfetiva(){const p=String(perfil?.viatura_padrao||viaturaPadraoPerfil||'').trim();return cfg.viaturas.includes(p)?p:''}
@@ -579,7 +586,12 @@ async function finalizarPlantao(){
 }
 
 function atualizarSugestoesInsumos(){const dl=$('dl-insumos');if(!dl)return;const nomes=new Set();cfg.kits.forEach(k=>k.itens.forEach(it=>{if(it&&it.nome)nomes.add(it.nome)}));dl.innerHTML=[...nomes].map(n=>`<option value="${esc(n)}"></option>`).join('')}
-function renderInsumosRemocao(){const box=$('r-ins-lista');if(!box)return;box.innerHTML=insumosRemocao.length?insumosRemocao.map((item,idx)=>`<div class="ins-chip"><span><b>${esc(item.nome)}</b> <span class="muted">(${item.qtd} un)</span></span><button class="sm badx" type="button" onclick="removerInsumoRemocao(${idx})" aria-label="Remover insumo">✕</button></div>`).join(''):'<p class="muted" style="margin:4px 0 0;font-size:.78rem">Nenhum insumo adicionado nesta remoção.</p>'}
+function renderInsumosRemocao(){
+  const box=$('r-ins-lista');if(!box)return;
+  box.innerHTML=insumosRemocao.length
+    ?insumosRemocao.map((item,idx)=>`<div class="ins-chip"><span><b>${esc(item.nome)}</b> <span class="muted">(${item.qtd} un)</span></span><button class="sm badx" type="button" onclick="removerInsumoRemocao(${idx})" aria-label="Remover insumo">${ico('trash','ico-xs')}</button></div>`).join('')
+    :'<p class="muted" style="margin:4px 0 0;font-size:.78rem">Nenhum insumo adicionado nesta remoção.</p>';
+}
 function adicionarInsumoRemocao(){const nomeEl=$('r-ins-nome'),qtdEl=$('r-ins-qtd'),nome=(nomeEl?.value||'').trim(),qtd=Math.max(1,parseInt(qtdEl?.value,10)||1);if(!nome){toast('Informe ou selecione o insumo/material.','warn');nomeEl?.focus();return}const ex=insumosRemocao.find(x=>x.nome.toLowerCase()===nome.toLowerCase());if(ex)ex.qtd+=qtd;else insumosRemocao.push({nome,qtd});nomeEl.value='';qtdEl.value='1';renderInsumosRemocao()}
 function removerInsumoRemocao(idx){insumosRemocao.splice(idx,1);renderInsumosRemocao()}
 
@@ -1411,7 +1423,7 @@ function renderAjustes(open){
   fillViaturas();
   if(!sup()&&$('sel-viat-padrao')){const padraoAtual=getViaturaPadraoEfetiva();$('sel-viat-padrao').innerHTML=`<option value="">Rodízio (escolher ao iniciar plantão)</option>`+cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padraoAtual?' selected':''}>Fixo: ${esc(v)}</option>`).join('')}
   if(sup()){renderCarimbosAjustes();$('aj-viat').innerHTML=cfg.viaturas.map((v,i)=>`<div class="row"><input value="${esc(v)}" aria-label="Nome da viatura" onchange="cfg.viaturas[${i}]=this.value.trim()||cfg.viaturas[${i}];persist(true,false);renderAjustes()"><button class="sm badx" onclick="delViat(${i})">Remover</button></div>`).join('')}
-  $('aj-kits').innerHTML=cfg.kits.map((k,ki)=>`<details class="kit"${open===ki?' open':''}><summary>${ico('box','ico-sm')} <span>${esc(k.nome)} (${k.itens.length})</span></summary><div class="body"><div class="row"><input value="${esc(k.nome)}" aria-label="Nome do kit" onchange="cfg.kits[${ki}].nome=this.value.trim()||cfg.kits[${ki}].nome;persist(false,false)"><button class="sm badx" onclick="delKit(${ki})">Excluir kit</button></div>${k.itens.map((it,ii)=>`<div class="row"><input value="${esc(it.nome)}" aria-label="Nome do item" onchange="cfg.kits[${ki}].itens[${ii}].nome=this.value.trim()||cfg.kits[${ki}].itens[${ii}].nome;persist(false,false)"><input class="q" type="number" min="0" inputmode="numeric" value="${it.cota}" aria-label="Cota" onchange="cfg.kits[${ki}].itens[${ii}].cota=Math.max(0,parseInt(this.value)||0);persist(false,false)"><button class="sm badx" aria-label="Remover item" onclick="delItem(${ki},${ii})">✕</button></div>`).join('')}<button class="sm" onclick="addItem(${ki})">+ Item</button></div></details>`).join('');
+  $('aj-kits').innerHTML=cfg.kits.map((k,ki)=>`<details class="kit"${open===ki?' open':''}><summary>${ico('box','ico-sm')} <span>${esc(k.nome)} (${k.itens.length})</span></summary><div class="body"><div class="row"><input value="${esc(k.nome)}" aria-label="Nome do kit" onchange="cfg.kits[${ki}].nome=this.value.trim()||cfg.kits[${ki}].nome;persist(false,false)"><button class="sm badx" onclick="delKit(${ki})">Excluir kit</button></div>${k.itens.map((it,ii)=>`<div class="row"><input value="${esc(it.nome)}" aria-label="Nome do item" onchange="cfg.kits[${ki}].itens[${ii}].nome=this.value.trim()||cfg.kits[${ki}].itens[${ii}].nome;persist(false,false)"><input class="q" type="number" min="0" inputmode="numeric" value="${it.cota}" aria-label="Cota" onchange="cfg.kits[${ki}].itens[${ii}].cota=Math.max(0,parseInt(this.value)||0);persist(false,false)"><button class="sm badx" aria-label="Remover item" onclick="delItem(${ki},${ii})">${ico('trash','ico-xs')}</button></div>`).join('')}<button class="sm" onclick="addItem(${ki})">+ Item</button></div></details>`).join('');
 }
 
 async function delViat(i){if(!sup()){toast('Apenas a supervisão pode remover viaturas.','warn');return}if(cfg.viaturas.length<2){toast('Mantenha ao menos uma viatura.','warn');return}if(await dlgC('Remover esta viatura? O histórico dela é mantido.')){cfg.viaturas.splice(i,1);persist(true,false);renderAjustes()}}
