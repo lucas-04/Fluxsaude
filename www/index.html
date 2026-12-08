@@ -26,13 +26,14 @@
 <style>
 :root{--navy:#003366;--navy-d:#002244;--teal:#00a896;--teal-d:#008778;--bg:#f4f7fa;--card:#fff;--text:#1e293b;--bd:#cbd5e1;--bad:#dc2626;--bad-bg:#fee2e2;--warn:#d97706;--warn-bg:#fef3c7;--ok:#16a34a;--ok-bg:#dcfce7;--muted:#64748b;--ink:#003366}
 *{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .container{max-width:600px;margin:0 auto}
-header{display:flex;justify-content:center;margin-bottom:16px}
+header{display:flex;justify-content:center;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand h1{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1}
 .fl{color:var(--ink)}.sa{color:var(--teal)}
 .dot{position:absolute;top:3px;right:5px;width:8px;height:8px;background:var(--bad);border-radius:50%;display:none}
+.offline-banner{background:var(--warn-bg);color:#78350f;border:1px solid #f59e0b;border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:.82rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .card,.evo-controls,.pdf-bar{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 4px 6px -1px rgba(0,51,102,.05);margin-bottom:14px;border:1px solid #e2e8f0}
 .evo-controls,.pdf-bar{border-top:0;border:1px solid var(--bd);padding:10px;max-width:740px;margin:0 auto 12px}
 h2{font-size:1.05rem;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px;border-bottom:1px solid #eef2f6;padding-bottom:10px}h2::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:var(--teal)}
@@ -50,7 +51,10 @@ button:hover{background:var(--navy-d)}button:disabled{opacity:.6;cursor:not-allo
 .ico{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ico-xs{width:13px;height:13px;vertical-align:-.15em}
 .ico-sm{width:15px;height:15px;vertical-align:-.16em}
-.plantao-bar{background:#fff;border:1px solid #cbd5e1;border-left:4px solid var(--teal);border-radius:10px;padding:10px 12px;margin-bottom:14px;box-shadow:0 2px 5px rgba(0,51,102,.04)}
+.plantao-info .ico-dot-ok{color:var(--ok)}
+.plantao-info .ico-dot-warn{color:var(--warn)}
+.plantao-info svg circle{fill:currentColor}
+.plantao-bar{background:#fff;border:1px solid #cbd5e1;border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;margin-bottom:14px;box-shadow:0 2px 5px rgba(0,51,102,.04)}
 .plantao-bar.off{border-left-color:var(--warn);background:#fffbeb}
 .plantao-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .plantao-info{font-size:.82rem;line-height:1.35;flex:1 1 210px}.plantao-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -76,7 +80,7 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 .b-bad{background:var(--bad-bg);color:var(--bad)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-ok{background:var(--ok-bg);color:var(--ok)}
 .rec{background:#f8fafc;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid #e2e8f0;border-left:4px solid var(--navy)}.rec.bad{border-left-color:var(--bad)}.rec.ok{border-left-color:var(--ok)}
 .muted{color:var(--muted);font-size:.85rem}.metric{font-size:1.15rem;font-weight:700;color:var(--teal-d)}.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy-d);color:#fff;padding:11px 18px;border-radius:8px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:30;display:inline-flex;align-items:center;gap:6px}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy-d);color:#fff;padding:12px 18px;border-radius:10px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92%;z-index:30;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 #toast.show{opacity:1}
 #pdf-modal{position:fixed;inset:0;background:#e2e8f0;z-index:25;overflow:auto;padding:12px}.pdf-bar{display:flex;gap:8px;justify-content:space-between;align-items:center;max-width:740px}
 .pdf-sheet{max-width:720px;margin:0 auto;color:#1e293b;font-size:13px;background:transparent}
@@ -86,7 +90,7 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 .pdf-sheet table{width:100%;border-collapse:collapse;margin-bottom:14px;table-layout:fixed}
 .pdf-sheet th,.pdf-sheet td{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;font-size:11.5px;line-height:1.35;vertical-align:middle}.pdf-sheet th{background:#003366;color:#fff;font-size:11px;font-weight:700}
 .pdf-obs{border:1px solid #cbd5e1;padding:9px 12px;border-radius:6px;min-height:38px;margin-bottom:16px;font-size:12px}.pdf-sign-editor{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:20px}
-.sig-canvas{width:100%;height:165px;border:1.5px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+.sig-canvas{width:100%;height:185px;border:1.5px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair;display:block}
 .pdf-signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px;align-items:end;break-inside:avoid;page-break-inside:avoid}
 .pdf-sign-box{display:flex;flex-direction:column;justify-content:flex-end}.sig-slot{height:75px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}.sig-img{max-width:100%;max-height:75px;object-fit:contain}
 .pdf-sign{border-top:1px solid #334155;padding-top:6px;text-align:center;font-size:11.5px}.sig-tools{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}.sig-hint{font-size:12px;color:#475569;font-weight:600}
@@ -112,11 +116,12 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 @media print{body>*:not(#pdf-modal){display:none!important}#pdf-modal{position:static!important;padding:0!important;overflow:visible!important;background:#fff!important}.evo-sheet{box-shadow:none!important;padding:0!important}.no-print{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,51,102,.08)}
-.tab{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:var(--muted);border:0;padding:6px 2px;font-size:.68rem;font-weight:600;border-radius:8px;width:auto}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,51,102,.08)}
+.tab{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;color:var(--muted);border:0;padding:7px 2px;min-height:52px;font-size:.82rem;font-weight:700;letter-spacing:-.01em;line-height:1.15;border-radius:10px;width:auto}
+.tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab:hover{background:none}.tab.on{color:var(--teal-d)}.tab.on svg{stroke-width:2.4}
-.dot{top:4px;right:calc(50% - 18px)}
+.tab:hover{background:rgba(0,168,150,.08)}.tab.on{color:var(--teal-d);background:rgba(0,168,150,.12)}.tab.on svg{stroke-width:2.4}
+.dot{top:5px;right:calc(50% - 18px)}
 .resumo{display:flex;gap:8px;margin-bottom:12px}.resumo div{flex:1;text-align:center;padding:8px 4px;border-radius:8px;font-size:.7rem;font-weight:600;line-height:1.2}.resumo b{display:block;font-size:1.3rem}
 .r-bad{background:var(--bad-bg);color:var(--bad)}.r-warn{background:var(--warn-bg);color:var(--warn)}.r-ok{background:var(--ok-bg);color:var(--ok)}
 .it input.low{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:700}
@@ -131,6 +136,7 @@ details.kit[open]>summary{border-radius:8px 8px 0 0}details.kit>div.body{padding
 html[data-theme="dark"]{
 --bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac
 }
+html[data-theme="dark"] .offline-banner{background:#2a2110;color:#fcd34d;border-color:#92400e}
 html[data-theme="dark"] .card,html[data-theme="dark"] .evo-controls,html[data-theme="dark"] .pdf-bar{border-color:#334155}
 html[data-theme="dark"] h2{border-bottom-color:#334155}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a;color:var(--text)}
@@ -151,6 +157,7 @@ html[data-theme="dark"] .it input.low{background:#450a0a}
 html[data-theme="auto"],html:not([data-theme]){
 --bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--bd:#334155;--muted:#94a3b8;--ink:#93c5fd;--bad-bg:#450a0a;--warn-bg:#451a03;--ok-bg:#052e16;--bad:#fca5a5;--warn:#fcd34d;--ok:#86efac
 }
+html[data-theme="auto"] .offline-banner,html:not([data-theme]) .offline-banner{background:#2a2110;color:#fcd34d;border-color:#92400e}
 html[data-theme="auto"] .card,html[data-theme="auto"] .evo-controls,html[data-theme="auto"] .pdf-bar,
 html:not([data-theme]) .card,html:not([data-theme]) .evo-controls,html:not([data-theme]) .pdf-bar{border-color:#334155}
 html[data-theme="auto"] h2,html:not([data-theme]) h2{border-bottom-color:#334155}
@@ -175,6 +182,7 @@ html[data-theme="auto"] .it input.low,html:not([data-theme]) .it input.low{backg
 <body>
 <div class="container">
 <header class="js-brand-header"></header>
+<div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite"></div>
 <div id="plantao-box" class="plantao-bar hidden"></div>
 <nav class="tabs" role="tablist"><button class="tab on" data-t="checklist" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Checklist</span></button><button class="tab" data-t="avisos" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Avisos</span><span id="dot" class="dot"></span></button><button class="tab" data-t="field" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Remoção</span></button><button class="tab" data-t="history" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Histórico</span></button><button class="tab hidden" data-t="painel" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Painel</span></button><button class="tab hidden" data-t="agenda" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Agenda</span></button><button class="tab" data-t="config" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Ajustes</span></button></nav>
 
@@ -308,7 +316,7 @@ html[data-theme="auto"] .it input.low,html:not([data-theme]) .it input.low{backg
 <div class="card hidden" id="newpass-card"><h2>Criar nova senha</h2><div class="fg"><label for="np-pw">Nova senha</label><input id="np-pw" type="password" autocomplete="new-password" minlength="6"></div><div class="fg"><label for="np-pw2">Confirmar nova senha</label><input id="np-pw2" type="password" autocomplete="new-password" minlength="6"></div><p id="np-msg" class="muted" role="alert"></p><button class="teal" id="np-save">Salvar nova senha</button></div>
 </div></div>
 <div id="dlg" class="hidden" role="dialog" aria-modal="true"><div class="dlg-box"><p id="dlg-msg"></p><input id="dlg-in" class="hidden" autocomplete="off"><div class="dlg-acts"><button class="sec" type="button" id="dlg-no">Cancelar</button><button class="teal" type="button" id="dlg-ok">OK</button></div></div></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const APP_VERSION='1.3.3';
@@ -321,7 +329,7 @@ const KITS0=[
   ["🎒 Kit de Cateterismo (Sondagem)",[["Água Destilada 10ml Ampola",4],["Clorexidina Aquosa 0,2% 100 ml",1],["Coletor de Urina Sistema Aberto",1],["Coletor de Urina Sistema Fechado",2],["Compressa Estéril",2],["Dispositivo Urinário",2],["Gaze Estéril",4],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa de 20 ml",2],["Sonda Foley Nº 12",2],["Sonda Foley Nº 14",2],["Sonda Foley Nº 16",2],["Sonda Foley Nº 18",2],["Sonda Foley Nº 20",2],["Sonda Foley Nº 22",2],["Sonda Foley Nº 24",2],["Sonda Foley Três Vias Nº 24",1],["Sonda Nasoenteral 120 cm - Adulto",1],["Sonda Nasoenteral 60 cm - Infantil",1],["Sonda Nasogástrica Longa Nº 06",1],["Sonda Nasogástrica Longa Nº 08",1],["Sonda Nasogástrica Nº 12",2],["Sonda Nasogástrica Nº 14",2],["Sonda Nasogástrica Nº 16",2],["Sonda Nasogástrica Nº 18",2],["Sonda Nasogástrica Nº 20",2],["Sonda Uretral Nº 06",1],["Sonda Uretral Nº 08",1],["Sonda Uretral Nº 10",1],["Sonda Uretral Nº 12",1]]],
   ["🧰 Kit Acessórios",[["Estetoscópio",1],["Fitas Medidor Glicemia",10],["Garrote ou Vacuette",1],["Glicosímetro",1],["Lancetas",10],["Tensiómetro Adulto",1],["Tensiómetro Infantil",1],["Tensiómetro Neonatal",1],["Tensiómetro Obeso",1],["Termômetro Digital",1],["Tesoura",1]]],
   ["🛡️ Kit de EPI",[["Avental Descartável",3],["Máscara N95",3],["Óculos de Proteção",3]]],
-  ["🫁 Kit TQT",[["Cânula de TQT Nº 3,0",1],["Cânula de TQT Nº 3,5",1],["Cânula de TQT Nº 4,0",1],["Cânula de TQT Nº 5,0",1],["Cânula de TQT Nº 6,0",1],["Cânula de TQT Nº 6,5",1],["Cânula de TQT Nº 7,0",2],["Cânula de TQT Nº 7,5",2],["Cânula de TQT Nº 8,0",2],["Cânula de TQT Nº 8,5",2],["Cânula de TQT Nº 9,0",1],["Cânula de TQT Nº 9,5",1],["Gaze Estéril",5],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa 10 ml",4],["Seringa 20 ml",4]]],
+  ["🫁 Kit TQT",[["Cânula de TQT Nº 3,0",1],["Cânula de TQT Nº 3,5",1],["Cânula de TQT Nº 4,0",1],["Cânula de TQT Nº 5,0",1],["Cânula de TQT Nº 6,0",1],["Cânula de TQT Nº 6,5",1],["Cânula de TQT Nº 7,0",2],["Cânula de TQT Nº 7,5",2],["Cânula de TQT Nº 8,0",2],["Cânula de TQT Nº 8,5",2],["Cânula de TQT Nº 9,0",1],["Cânula de TQT Nº 9,5",1],["Gaze Estéril",5],["Lidocaína Gel",1],["Luva Estéril",4],["Seringa de 10 ml",4],["Seringa de 20 ml",4]]],
   ["👶 Kit Parto",[["Absorvente Hospitalar",1],["Avental em Falso Tecido",1],["Bracelete de Identificação",2],["Clamps Umbilicais em Plástico",2],["Compressa 10x15 cm",1],["Compressa 15x30 cm",1],["Fio Sutura Catgut Cromado",1],["Gaze Estéril",2],["Instrumental Cirúrgico",1],["Lâmina de Bisturi com Cabo Nº 22 - Descartável",1],["Lençol Descartável",1],["Luva Estéril",2],["Manta Térmica",2],["Saco Plástico - Lixo Infectante",1],["Swab de Álcool",2]]],
   ["💉 Kit Punção Central",[["Água Destilada 10 ml",2],["Agulha 13 x 4,5 cm",5],["Agulha 25 x 7 cm",5],["Atadura de Crepom 10 cm",1],["Atadura de Crepom 15 cm",1],["Avental Estéril Descartável",1],["Campo Fenestrado",1],["Cateter Mono Lúmen 16 GA - Pediátrico",1],["Cateter Mono Lúmen 14 GA - Adulto",2],["Clorexidina Alcoólica 0,5% 100 ml",1],["Clorexidina Dergemante 2% 100 ml",1],["Compressa Cirúrgica 45 x 45 cm",4],["Equipo Macrogotas",1],["Equipo Polifix 2 Vias",1],["Fio de Nylon Nº 2.0",2],["Fio de Nylon Nº 3.0",2],["Fio de Nylon Nº 4.0",2],["Gaze Estéril",5],["Instrumental Cirúrgico",1],["Lâmina de Bisturi Nº 15",1],["Lâmina de Bisturi Nº 22",1],["Lidocaína 2% S/V 5 ml",2],["Luva Estéril",2],["Seringa 10 ml",2],["Seringa 20 ml",2],["Sonda Uretral Nº 10",2],["Sonda Uretral Nº 12",2],["Sonda Uretral Nº 8",2],["Soro Fisiológico 0,9% 250 ml",1]]],
   ["💉 Kit de Punção Periférica",[["Agulha 25x7",5],["Agulha 40x12",5],["Algodão (Pacote)",1],["Atadura de Crepom 10 cm",2],["Atadura de Crepom 15 cm",2],["Equipo Macro Gotas",5],["Equipo Polifix 2 Vias",5],["Filme Transparente",5],["Garrote + Cuba Rim + Micropore - Cada",1],["Jelco Nº 18",3],["Jelco Nº 20",5],["Jelco Nº 22",5],["Jelco Nº 24",5],["Organizador com Etiquetas",1],["Scalp Nº 21",3],["Scalp Nº 25",3],["Seringa 01 ml",5],["Seringa 05 ml",5],["Seringa 10 ml",5],["Seringa 20 ml",5],["Soro Fisiológico 0,9% 10 ml Amp.",8]]],
@@ -372,6 +380,19 @@ const toast=(m,tipo='info')=>{
   t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800);
 };
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Erro ao salvar: armazenamento indisponível ou cheio.','err');return false}};
+
+function atualizarBannerOffline(){
+  const el=$('offline-banner');if(!el)return;
+  const offline=navigator.onLine===false;
+  const pend=ld('fs_out',[]).length;
+  if(!offline&&!pend){el.classList.add('hidden');el.textContent='';return}
+  el.classList.remove('hidden');
+  if(offline){
+    el.innerHTML=`<span>${ico('alert','ico-xs')} Sem conexão com a internet — modo local ativo${pend?` (${pend} item(ns) na fila)`:''}.</span>`;
+  }else{
+    el.innerHTML=`<span>${ico('sync','ico-xs')} ${pend} registro(s) pendente(s) de envio para a nuvem.</span><button class="sm sec" type="button" onclick="sync(true)">Enviar</button>`;
+  }
+}
 
 function getTemaSalvo(){
   const t=ld('fs_tema','auto');
@@ -600,6 +621,7 @@ async function atualizarTudoFuncionario(){
 }
 
 function renderPlantaoBar(){
+  atualizarBannerOffline();
   const box=$('plantao-box');if(!box)return;
   garantirCfgValida();
   if(perfil&&sup()){box.classList.add('hidden');return}
@@ -609,10 +631,10 @@ function renderPlantaoBar(){
   const btnLimparFila=pend?`<button class="sm badx" type="button" onclick="limparFilaPresa()" title="Limpar itens travados na fila">${ico('trash','ico-xs')} Limpar fila</button>`:'';
   if(plantaoAtivo&&plantaoAtivo.viatura){
     box.classList.remove('off');
-    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">${ico('dotOk','ico-xs')} <b>Plantão ativo:</b> <span class="badge b-ok" style="margin:0 4px">${esc(plantaoAtivo.viatura)}</span><span class="muted" style="font-size:.76rem">Início: ${esc(plantaoAtivo.inicio)}</span></div><div class="plantao-acts">${btnSync}${btnLimparFila}<button class="sm sec" type="button" onclick="abrirTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>${ico('sync','ico-xs')} Trocar</button><button class="sm badx" type="button" onclick="finalizarPlantao()"${plantaoBusy?' disabled':''}>Encerrar</button></div></div><div id="plantao-troca-area" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1"><div class="plantao-start-row" style="margin-top:0"><select id="sel-troca-viat" aria-label="Nova viatura do plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===plantaoAtivo.viatura?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="confirmarTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>Confirmar</button><button class="sm sec" type="button" onclick="$('plantao-troca-area').classList.add('hidden')">Cancelar</button></div></div>`;
+    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">${ico('dotOk','ico-xs ico-dot-ok')} <b>Plantão ativo:</b> <span class="badge b-ok" style="margin:0 4px">${esc(plantaoAtivo.viatura)}</span><span class="muted" style="font-size:.76rem">Início: ${esc(plantaoAtivo.inicio)}</span></div><div class="plantao-acts">${btnSync}${btnLimparFila}<button class="sm sec" type="button" onclick="abrirTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>${ico('sync','ico-xs')} Trocar</button><button class="sm badx" type="button" onclick="finalizarPlantao()"${plantaoBusy?' disabled':''}>Encerrar</button></div></div><div id="plantao-troca-area" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1"><div class="plantao-start-row" style="margin-top:0"><select id="sel-troca-viat" aria-label="Nova viatura do plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===plantaoAtivo.viatura?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="confirmarTrocaViaturaPlantao()"${plantaoBusy?' disabled':''}>Confirmar</button><button class="sm sec" type="button" onclick="$('plantao-troca-area').classList.add('hidden')">Cancelar</button></div></div>`;
   }else{
     box.classList.add('off');const padrao=getViaturaPadraoEfetiva()||getViaturaAtual();
-    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">${ico('dotWarn','ico-xs')} <b>Nenhum plantão iniciado</b>${getViaturaPadraoEfetiva()?` • Padrão: <b>${esc(getViaturaPadraoEfetiva())}</b>`:' • Selecione a viatura do turno'}</div><div class="plantao-acts">${btnSync}${btnLimparFila}</div></div><div class="plantao-start-row"><select id="sel-inicio-plantao" aria-label="Viatura para iniciar plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padrao?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="iniciarPlantao()"${plantaoBusy?' disabled':''}>Iniciar plantão</button></div>`;
+    box.innerHTML=`<div class="plantao-top"><div class="plantao-info">${ico('dotWarn','ico-xs ico-dot-warn')} <b>Nenhum plantão iniciado</b>${getViaturaPadraoEfetiva()?` • Padrão: <b>${esc(getViaturaPadraoEfetiva())}</b>`:' • Selecione a viatura do turno'}</div><div class="plantao-acts">${btnSync}${btnLimparFila}</div></div><div class="plantao-start-row"><select id="sel-inicio-plantao" aria-label="Viatura para iniciar plantão">${cfg.viaturas.map(v=>`<option value="${esc(v)}"${v===padrao?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="sm teal" type="button" onclick="iniciarPlantao()"${plantaoBusy?' disabled':''}>Iniciar plantão</button></div>`;
   }
   atualizarAlertaViaturaRemocao();
 }
@@ -1118,7 +1140,7 @@ function renderSolHist(filtro='__ALL__'){
 
 function initSignatureCanvas(canvasId,imgId,solId,fieldKey){
   const canvas=$(canvasId),img=$(imgId);if(!canvas||!img)return;const ctx=canvas.getContext('2d');let drawing=false;
-  function resize(){const rect=canvas.getBoundingClientRect(),w=Math.max(260,Math.round(rect.width||320)),h=Math.max(150,Math.round(rect.height||165));if(canvas.width!==w||canvas.height!==h){const prev=canvas.toDataURL('image/png'),hadStroke=canvas.dataset.signed==='1';canvas.width=w;canvas.height=h;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.6;ctx.strokeStyle='#0f172a';if(hadStroke){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,w,h);im.src=prev}}}
+  function resize(){const rect=canvas.getBoundingClientRect(),w=Math.max(260,Math.round(rect.width||320)),h=Math.max(175,Math.round(rect.height||185));if(canvas.width!==w||canvas.height!==h){const prev=canvas.toDataURL('image/png'),hadStroke=canvas.dataset.signed==='1';canvas.width=w;canvas.height=h;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.8;ctx.strokeStyle='#0f172a';if(hadStroke){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,w,h);im.src=prev}}}
   function getPos(e){const r=canvas.getBoundingClientRect(),t=e.touches&&e.touches[0],cx=t?t.clientX:e.clientX,cy=t?t.clientY:e.clientY;return{x:(cx-r.left)*(canvas.width/(r.width||1)),y:(cy-r.top)*(canvas.height/(r.height||1))}}
   function persistSig(){const dataUrl=canvas.dataset.signed==='1'?canvas.toDataURL('image/png'):'';img.src=dataUrl;img.classList.toggle('hidden',!dataUrl);const S=ld(K_SOL,[]),idx=S.findIndex(x=>x.id===solId);if(idx>=0){S[idx][fieldKey]=dataUrl;sv(K_SOL,S)}}
   function start(e){e.preventDefault();resize();drawing=true;canvas.dataset.signed='1';const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}
@@ -1511,7 +1533,7 @@ function backfill(){if(!cloudOn||ld('fs_bf',false))return;ld(K_CHK,[]).forEach(o
 
 let syncing=false;
 async function sync(mostrarErro=false){
-  if(!cloudOn||!sess||!perfil||sup()||syncing)return;
+  if(!cloudOn||!sess||!perfil||sup()||syncing){atualizarBannerOffline();return}
   if(!perfil.empresa_id){if(mostrarErro)toast('Perfil sem empresa_id vinculado.','warn');return}
   syncing=true;
   const q=ld('fs_out',[]),restantes=[];
@@ -1542,7 +1564,8 @@ async function sync(mostrarErro=false){
   }finally{syncing=false;renderPlantaoBar()}
 }
 
-window.addEventListener('online',async()=>{await sync(false);if(sess){await carregarConfigEmpresaNuvem(true);if(!sup())await sincronizarLeituraFuncionarioNuvem(true)}});
+window.addEventListener('online',async()=>{atualizarBannerOffline();await sync(false);if(sess){await carregarConfigEmpresaNuvem(true);if(!sup())await sincronizarLeituraFuncionarioNuvem(true)}});
+window.addEventListener('offline',()=>{atualizarBannerOffline();toast('Sem internet — registros ficam na fila local.','warn')});
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&sess&&navigator.onLine){const mudou=await carregarConfigEmpresaNuvem(false);if(mudou&&document.querySelector('.tab.on')?.dataset.t==='checklist')renderChecklist();if(document.querySelector('.tab.on')?.dataset.t==='field'||sup())renderAgenda()}});
 setInterval(()=>{sync(false);if(sess&&agData.length){sincronizarNotificacoesAgenda(agData);if(!sup()&&document.querySelector('.tab.on')?.dataset.t==='field')pintarListaAgenda(agData)}},60000);
 
@@ -1727,7 +1750,7 @@ function resumoChk(){
   });
   box.innerHTML=`<div class="r-bad"><b>${f}</b>abaixo da cota</div><div class="r-warn"><b>${v}</b>vencendo (60 d)</div><div class="r-ok"><b>${ok}</b>em ordem</div>`;
 }
-aplicarTema(getTemaSalvo());aplicarIconesFixosUI();renderBrandHeaders();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
+aplicarTema(getTemaSalvo());aplicarIconesFixosUI();renderBrandHeaders();atualizarBannerOffline();renderPlantaoBar();renderChecklist();renderInsumosRemocao();atualizarDot();restaurarSessao();
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
