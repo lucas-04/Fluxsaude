@@ -194,7 +194,9 @@ html[data-theme="auto"] .it input.low,html:not([data-theme]) .it input.low{backg
 <div class="fg"><input type="search" id="busca" placeholder="Buscar item ou medicamento" aria-label="Buscar item"></div>
 <div id="kits"></div>
 <div class="fg"><label for="chk-obs">Observações (<span id="chk-obs-v"></span>)</label><textarea id="chk-obs" rows="2"></textarea></div>
-<button class="teal" id="btn-chk">Salvar checklist</button></div>
+<button class="teal" id="btn-chk">Salvar checklist</button>
+<p class="muted">Relatórios para conferência (não salvam nem enviam o checklist):</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm sec" type="button" onclick="relatorioChecklist(false)">Relatório completo</button><button class="sm sec" type="button" onclick="relatorioChecklist(true)">Só pendências</button></div></div>
 </section>
 
 <section id="v-avisos" class="view hidden"><div class="card"><h2>Avisos e pendências</h2>
@@ -851,6 +853,31 @@ function filtrar(){
   document.querySelectorAll('#kits details').forEach(d=>{let n=0;d.querySelectorAll('.it[data-k]').forEach(r=>{const nome=(r.querySelector('span')?.textContent||'').toLowerCase(),m=!t||nome.includes(t);r.style.display=m?'':'none';if(m)n++});d.style.display=n?'':'none';d.open=!!t&&n>0});
 }
 
+function relatorioChecklist(soPendencias){
+  const viatura=$('chk-viatura').value;if(!viatura){toast('Nenhuma viatura disponível.','warn');return}
+  const grupos=new Map();let total=0,ok=0,falta=0,unid=0,venc=0,prox=0,semVal=0;
+  document.querySelectorAll('#kits .it[data-k]').forEach(r=>{
+    const k=cfg.kits[r.dataset.k],it=k&&k.itens[r.dataset.i];if(!it)return;
+    const bruto=r.querySelector('.at').value,atual=bruto===''?Number(it.cota):Math.max(0,parseInt(bruto,10)||0);
+    const ind=r.querySelector('.vl-sel').value==='indeterminada',val=ind?'':r.querySelector('.vl').value,dias=val?diasAte(val):null;
+    const f=Math.max(0,Number(it.cota)-atual),sit=[];total++;
+    if(f){falta++;unid+=f;sit.push('<b style="color:#b91c1c">'+(atual===0?'ZERADO':'FALTA')+'</b>')}
+    if(dias!==null&&dias<0){venc++;sit.push('<b style="color:#b91c1c">VENCIDO</b>')}
+    else if(dias!==null&&dias<=60){prox++;sit.push('<b style="color:#b45309">'+(dias===0?'Vence hoje':'Vence em '+dias+' d')+'</b>')}
+    const pend=sit.length>0;if(!ind&&!val)semVal++;if(!pend)ok++;
+    if(soPendencias&&!pend)return;
+    if(!grupos.has(k.nome))grupos.set(k.nome,[]);
+    grupos.get(k.nome).push({nome:it.nome,cota:it.cota,atual,f,validade:ind?'Indeterm.':val?val.split('-').reverse().join('/'):'Não inf.',sit:pend?sit.join('<br>'):'OK'});
+  });
+  const c='style="text-align:center"',box='<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #334155"></span>';
+  let n=0;
+  const tabelas=[...grupos].map(([kit,itens])=>`<h3 style="font-size:13px;margin:12px 0 6px;break-after:avoid">${esc(kit)}</h3><table><colgroup><col style="width:32px"><col style="width:31%"><col style="width:42px"><col style="width:46px"><col style="width:42px"><col style="width:80px"><col><col style="width:48px"></colgroup><thead><tr><th ${c}>#</th><th>Item</th><th ${c}>Cota</th><th ${c}>Atual</th><th ${c}>Falta</th><th ${c}>Validade</th><th ${c}>Situação</th><th ${c}>Conf.</th></tr></thead><tbody>${itens.map(i=>`<tr><td ${c}>${++n}</td><td>${formatarItemPdf(i.nome)}</td><td ${c}>${i.cota}</td><td ${c}>${i.atual}</td><td ${c}><b>${i.f||'-'}</b></td><td ${c}>${i.validade}</td><td ${c}>${i.sit}</td><td ${c}>${box}</td></tr>`).join('')}</tbody></table>`).join('');
+  const titulo=soPendencias?'RELATÓRIO DE PENDÊNCIAS':'RELATÓRIO COMPLETO DO CHECKLIST';
+  currentPdfDoc={prefix:(soPendencias?'pendencias':'checklist')+'-fluxsaude-',id:Date.now()};
+  $('pdf-content').innerHTML=`<div id="pdf-printable-area" class="pdf-sheet" style="background:#fff;padding:8px"><div class="pdf-top"><div class="pdf-brand">Flux<span>Saúde</span></div><div style="text-align:right"><strong>${titulo}</strong><br><span style="color:#b45309;font-size:11px;font-weight:700">Conferência, não enviado</span></div></div><div class="pdf-meta"><div><b>Viatura:</b> ${esc(viatura)}</div><div><b>Data/Hora:</b> ${esc(agora())}</div><div><b>Responsável:</b> ${esc(perfil?.nome||'________________')}</div><div><b>COREN:</b> ${esc(perfil?.coren||'________________')}</div><div><b>Itens conferidos:</b> ${total}</div><div><b>Sem pendência:</b> ${ok}</div><div><b>Itens em falta:</b> ${falta} (${unid} un.)</div><div><b>Vencidos:</b> ${venc}</div><div><b>Vencem em até 60 dias:</b> ${prox}</div><div><b>Sem validade informada:</b> ${semVal}</div></div>${tabelas||'<p><b>Nenhuma pendência encontrada.</b></p>'}<div class="pdf-obs" style="margin-top:12px"><b>Observações:</b> ${esc($('chk-obs').value.trim()||'Nenhuma.')}</div><div class="pdf-signs"><div class="pdf-sign-box"><div class="sig-slot"></div><div class="pdf-sign">Responsável pela conferência</div></div><div class="pdf-sign-box"><div class="sig-slot"></div><div class="pdf-sign">Farmácia / Almoxarifado</div></div></div></div>`;
+  abrirPdf();
+}
+
 function salvarChecklist(){
   const viatura=$('chk-viatura').value;if(!viatura){toast('Nenhuma viatura disponível. Peça à supervisão para cadastrar.','warn');return}
   const itens=[];document.querySelectorAll('#kits .it[data-k]').forEach(r=>{const k=cfg.kits[r.dataset.k],it=k.itens[r.dataset.i],ind=r.querySelector('.vl-sel')?.value==='indeterminada';itens.push({kit:k.nome,nome:it.nome,cota:it.cota,atual:Math.max(0,parseInt(r.querySelector('.at').value)||0),validade:ind?'':r.querySelector('.vl').value,indeterminada:ind})});
@@ -1070,40 +1097,4 @@ async function corrigirViaturaChecklist(id){
   L[ix].viatura=limpa;L[ix].editadoEm=agora();if(!sv(K_CHK,L))return;enviarEdicao('checklist',L[ix]);renderHistorico();atualizarDot();toast('Viatura do checklist corrigida para '+limpa+'.','ok');
 }
 function enfileirarExclusaoNuvem(tipo,id){if(!cloudOn||!sess||sup())return;const lid=String(id),q=ld('fs_out',[]).filter(x=>!(x.tipo===tipo&&String(x.local_id)===lid));q.push({op:'del',tipo,local_id:lid});sv('fs_out',q);renderPlantaoBar();sync(false)}
-async function apagar(k,id){if(!await dlgC('Excluir este registro? Isso não pode ser desfeito.'))return;sv(k,ld(k,[]).filter(x=>String(x.id)!==String(id)));if(k===K_SOL)enfileirarExclusaoNuvem('solicitacao',id);else if(k===K_CHK)enfileirarExclusaoNuvem('checklist',id);else if(k===K_REM)enfileirarExclusaoNuvem('remocao',id);renderHistorico();atualizarDot();toast('Registro excluído.','ok')}
-
-const nat=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
-async function compartilharTexto(t){try{if(nat())await Capacitor.Plugins.Share.share({text:t});else if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Resumo copiado.','ok')}}catch(e){}}
-async function compartilhar(id){const m=ld(K_REM,[]).find(x=>x.id===id);if(!m)return;const hrs=formatarHorariosRemocao(m);await compartilharTexto(`Resumo Operacional — Remoção ${m.data}\nConvênio: ${formatarConvenioExibicao(m.convenio)}${m.guia?`\nGuia/Autorização: ${m.guia}`:''}\nViatura: ${m.viatura||'—'}\nRota: ${m.origem} > ${m.destino} (${m.trajeto})\nDistância: ${m.totalKm} km${hrs?`\nHorários: ${hrs}`:''}\n(Dados clínicos detalhados protegidos pela LGPD — use o PDF oficial na supervisão.)`)}
-
-async function exportar(){
-  if(cloudOn&&perfil&&!sup()){toast('Exportação restrita à supervisão (LGPD).','warn');return}
-  const d={versao:APP_VERSION,cfg,checklists:ld(K_CHK,[]),remocoes:ld(K_REM,[]),solicitacoes:ld(K_SOL,[])},nome='fluxsaude-backup-'+new Date().toISOString().slice(0,10)+'.json';
-  if(nat()){try{const r=await Capacitor.Plugins.Filesystem.writeFile({path:nome,data:JSON.stringify(d),directory:'CACHE',encoding:'utf8'});await Capacitor.Plugins.Share.share({title:'Backup FluxSaúde',url:r.uri})}catch(e){toast('Não foi possível exportar o backup.','err')}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();toast('Backup gerado.','ok');
-}
-function importar(f){
-  if(!f)return;if(cloudOn&&perfil&&!sup()){toast('Importação restrita à supervisão (LGPD).','warn');$('b-file').value='';return}
-  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.checklists)||!Array.isArray(d.remocoes))throw 0;if(!await dlgC('Importar vai substituir os dados atuais. Continuar?'))return;if(d.cfg&&d.cfg.kits){const viatAtual=cfg.viaturas,carimbosAtual=cfg.carimbos;cfg=d.cfg;if(!cfg.carimbos)cfg.carimbos=carimbosAtual;if(!sup()){cfg.viaturas=viatAtual;cfg.carimbos=carimbosAtual}}garantirCfgValida();sv('fs_cfg',cfg);sv(K_CHK,d.checklists);sv(K_REM,d.remocoes);sv(K_SOL,Array.isArray(d.solicitacoes)?d.solicitacoes:[]);renderHistorico();atualizarDot();toast('Backup importado.','ok')}catch(e){toast('Arquivo de backup inválido.','err')}};r.readAsText(f);$('b-file').value='';
-}
-
-function qtdSol(i){
-  const falta=Math.max(0,i.cota-i.atual);let troca=0;const m=[];if(falta)m.push('falta');
-  if(!i.indeterminada&&i.validade&&i.atual>0){const d=diasAte(i.validade);if(d!==null&&d<=30){troca=i.atual;m.push(d<0?'vencido':(d===0?'vence hoje':'vence em '+d+' d'))}}
-  if(!m.length)m.push('reposição');
-  return{qtd:Math.max(1,falta+troca),motivo:m.join(', ')};
-}
-let solV='',solRows=[];
-function abrirSolViatura(v){
-  const viatAlvo=v||$('av-viatura')?.value||getViaturaAtual();
-  const c=ld(K_CHK,[]).find(x=>String(x.viatura||'').trim()===String(viatAlvo||'').trim());
-  solV=viatAlvo;
-  solRows=pendenciasViatura(viatAlvo,c).map(x=>{
-    const q=qtdSol(x.i);
-    return{nome:x.i.nome,qtd:Math.max(1,Number(q.qtd)||1),motivo:q.motivo,on:true};
-  });
-  if(!solRows.length){toast('Nada a solicitar para esta viatura.');return}
-  $('sol-v').textContent=viatAlvo;$('sol-obs').value='';
-  $('sol-list').innerHTML=solRows.map((r,k)=>`<div class="sr"><input type="checkbox" checked aria-label="Incluir ${esc(r.nome)}" onchange="solRows[${k}].on=this.checked"><span><b>${esc(r.nome)}</b><br><span class="muted">${esc(r.motivo)}</span></span><input type="number" min="1" inputmode="numeric" value="${r.qtd}" aria-label="Quantidade" onchange="solRows[${k}].qtd=Math.max(1,parseInt(this.value)||1)"></div>`).join('');
-  const box=$('sol');
-  box.classList.remove('hidden');box.s
+async function apagar(k,id){if(!await dlgC('Excluir este registro? Isso não pode ser desfeito.'))return;sv(k,ld(k,[]).filter(x=>String(x.id)!==String(id)));if(k===K_SOL)enfileirarExclusaoNuv
